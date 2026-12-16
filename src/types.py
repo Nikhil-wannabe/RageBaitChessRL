@@ -114,6 +114,8 @@ class BanterEvent:
     move_uci: str = ""
     eval_cp: int = 0
     metadata: dict[str, Any] = field(default_factory=dict)
+    mood: str = "smug"
+    pillar: str = ""
 
 
 @dataclass
@@ -137,6 +139,11 @@ class AgentDecision:
     clock_regime: str = "NORMAL"
     banter: Optional[BanterEvent] = None
     compute_ms: float = 0.0
+    opening_name: str = ""
+    bot_mood: str = "smug"
+    bm_promotions_done: int = 0
+    banter_text: str = ""
+    banter_debug: Optional[dict[str, Any]] = None
 
 
 @dataclass

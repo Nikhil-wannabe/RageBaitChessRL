@@ -1,0 +1,23 @@
+services:
+  ragebait-chess:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ragebait-chess
+    init: true
+    stop_grace_period: 15s
+    ports:
+      - "8000:8000"
+    environment:
+      STOCKFISH_POOL_SIZE: "4"
+      MAX_SESSIONS: "64"
+      SESSION_TTL_SEC: "1800"
+      STOCKFISH_PATH: "/usr/games/stockfish"
+      DEVICE: "cpu"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped

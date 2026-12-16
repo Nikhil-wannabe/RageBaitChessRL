@@ -504,3 +504,41 @@ def compute_serious_movetime_ms(agent_rem_s: float, inc_s: float = 0.0) -> int:
     """Time-safe Serious Mode UCI movetime cap when T_agent >= 15s (Section 5.1)."""
     ms = int(round((0.04 * max(0.0, agent_rem_s) + 0.50 * max(0.0, inc_s)) * 1000.0))
     return max(EMERGENCY_MOVETIME_MIN_MS, min(SERIOUS_MOVETIME_MAX_MS, ms))
+
+
+# ---------------------------------------------------------------------------
+# Phase 1 v1.1 Additions: Humiliation Banter, Bot Moods & Endgame BM Farming
+# ---------------------------------------------------------------------------
+HUMILIATION_CORPUS_PATH: Path = DATA_DIR / "humiliation_corpus.json"
+
+BOT_MOODS: tuple[str, ...] = (
+    "smug",
+    "scheming",
+    "mocking",
+    "predator",
+    "serious",
+    "sadistic_bm",
+)
+
+HUMILIATION_TRIGGERS: tuple[str, ...] = (
+    "opening_shame",
+    "inaccuracy_20cp",
+    "mistake_80cp",
+    "blunder_200cp",
+    "hung_piece",
+    "missed_mate",
+    "passive_retreat",
+    "long_tank",
+    "rage_premove",
+    "poisoned_candy_accepted",
+    "check_delivered",
+    "bm_promotion_farm",
+    "serious_mode_activated",
+    "checkmate_execution",
+)
+
+BM_FARM_MIN_EVAL_CP: float = 900.0
+BM_FARM_POST_MIN_EVAL_CP: float = 800.0
+BM_FARM_MAX_HALFMOVE: int = 35
+BM_FARM_MAX_PROMOTIONS: int = 3
+BANTER_DEDUP_WINDOW: int = 40

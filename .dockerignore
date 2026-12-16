@@ -1,0 +1,12 @@
+.git/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+bin/
+tests/
+artifacts/
+research/
+scripts/
+models/*
+!models/ragebait_policy_cycle_3.pt

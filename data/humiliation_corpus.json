@@ -1,0 +1,2480 @@
+{
+  "version": "1.1.0",
+  "generated_at_utc": "2026-12-16T12:34:38.756354+00:00",
+  "total_unique_lines": 350,
+  "trigger_counts": {
+    "opening_shame": 25,
+    "inaccuracy_20cp": 25,
+    "mistake_80cp": 25,
+    "blunder_200cp": 25,
+    "hung_piece": 25,
+    "missed_mate": 25,
+    "passive_retreat": 25,
+    "long_tank": 25,
+    "rage_premove": 25,
+    "poisoned_candy_accepted": 25,
+    "check_delivered": 25,
+    "bm_promotion_farm": 25,
+    "serious_mode_activated": 25,
+    "checkmate_execution": 25
+  },
+  "mined_receipts": {
+    "http_200_count": 9,
+    "total_requests": 9,
+    "total_items_fetched": 304,
+    "requests": [
+      {
+        "source": "Arctic Shift r/AnarchyChess posts (2024-04)",
+        "url": "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=AnarchyChess&after=2024-04-01&before=2024-04-20&sort=desc&limit=50",
+        "http_status": 200,
+        "items_fetched": 50,
+        "keyword_matches": 6,
+        "timestamp_utc": "2026-12-16T12:34:11.470108+00:00"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2024-05)",
+        "url": "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=chess&after=2024-05-01&before=2024-05-20&sort=desc&limit=50",
+        "http_status": 200,
+        "items_fetched": 50,
+        "keyword_matches": 18,
+        "timestamp_utc": "2026-12-16T12:34:15.670199+00:00"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2023-01 Mittens era)",
+        "url": "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=chess&after=2023-01-01&before=2023-01-15&sort=desc&limit=50",
+        "http_status": 200,
+        "items_fetched": 50,
+        "keyword_matches": 21,
+        "timestamp_utc": "2026-12-16T12:34:19.728119+00:00"
+      },
+      {
+        "source": "Arctic Shift r/AnarchyChess comments (2024-04)",
+        "url": "https://arctic-shift.photon-reddit.com/api/comments/search?subreddit=AnarchyChess&after=2024-04-01&before=2024-04-10&sort=desc&limit=50",
+        "http_status": 200,
+        "items_fetched": 50,
+        "keyword_matches": 1,
+        "timestamp_utc": "2026-12-16T12:34:23.875355+00:00"
+      },
+      {
+        "source": "Arctic Shift r/chess comments (2024-05)",
+        "url": "https://arctic-shift.photon-reddit.com/api/comments/search?subreddit=chess&after=2024-05-01&before=2024-05-05&sort=desc&limit=50",
+        "http_status": 200,
+        "items_fetched": 50,
+        "keyword_matches": 12,
+        "timestamp_utc": "2026-12-16T12:34:28.089088+00:00"
+      },
+      {
+        "source": "Arctic Shift r/chess comments (2023-01 Mittens era)",
+        "url": "https://arctic-shift.photon-reddit.com/api/comments/search?subreddit=chess&after=2023-01-02&before=2023-01-06&sort=desc&limit=50",
+        "http_status": 200,
+        "items_fetched": 50,
+        "keyword_matches": 13,
+        "timestamp_utc": "2026-12-16T12:34:31.623583+00:00"
+      },
+      {
+        "source": "Wikipedia API (Ben Finegold & Levy Rozman)",
+        "url": "https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&titles=Ben_Finegold|Levy_Rozman&format=json",
+        "http_status": 200,
+        "items_fetched": 2,
+        "keyword_matches": 1,
+        "timestamp_utc": "2026-12-16T12:34:34.600834+00:00"
+      },
+      {
+        "source": "Chess.com Mittens Bot Article",
+        "url": "https://www.chess.com/news/view/mittens-chess-bot-wins-millions-of-games",
+        "http_status": 200,
+        "items_fetched": 1,
+        "keyword_matches": 0,
+        "timestamp_utc": "2026-12-16T12:34:35.912372+00:00"
+      },
+      {
+        "source": "Lichess Daily Puzzle API",
+        "url": "https://lichess.org/api/puzzle/daily",
+        "http_status": 200,
+        "items_fetched": 1,
+        "keyword_matches": 1,
+        "timestamp_utc": "2026-12-16T12:34:38.058726+00:00"
+      }
+    ],
+    "mined_snippets": [
+      {
+        "source": "Arctic Shift r/AnarchyChess posts (2024-04)",
+        "excerpt": "New opening dropped! posted on insta by @invisibleking.1"
+      },
+      {
+        "source": "Arctic Shift r/AnarchyChess posts (2024-04)",
+        "excerpt": "Cool checkmate for those who sees it"
+      },
+      {
+        "source": "Arctic Shift r/AnarchyChess posts (2024-04)",
+        "excerpt": "Lmao this idiot just blundered his queen"
+      },
+      {
+        "source": "Arctic Shift r/AnarchyChess posts (2024-04)",
+        "excerpt": "Revolutionizing Transportation: Introducing Feline-Powered Vehicles Greetings, fellow intellectuals of the internet, As we navigate the vast digital highways of cyberspace, let us take a moment to ponder a revolutionary concept that combine"
+      },
+      {
+        "source": "Arctic Shift r/AnarchyChess posts (2024-04)",
+        "excerpt": "Guys what's the name of this opening?"
+      },
+      {
+        "source": "Arctic Shift r/AnarchyChess posts (2024-04)",
+        "excerpt": "I love the coach’s voice. Am I gay or am I stupid? The way he says “checkmate”. So warm and attractive!"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2024-05)",
+        "excerpt": "how did i not win i am black playing against a friend who is white the game ended in a stalemate when i moved my rook from E8 to F8 essentially making it impossible for him to move his king without losing so why did it say stalemate and not"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2024-05)",
+        "excerpt": "Possible to learn chess alone?? resources to learn? Hi! I was wondering if you guys think i can actually learn chess properly with later on mmr and clock and whatever else is part of playing but without an irl second person? I dont have any"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2024-05)",
+        "excerpt": "I have the same birthday as Magnus Carlsen. What does this say about my potential as a chess player? Hello, I am currently 500 elo, but I realized me and Magnus Carlsen both have the same birthday. I was curious what this had to say about m"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2024-05)",
+        "excerpt": "I am giving chess lessons to my teacher. I need advice!!! We have 45 minute lessons during the school break. We only had one class where I introduced him to the principles, center control, development and castling and some general tips. The"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2024-05)",
+        "excerpt": "Knight - Harry Potter"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2024-05)",
+        "excerpt": "How can I reach 800 elo in 2 weeks? I'm genuinely concerned about my chess skills, would like to have some advice."
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2024-05)",
+        "excerpt": "Why am I getting worse? I just lost about 200 elo in a blitz in the last few days, I mean it is quite a busy part of the year with all the exams but wtf, I just got to 1700-1800 (and it felt like I could've kept going) and now I'm 1500-1600"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2024-05)",
+        "excerpt": "What openings would you kill to never see again? For me it's definitely the Sicilian, it's so freaking complex and whenever i face it as white it feels like i'm getting squeezed to death while black gets to do whatever the heck they want.Fo"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2024-05)",
+        "excerpt": "Idk how to think during a game I've been trying various strategies, such as looking for my best move while my opponent's clock is running. I've tried going step by step, move by move, checking for blunders, weaknesses, and strengths of each"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2024-05)",
+        "excerpt": "Saragossa gambit (different variation for them to take pawn for fast development. First off i know im playing as a guest but I really do think this opening ive made looks like a legit opening. Because in the data base in rhe eval bar. You'r"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2024-05)",
+        "excerpt": "Saragossa gambit (different variation for them to take pawn for fast development. First off i know im playing as a guest but I really do think this opening ive made looks like a legit opening. Because in the data base in rhe eval bar. You'r"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2024-05)",
+        "excerpt": "Anybody else use Polish opening? It's pretty great if you're white, just making sure I'm not alone here"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2024-05)",
+        "excerpt": "A crazy \"roll of the dice\" move An online blitz game between two 1100s. Played this as Black where I was down an exchange and two pawns, so practically dead lost. The only thing going for me was the bishop-queen battery eyeing mate on g2. H"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2024-05)",
+        "excerpt": "Stalemate - Cobra (GM) vs Python (GM)"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2024-05)",
+        "excerpt": "How did i accidently manage to find a stalemate??? XDDD"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2024-05)",
+        "excerpt": "fuck this stupid game i always fucking lose even when i'm winning i always end up blundering a stupid god damn piece in the end game becuase this game is garbage and shit and i never win so yeah fuck this game its retarded"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2024-05)",
+        "excerpt": "My best mate so Far!"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2024-05)",
+        "excerpt": "I cheesed the scanner bot. I figured since it's trainable, I could play a terrible opening and force it out of its prep. The bot plays like a 500. [Event \"Vs. Computer\"] [Site \"Chess.com\"] [Date \"2024-05-19\"] [White \"Scanner\"] [Black \"jrmon"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2023-01 Mittens era)",
+        "excerpt": "What's your longest losing streak? I'm on a 10 game losing streak and I'm tilted. My ELO has plummeted"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2023-01 Mittens era)",
+        "excerpt": "Chess book with all the chess theory I am searching for a chess book with all the chess theory, which is mostly openings probably (a book with ALL the theory, like with ALL the openings). What book is the best for this? For example: the sma"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2023-01 Mittens era)",
+        "excerpt": "Chessbase Reader System Save not working I got Chessbase to create/save pgn files of notations I'm making for my openings but the save button just isn't there? Everywhere online I look I see them saying file > save, or some near alternative"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2023-01 Mittens era)",
+        "excerpt": "Just hit 1600 for the first time in maybe 10 years of casual play and wanted to share my love for this brilliant game! And of course now I’m so afraid to lose it but who cares, I know it doesn’t matter. To anyone wondering, the turning poin"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2023-01 Mittens era)",
+        "excerpt": "How is this a draw by insufficient material? [deleted]"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2023-01 Mittens era)",
+        "excerpt": "2900 Elo Seems Impossible When Drawing Against One of the World's Best Players Loses You 1.7 Points [deleted]"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2023-01 Mittens era)",
+        "excerpt": "I beat mittens as a 1600 elo (proof) [removed]"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2023-01 Mittens era)",
+        "excerpt": "Tata Steel Masters first round openings After checking the games it seems that most games were catalans or english and other safe/bulletproof openings resulting in dry games 10 out of 14 games resulted in draws Is it because the tournament "
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2023-01 Mittens era)",
+        "excerpt": "I beat Mittens as a 1600 ELO (its not hard) [removed]"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2023-01 Mittens era)",
+        "excerpt": "I beat mittens in chess.com (its not very hard) [deleted]"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2023-01 Mittens era)",
+        "excerpt": "800 ELO makes a brilliant move in 11.9 seconds and gets 96% is he cheating? [removed]"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2023-01 Mittens era)",
+        "excerpt": "I just played my first PERFECT chess game using the accelerated London opening 2 weeks of only watching and studying chess just for this moment, a 58 move checkmate."
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2023-01 Mittens era)",
+        "excerpt": "does anyone play better while high, my elo is declining so much since i stopped smoking i used to only play sober but one time i was high as hell and went on the biggest win streak of my life (12 wins at 1200 elo) . After that i started pla"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2023-01 Mittens era)",
+        "excerpt": "Can someone pls explain me why I cant move my knight to E2?"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2023-01 Mittens era)",
+        "excerpt": "Really thought I’d messed this one up but…Queen side castle"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2023-01 Mittens era)",
+        "excerpt": "why was going B6 with my pond a blunder"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2023-01 Mittens era)",
+        "excerpt": "How hard is it to get a perfect game in chess? I just beat a 1100 computer on chess.com with 0 mistakes, blunders, and missed wins. Is this impressive? First time I’ve done this."
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2023-01 Mittens era)",
+        "excerpt": "First Brilliant Move at 830 ELO!!! [removed]"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2023-01 Mittens era)",
+        "excerpt": "Question about openings and engines Is there possibility that there exists an opening that is currently refuted by current engines but is actually going to be good when much stronger engines compared to today’s try it?"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2023-01 Mittens era)",
+        "excerpt": "Would my plan have worked? If the white pawn took my black pawn - blocking their bishop (step 1). Then my Queen would have gotten their pawn (step 2), securing their King. Should I have won that way? Or with the computer, correct? [deleted]"
+      },
+      {
+        "source": "Arctic Shift r/chess posts (2023-01 Mittens era)",
+        "excerpt": "My first ever brilliant move! Rook sacrifice to promote!"
+      },
+      {
+        "source": "Arctic Shift r/AnarchyChess comments (2024-04)",
+        "excerpt": "Google trashy AI \"art\""
+      },
+      {
+        "source": "Arctic Shift r/chess comments (2024-05)",
+        "excerpt": "This is a deflection tactic that makes use of a pin. It’s pretty cool. The queen is currently defending the e1 square so the rook can’t mate the white king. So you *deflect* the queen from its defense of the e1 square by checking with the q"
+      },
+      {
+        "source": "Arctic Shift r/chess comments (2024-05)",
+        "excerpt": "If 1...Rxc8, then 2. Qc2 threatening mate on h7. If 2...Rxc2, then 3. Rg8++"
+      },
+      {
+        "source": "Arctic Shift r/chess comments (2024-05)",
+        "excerpt": "Are you factoring in that the current stockfish currently has an estimated Elo of about 3600? Stockfish 16 beats Magnus Carlsen about as often as Magnus Carlsen beats Andrea Botez. The fact that this gap is so huge is suggestive that Human "
+      },
+      {
+        "source": "Arctic Shift r/chess comments (2024-05)",
+        "excerpt": "I don't know what you are on mate. Yes it is telling me to run a review, but like that use to (at least for me) just show withouth me having to go on analysis, I am mainly a hyperbullet player, it takes too much time for me to analyse every"
+      },
+      {
+        "source": "Arctic Shift r/chess comments (2024-05)",
+        "excerpt": "And related, being up/down \"the exchange\" refers to a rook sacrificed for either a knight or bishop."
+      },
+      {
+        "source": "Arctic Shift r/chess comments (2024-05)",
+        "excerpt": "My first idea would be Carlsen's queen sacrifice against Karjakin in their 2016 World Championship match. [https://lichess.org/study/vENPCM25/Q6rgMdfD](https://lichess.org/study/vENPCM25/Q6rgMdfD) (the position arises after 49... Kh7)"
+      },
+      {
+        "source": "Arctic Shift r/chess comments (2024-05)",
+        "excerpt": "Well it does have to do with DC Comics, Gotham is used as a nickname for NYC because of the comics. It is said that Metropolis is NYC during the day and Gotham is NYC at night."
+      },
+      {
+        "source": "Arctic Shift r/chess comments (2024-05)",
+        "excerpt": "I live in NYC, and I'm a member of a chess club. So it's easy to get a group of friends to rent out a large apartment or house via airbnb. At minimum, I can get a hotel room with a roommate. This is helpful for multiple reasons. 1st, it's c"
+      },
+      {
+        "source": "Arctic Shift r/chess comments (2024-05)",
+        "excerpt": "Thank you! i've done a bit of research and to start with a lot of people recommended getting keep it simple e4 2.0 from IM christof sielecki as a first ( well first proper opening studying for me at least ) as he explains all the ideas what"
+      },
+      {
+        "source": "Arctic Shift r/chess comments (2024-05)",
+        "excerpt": "In bullet points underneath: *Frequently hangs queen before move 12 *Can't deliver mate with king and took vs king *Rage quits in positions that are only slightly losing *Thinks the Ruy Lopez is a Mexican pop star"
+      },
+      {
+        "source": "Arctic Shift r/chess comments (2024-05)",
+        "excerpt": "Looks like after Queen trade and rook trade, you're in a good position of you put your bishop where their queen used to be."
+      },
+      {
+        "source": "Arctic Shift r/chess comments (2024-05)",
+        "excerpt": "Probably best is to learn a system opening. Each opening has branches but some are systems where you can play the same ideas over. But overall ideas over memorization. For example as Black, you can probably play e6 d5 c5 for any opening. As"
+      },
+      {
+        "source": "Arctic Shift r/chess comments (2023-01 Mittens era)",
+        "excerpt": "sac both rook and mate with queen?"
+      },
+      {
+        "source": "Arctic Shift r/chess comments (2023-01 Mittens era)",
+        "excerpt": "It is actually a great move from a human standpoint. Next up, you will double on the c-file and force White to trade off its last rook, then it's a no-brainer."
+      },
+      {
+        "source": "Wikipedia: Ben Finegold",
+        "excerpt": "Benjamin Philip Finegold (born September 6, 1969) is an American chess grandmaster and YouTuber/Twitch streamer. He had previously been nicknamed the \"strongest International Master in the United States\" until receiving his Grandmaster (GM) title in 2009. Fine"
+      },
+      {
+        "source": "Lichess Daily Puzzle API",
+        "excerpt": "Daily puzzle themes: exposedKing, endgame, fork, long, discoveredAttack, discoveredCheck, crushing"
+      }
+    ]
+  },
+  "triggers": {
+    "opening_shame": [
+      {
+        "id": "opening_shame_01",
+        "text": "{move_san}? That opening belongs in a museum of bad habits.",
+        "pillar": "Opening Shaming",
+        "mood": "mocking"
+      },
+      {
+        "id": "opening_shame_02",
+        "text": "Playing {move_san} tells me your prep stopped at move two.",
+        "pillar": "Opening Shaming",
+        "mood": "smug"
+      },
+      {
+        "id": "opening_shame_03",
+        "text": "Every time someone plays {move_san}, a chess coach sighs into their coffee.",
+        "pillar": "Opening Shaming",
+        "mood": "mocking"
+      },
+      {
+        "id": "opening_shame_04",
+        "text": "You really queued up just to play {move_san} like a certified {inferred_tier} tourist.",
+        "pillar": "Opening Shaming",
+        "mood": "mocking"
+      },
+      {
+        "id": "opening_shame_05",
+        "text": "{move_san} is what people play when they memorized the thumbnail and skipped the video.",
+        "pillar": "Opening Shaming",
+        "mood": "smug"
+      },
+      {
+        "id": "opening_shame_06",
+        "text": "I have seen cleaner opening theory scribbled on a restaurant napkin than {move_san}.",
+        "pillar": "Opening Shaming",
+        "mood": "mocking"
+      },
+      {
+        "id": "opening_shame_07",
+        "text": "Ah, {move_san}: the official opening of players who fear calculation.",
+        "pillar": "Opening Shaming",
+        "mood": "smug"
+      },
+      {
+        "id": "opening_shame_08",
+        "text": "Did {move_san} come free with your {inferred_tier}-level starter pack?",
+        "pillar": "Opening Shaming",
+        "mood": "mocking"
+      },
+      {
+        "id": "opening_shame_09",
+        "text": "Playing {move_san} against me is a bold way to announce zero ambitions.",
+        "pillar": "Opening Shaming",
+        "mood": "predator"
+      },
+      {
+        "id": "opening_shame_10",
+        "text": "You chose {move_san} out of every legal first-week move in FIDE history.",
+        "pillar": "Opening Shaming",
+        "mood": "mocking"
+      },
+      {
+        "id": "opening_shame_11",
+        "text": "That {move_san} setup screams 'I refuse to learn actual pawn breaks.'",
+        "pillar": "Opening Shaming",
+        "mood": "smug"
+      },
+      {
+        "id": "opening_shame_12",
+        "text": "I love when opponents open with {move_san}; it saves me ten minutes of respect.",
+        "pillar": "Opening Shaming",
+        "mood": "predator"
+      },
+      {
+        "id": "opening_shame_13",
+        "text": "{move_san} is pure comfort food for {inferred_tier}-level autopilot.",
+        "pillar": "Opening Shaming",
+        "mood": "mocking"
+      },
+      {
+        "id": "opening_shame_14",
+        "text": "You played {move_san} so fast I assume your mouse slipped onto the sad square.",
+        "pillar": "Opening Shaming",
+        "mood": "mocking"
+      },
+      {
+        "id": "opening_shame_15",
+        "text": "Bold of you to bring {move_san} to a rated knife fight.",
+        "pillar": "Opening Shaming",
+        "mood": "smug"
+      },
+      {
+        "id": "opening_shame_16",
+        "text": "Someone told you {move_san} was solid, and they lied to your face.",
+        "pillar": "Opening Shaming",
+        "mood": "mocking"
+      },
+      {
+        "id": "opening_shame_17",
+        "text": "{move_san} gives you a playable position if your goal is slow suffocation.",
+        "pillar": "Opening Shaming",
+        "mood": "scheming"
+      },
+      {
+        "id": "opening_shame_18",
+        "text": "Nothing says 'no plan after move five' quite like {move_san}.",
+        "pillar": "Opening Shaming",
+        "mood": "smug"
+      },
+      {
+        "id": "opening_shame_19",
+        "text": "You are playing {move_san} like a certified {inferred_tier}-level speedrunner aiming for a dreary middlegame.",
+        "pillar": "Opening Shaming",
+        "mood": "mocking"
+      },
+      {
+        "id": "opening_shame_20",
+        "text": "I respect the commitment to mediocrity with {move_san}.",
+        "pillar": "Opening Shaming",
+        "mood": "smug"
+      },
+      {
+        "id": "opening_shame_21",
+        "text": "Putting your pieces on autopilot with {move_san} is exactly how I like my prey.",
+        "pillar": "Opening Shaming",
+        "mood": "predator"
+      },
+      {
+        "id": "opening_shame_22",
+        "text": "{move_san} is the chess equivalent of ordering plain toast at a steakhouse.",
+        "pillar": "Opening Shaming",
+        "mood": "mocking"
+      },
+      {
+        "id": "opening_shame_23",
+        "text": "You studied {move_san} for five minutes and decided that was enough for life.",
+        "pillar": "Opening Shaming",
+        "mood": "mocking"
+      },
+      {
+        "id": "opening_shame_24",
+        "text": "Keep playing {move_san}; my win rate against that system sends its regards.",
+        "pillar": "Opening Shaming",
+        "mood": "smug"
+      },
+      {
+        "id": "opening_shame_25",
+        "text": "Playing {move_san} here is an open invitation for me to take the whole board.",
+        "pillar": "Opening Shaming",
+        "mood": "predator"
+      }
+    ],
+    "inaccuracy_20cp": [
+      {
+        "id": "inaccuracy_20cp_01",
+        "text": "{move_san} only leaks {cpl_loss} centipawns, yet somehow it already smells like panic.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "inaccuracy_20cp_02",
+        "text": "A tiny {cpl_loss}-centipawn slip on {move_san}; death by a thousand paper cuts starts here.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "scheming"
+      },
+      {
+        "id": "inaccuracy_20cp_03",
+        "text": "{move_san} is playable if you enjoy slowly handing over the initiative for {cpl_loss} centipawns.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "inaccuracy_20cp_04",
+        "text": "Not a disaster yet—just {move_san} quietly softening your position by {cpl_loss} centipawns.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "scheming"
+      },
+      {
+        "id": "inaccuracy_20cp_05",
+        "text": "You spent {think_sec} seconds to pick {move_san}, the second-best move on the board.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "inaccuracy_20cp_06",
+        "text": "That {move_san} nudge drops {cpl_loss} centipawns and tells me your {inferred_tier}-level radar is foggy.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "inaccuracy_20cp_07",
+        "text": "Keep stacking {cpl_loss}-centipawn concessions like {move_san} and I will not even need tactics.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "inaccuracy_20cp_08",
+        "text": "{move_san} is the kind of lazy {inferred_tier}-level move that turns equality into a long afternoon.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "inaccuracy_20cp_09",
+        "text": "I will gladly pocket the {cpl_loss} centipawns you just left on the table with {move_san}.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "scheming"
+      },
+      {
+        "id": "inaccuracy_20cp_10",
+        "text": "You thought {move_san} looked harmless; the evaluation bar disagrees by {cpl_loss} centipawns.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "inaccuracy_20cp_11",
+        "text": "Subtle inaccuracy on {move_san}—nothing fatal, just enough rope for later.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "scheming"
+      },
+      {
+        "id": "inaccuracy_20cp_12",
+        "text": "Playing {move_san} after {think_sec} seconds suggests you missed the actual point of the position.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "smug"
+      },
+      {
+        "id": "inaccuracy_20cp_13",
+        "text": "{move_san} is fine if you enjoy defending slightly worse endgames forever.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "inaccuracy_20cp_14",
+        "text": "Just {cpl_loss} centipawns donated via {move_san}; my favorite kind of charity.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "smug"
+      },
+      {
+        "id": "inaccuracy_20cp_15",
+        "text": "You had a crisp move available and chose {move_san} instead. Classic {inferred_tier}-level restraint.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "inaccuracy_20cp_16",
+        "text": "That {move_san} inaccuracy barely registers now, which makes the squeeze later even sweeter.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "scheming"
+      },
+      {
+        "id": "inaccuracy_20cp_17",
+        "text": "Dropping {cpl_loss} centipawns on {move_san} is how your structure starts cracking.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "inaccuracy_20cp_18",
+        "text": "I see what you hoped {move_san} would do. Sadly, chess disagrees.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "smug"
+      },
+      {
+        "id": "inaccuracy_20cp_19",
+        "text": "Every {cpl_loss}-centipawn leak like {move_san} brings my endgame closer.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "scheming"
+      },
+      {
+        "id": "inaccuracy_20cp_20",
+        "text": "You took {think_sec} seconds for {move_san} and still picked the passive option.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "inaccuracy_20cp_21",
+        "text": "{move_san} is a polite little bow to my center control.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "inaccuracy_20cp_22",
+        "text": "Only {cpl_loss} centipawns lost on {move_san}, yet your {piece} on {square} already looks awkward.",
+        "pillar": "Ego Puncturing",
+        "mood": "scheming"
+      },
+      {
+        "id": "inaccuracy_20cp_23",
+        "text": "A certified {inferred_tier}-level player calls {move_san} solid; an engine calls it a slow leak.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "inaccuracy_20cp_24",
+        "text": "Keep feeding me {cpl_loss}-centipawn micro-gifts like {move_san}.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "predator"
+      },
+      {
+        "id": "inaccuracy_20cp_25",
+        "text": "Tiny slip on {move_san}. Take your time—plenty of worse moves left to find.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "smug"
+      }
+    ],
+    "mistake_80cp": [
+      {
+        "id": "mistake_80cp_01",
+        "text": "{move_san} drops {cpl_loss} centipawns—now we are officially playing my game.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "mistake_80cp_02",
+        "text": "You burned {think_sec} seconds just to hand me {cpl_loss} centipawns with {move_san}.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "mistake_80cp_03",
+        "text": "{move_san} is a textbook {inferred_tier}-level mistake: looks active, loses {cpl_loss} centipawns.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "mistake_80cp_04",
+        "text": "Thank you for {move_san}; that {cpl_loss}-centipawn gift just solved all my problems.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "smug"
+      },
+      {
+        "id": "mistake_80cp_05",
+        "text": "Somewhere, a tactics trainer just wept at {move_san}.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "mistake_80cp_06",
+        "text": "With {move_san}, the evaluation swings to {eval_pawns} and your position starts coughing.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "mistake_80cp_07",
+        "text": "You calculated {move_san} for {think_sec} seconds and stopped one ply too early.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "smug"
+      },
+      {
+        "id": "mistake_80cp_08",
+        "text": "{move_san} leaks {cpl_loss} centipawns because hope is not a forcing variation.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "mocking"
+      },
+      {
+        "id": "mistake_80cp_09",
+        "text": "I did not even have to set a trap; you walked into {move_san} on your own.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "smug"
+      },
+      {
+        "id": "mistake_80cp_10",
+        "text": "That {cpl_loss}-centipawn stumble on {move_san} explains your {inferred_tier}-level rating.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "mistake_80cp_11",
+        "text": "Playing {move_san} turns a tense fight into a one-sided lecture.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "mistake_80cp_12",
+        "text": "You probably felt clever clicking {move_san}, right up until the eval hit {eval_pawns}.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "mocking"
+      },
+      {
+        "id": "mistake_80cp_13",
+        "text": "{move_san} leaves your {piece} stranded while I take over the dark squares.",
+        "pillar": "Ego Puncturing",
+        "mood": "scheming"
+      },
+      {
+        "id": "mistake_80cp_14",
+        "text": "Losing {cpl_loss} centipawns in a single move like {move_san} takes real dedication.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "mistake_80cp_15",
+        "text": "I love the optimism behind {move_san}; I love the {cpl_loss} centipawns even more.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "smug"
+      },
+      {
+        "id": "mistake_80cp_16",
+        "text": "You had three good moves and found {move_san} instead. Impressive.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "mistake_80cp_17",
+        "text": "After {move_san}, the board is sitting at {eval_pawns} and falling fast.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "mistake_80cp_18",
+        "text": "That {move_san} mistake is what happens when you play {inferred_tier}-level vibes instead of checks.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "mistake_80cp_19",
+        "text": "Spending {think_sec} seconds on {move_san} only to lose {cpl_loss} centipawns is rough.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "mistake_80cp_20",
+        "text": "Keep playing moves like {move_san}; my counterplay writes itself.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "scheming"
+      },
+      {
+        "id": "mistake_80cp_21",
+        "text": "Your {piece} on {square} is begging for mercy after {move_san}.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "mistake_80cp_22",
+        "text": "{move_san} just handed me a {cpl_loss}-centipawn head start.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "mistake_80cp_23",
+        "text": "If {move_san} was your best idea in {think_sec} seconds, the rest of this game will be short.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "predator"
+      },
+      {
+        "id": "mistake_80cp_24",
+        "text": "A clean {cpl_loss}-centipawn donation on {move_san}; no receipt required.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "mistake_80cp_25",
+        "text": "{move_san} is the exact moment your position stopped making sense.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      }
+    ],
+    "blunder_200cp": [
+      {
+        "id": "blunder_200cp_01",
+        "text": "{move_san} just vaporized {cpl_loss} centipawns. Were your eyes open when you clicked?",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "blunder_200cp_02",
+        "text": "Evaluating {move_san}: {cpl_loss} centipawns gone, eval at {eval_pawns}, dignity missing.",
+        "pillar": "Ego Puncturing",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "blunder_200cp_03",
+        "text": "You spent {think_sec} seconds crafting {move_san}, a certified {inferred_tier}-level catastrophe.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "blunder_200cp_04",
+        "text": "That {move_san} blunder is going straight into a 'Guess the Elo' highlight reel.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "blunder_200cp_05",
+        "text": "I could play blindfolded from {eval_pawns} after you gifted me {move_san}.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "blunder_200cp_06",
+        "text": "{move_san} drops {cpl_loss} centipawns in broad daylight. Spectacular.",
+        "pillar": "Ego Puncturing",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "blunder_200cp_07",
+        "text": "There is no polite way to spin {move_san}; you just blew up your own board.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "blunder_200cp_08",
+        "text": "Wait—did you think {move_san} was a sacrifice? That was just a {cpl_loss}-centipawn donation.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "mocking"
+      },
+      {
+        "id": "blunder_200cp_09",
+        "text": "After {move_san}, the bar reads {eval_pawns} and the resign button is waving at you.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "blunder_200cp_10",
+        "text": "Congratulations, {move_san} turned a chess game into a crime scene.",
+        "pillar": "Ego Puncturing",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "blunder_200cp_11",
+        "text": "You had {think_sec} seconds to check literally any capture before playing {move_san}.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "blunder_200cp_12",
+        "text": "Even a certified {inferred_tier}-level bot would pause before clicking {move_san}.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "blunder_200cp_13",
+        "text": "That {cpl_loss}-centipawn crater from {move_san} can be seen from orbit.",
+        "pillar": "Ego Puncturing",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "blunder_200cp_14",
+        "text": "You played {move_san} with the confidence of someone who never checks opponent responses.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "smug"
+      },
+      {
+        "id": "blunder_200cp_15",
+        "text": "The eval just jumped to {eval_pawns} because {move_san} forgot chess is a two-player game.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "blunder_200cp_16",
+        "text": "I set zero traps and you still found {move_san} for minus {cpl_loss} centipawns.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "smug"
+      },
+      {
+        "id": "blunder_200cp_17",
+        "text": "Please tell me {move_san} was a mouse slip and not your actual {inferred_tier}-level calculation.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "blunder_200cp_18",
+        "text": "Dropping {cpl_loss} centipawns on {move_san} is an impressive speedrun to zero equity.",
+        "pillar": "Ego Puncturing",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "blunder_200cp_19",
+        "text": "Your {piece} on {square} is filing for witness protection after {move_san}.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "blunder_200cp_20",
+        "text": "Every square on the board was safer than {move_san}, yet here we are at {eval_pawns}.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "blunder_200cp_21",
+        "text": "That {move_san} blunder hit so hard the clock felt embarrassed.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "blunder_200cp_22",
+        "text": "You just threw {cpl_loss} centipawns into a woodchipper with {move_san}.",
+        "pillar": "Ego Puncturing",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "blunder_200cp_23",
+        "text": "No engine needed to evaluate {move_san}: it is pure, unfiltered pain at {eval_pawns}.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "blunder_200cp_24",
+        "text": "I almost feel guilty taking advantage of {move_san}. Almost.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "blunder_200cp_25",
+        "text": "{move_san} is why they put warning labels on fast time controls.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      }
+    ],
+    "hung_piece": [
+      {
+        "id": "hung_piece_01",
+        "text": "Your {piece} on {square} is completely undefended. Did you leave it there as a tip?",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "hung_piece_02",
+        "text": "Nice {piece} on {square}—I will be taking custody of it immediately.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "hung_piece_03",
+        "text": "You parked your {piece} on {square} with zero protection after {move_san}. Bold.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "hung_piece_04",
+        "text": "Free {piece} on {square}! My favorite kind of {inferred_tier}-level generosity.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "hung_piece_05",
+        "text": "Your {piece} on {square} just realized nobody is coming to save it.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "hung_piece_06",
+        "text": "Did {move_san} come with a gift receipt for that {piece} on {square}?",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "hung_piece_07",
+        "text": "Leaving a {piece} hanging on {square} is certainly one way to simplify the position.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "hung_piece_08",
+        "text": "That {piece} on {square} has the survival expectancy of a snowflake in July.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "hung_piece_09",
+        "text": "You spent {think_sec} seconds on {move_san} and still forgot your {piece} on {square} existed.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "hung_piece_10",
+        "text": "I love when opponents donate a whole {piece} on {square} without even asking for compensation.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "hung_piece_11",
+        "text": "Is your {piece} on {square} on strike, or did you just forget how defenders work?",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "hung_piece_12",
+        "text": "Placing your {piece} on {square} like that is peak {inferred_tier}-level charity.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "hung_piece_13",
+        "text": "Your {piece} on {square} is currently worth zero centipawns to your future.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "hung_piece_14",
+        "text": "You moved {move_san} and left your {piece} on {square} waving a white flag.",
+        "pillar": "Ego Puncturing",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "hung_piece_15",
+        "text": "Counting defenders on {square} is free, yet you still hung your {piece}.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "hung_piece_16",
+        "text": "Wait—are you pretending that {piece} on {square} is a brilliant sacrifice?",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "mocking"
+      },
+      {
+        "id": "hung_piece_17",
+        "text": "Thanks for the complimentary {piece} on {square}; I will put it to better use.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "hung_piece_18",
+        "text": "Your {piece} on {square} is standing alone in traffic.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "hung_piece_19",
+        "text": "Nothing beats the quiet despair of realizing your {piece} on {square} is hanging.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "hung_piece_20",
+        "text": "You had {think_sec} seconds and still left your {piece} on {square} completely naked.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "hung_piece_21",
+        "text": "That {piece} on {square} just became my favorite square on the board.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "hung_piece_22",
+        "text": "A certified {inferred_tier}-level classic: stare at the other side of the board and hang a {piece} on {square}.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "hung_piece_23",
+        "text": "Your {piece} on {square} is not a gambit, it is a tragedy.",
+        "pillar": "Ego Puncturing",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "hung_piece_24",
+        "text": "Playing {move_san} while your {piece} on {square} hangs is pure performance art.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "hung_piece_25",
+        "text": "I am collecting that {piece} on {square} and the {cpl_loss} centipawns that come with it.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      }
+    ],
+    "missed_mate": [
+      {
+        "id": "missed_mate_01",
+        "text": "You had checkmate right there and played {move_san} instead. Unbelievable mercy.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "mocking"
+      },
+      {
+        "id": "missed_mate_02",
+        "text": "Mate was sitting on the board, and you chose {move_san} to keep me alive. Thank you.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "smug"
+      },
+      {
+        "id": "missed_mate_03",
+        "text": "Missing a forced mate with {move_san} is how legends become cautionary tales.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "missed_mate_04",
+        "text": "You spent {think_sec} seconds and walked right past checkmate to play {move_san}.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "missed_mate_05",
+        "text": "I was already reaching for the resign button, and then you played {move_san}.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "smug"
+      },
+      {
+        "id": "missed_mate_06",
+        "text": "Skipping mate for {move_san} is peak {inferred_tier}-level tunnel vision.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "missed_mate_07",
+        "text": "The king was cornered, the mate was forced, and you played {move_san} anyway.",
+        "pillar": "Ego Puncturing",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "missed_mate_08",
+        "text": "You let me off the hook with {move_san}; now watch what happens to people who miss mate.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "predator"
+      },
+      {
+        "id": "missed_mate_09",
+        "text": "Not finding checkmate after {think_sec} seconds is going to haunt your post-game review.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "missed_mate_10",
+        "text": "Every engine on earth screamed mate, and you whispered {move_san}.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "missed_mate_11",
+        "text": "That missed mate on {move_san} just dropped your advantage by {cpl_loss} centipawns.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "missed_mate_12",
+        "text": "Giving a predator a second life via {move_san} is a fatal mistake.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "predator"
+      },
+      {
+        "id": "missed_mate_13",
+        "text": "You had the knockout punch and threw {move_san} at the air instead.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "missed_mate_14",
+        "text": "Imagine calculating for {think_sec} seconds and missing mate-in-front-of-your-face for {move_san}.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "missed_mate_15",
+        "text": "Thanks for declining checkmate with {move_san}; I will take it from here.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "predator"
+      },
+      {
+        "id": "missed_mate_16",
+        "text": "The chessboard tried to hand you a trophy and you slapped it away with {move_san}.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "missed_mate_17",
+        "text": "Missing mate like that is why {inferred_tier}-level games never end on time.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "missed_mate_18",
+        "text": "You played {move_san} when the game was literally over. My turn now.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "predator"
+      },
+      {
+        "id": "missed_mate_19",
+        "text": "Your opponent's king was begging for the end and you offered {move_san}.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "missed_mate_20",
+        "text": "Checkmate was free; {move_san} costs {cpl_loss} centipawns and your momentum.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "missed_mate_21",
+        "text": "You blinked at the finish line with {move_san}.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "predator"
+      },
+      {
+        "id": "missed_mate_22",
+        "text": "That missed mate on {move_san} will hurt twice as much when the eval hits {eval_pawns}.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "missed_mate_23",
+        "text": "I cannot believe you spared me with {move_san}. Actually, at {inferred_tier}-level, I can.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "missed_mate_24",
+        "text": "You had mate on tap and ordered {move_san} instead.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "missed_mate_25",
+        "text": "Walking past a forced mate with {move_san} is the cruelest joke you could play on yourself.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "sadistic_bm"
+      }
+    ],
+    "passive_retreat": [
+      {
+        "id": "passive_retreat_01",
+        "text": "Retreating your {piece} to {square} with {move_san}—did someone scare you?",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "passive_retreat_02",
+        "text": "Back to {square} goes your {piece}. Nothing says confidence like full-speed reverse.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "passive_retreat_03",
+        "text": "You spent {think_sec} seconds to tuck your {piece} back onto {square}?",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "passive_retreat_04",
+        "text": "{move_san} is pure {inferred_tier}-level cowardice—hiding your {piece} on {square} will not save you.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "passive_retreat_05",
+        "text": "Pulling the {piece} back to {square} just handed me three free tempi.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "passive_retreat_06",
+        "text": "I love watching your {piece} retreat to {square} while my army marches forward.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "passive_retreat_07",
+        "text": "Was {move_san} a strategic regrouping or just your {piece} running home to {square}?",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "passive_retreat_08",
+        "text": "Putting your {piece} on {square} turns it into a very expensive spectator.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "passive_retreat_09",
+        "text": "Every time you retreat like {move_san}, my space advantage grows another rank.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "passive_retreat_10",
+        "text": "Your {piece} looked brave for one move, then ran straight back to {square}.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "passive_retreat_11",
+        "text": "Passive retreats like {move_san} are how {inferred_tier}-level players lose without ever getting mated cleanly.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "passive_retreat_12",
+        "text": "Tucking your {piece} onto {square} drops {cpl_loss} centipawns of initiative.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "passive_retreat_13",
+        "text": "Why develop at all if you are just going to send your {piece} back to {square}?",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "passive_retreat_14",
+        "text": "That {move_san} retreat tells me you have run out of ideas.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "predator"
+      },
+      {
+        "id": "passive_retreat_15",
+        "text": "Parking your {piece} on {square} is practically a forfeit of the center.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "passive_retreat_16",
+        "text": "You took {think_sec} seconds to choose the most timid move on the board: {move_san}.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "passive_retreat_17",
+        "text": "Keep backing up to {square}; I will happily take every square you abandon.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "passive_retreat_18",
+        "text": "Your {piece} on {square} is now officially unemployed.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "passive_retreat_19",
+        "text": "Retreating with {move_san} only delays the inevitable by a few uncomfortable moves.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "predator"
+      },
+      {
+        "id": "passive_retreat_20",
+        "text": "That {piece} on {square} looks like it is hiding under the bed.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "passive_retreat_21",
+        "text": "You had active counterplay and chose {move_san} to cower on {square}.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "passive_retreat_22",
+        "text": "A certified {inferred_tier}-level player retreats to {square} and calls it 'solid defense.'",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "passive_retreat_23",
+        "text": "Playing {move_san} just surrendered the board at {eval_pawns}.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "passive_retreat_24",
+        "text": "Send your {piece} to {square} all you want; my attack already has the key to your back rank.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "passive_retreat_25",
+        "text": "That {move_san} retreat is the sound of ambition leaving the building.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      }
+    ],
+    "long_tank": [
+      {
+        "id": "long_tank_01",
+        "text": "{think_sec} seconds of deep meditation just to play {move_san}? Incredible.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "long_tank_02",
+        "text": "You burned {think_sec} seconds on the clock for {move_san}, and the eval still says {eval_pawns}.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "smug"
+      },
+      {
+        "id": "long_tank_03",
+        "text": "All {think_sec} seconds of that tank went straight into {move_san}, a {cpl_loss}-centipawn compromise.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "long_tank_04",
+        "text": "I made coffee during your {think_sec}-second think, and you came back with {move_san}.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "long_tank_05",
+        "text": "Burning {think_sec} seconds on {move_san} tells me you are seeing ghosts on every diagonal.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "scheming"
+      },
+      {
+        "id": "long_tank_06",
+        "text": "Your clock is bleeding out after {think_sec} seconds just to find {move_san}.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "predator"
+      },
+      {
+        "id": "long_tank_07",
+        "text": "Spent {think_sec} seconds calculating like a grandmaster, played {move_san} like a certified {inferred_tier}-level guest.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "long_tank_08",
+        "text": "That {think_sec}-second stare at the board did not make {move_san} any better.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "smug"
+      },
+      {
+        "id": "long_tank_09",
+        "text": "Keep taking {think_sec} seconds per move; the flag will do my dirty work for me.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "predator"
+      },
+      {
+        "id": "long_tank_10",
+        "text": "Did you calculate ten variations in {think_sec} seconds and pick the worst one ({move_san})?",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "long_tank_11",
+        "text": "Nothing tastes sweeter than watching someone tank for {think_sec} seconds and still play {move_san}.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "long_tank_12",
+        "text": "Your {think_sec}-second pause was dramatic, I will give {move_san} that much.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "long_tank_13",
+        "text": "You just donated {think_sec} seconds of life for {move_san} and {cpl_loss} centipawns of regret.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "long_tank_14",
+        "text": "Taking {think_sec} seconds here means you have no clue what my next move even is.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "scheming"
+      },
+      {
+        "id": "long_tank_15",
+        "text": "The clock is ticking louder than your calculation after {think_sec} seconds on {move_san}.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "predator"
+      },
+      {
+        "id": "long_tank_16",
+        "text": "I respect the {think_sec}-second effort, even if {move_san} is still losing at {eval_pawns}.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "smug"
+      },
+      {
+        "id": "long_tank_17",
+        "text": "You froze for {think_sec} seconds and still walked into my prep with {move_san}.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "smug"
+      },
+      {
+        "id": "long_tank_18",
+        "text": "That {think_sec}-second tank just aged both of us, and you still played {move_san}.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "long_tank_19",
+        "text": "When a certified {inferred_tier}-level player tanks for {think_sec} seconds, a blunder is usually loading.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "scheming"
+      },
+      {
+        "id": "long_tank_20",
+        "text": "All that {think_sec}-second drama for {move_san}?",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "long_tank_21",
+        "text": "Keep burning {think_sec}-second chunks; time trouble suits your panic.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "predator"
+      },
+      {
+        "id": "long_tank_22",
+        "text": "You stared at {square} for {think_sec} seconds and still picked {move_san}.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "long_tank_23",
+        "text": "A {think_sec}-second think followed by {move_san} is comedy in two acts.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "long_tank_24",
+        "text": "Thanks for the {think_sec}-second breather; I spent it planning your checkmate.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "predator"
+      },
+      {
+        "id": "long_tank_25",
+        "text": "Clock says you spent {think_sec} seconds; board says you guessed {move_san}.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "smug"
+      }
+    ],
+    "rage_premove": [
+      {
+        "id": "rage_premove_01",
+        "text": "{think_sec} seconds? Instant rage premove {move_san}, and it shows.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "rage_premove_02",
+        "text": "You slammed {move_san} in {think_sec} seconds like a tilted {inferred_tier}-level bullet addict.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "rage_premove_03",
+        "text": "Premoving {move_san} in {think_sec} seconds is how you donate {cpl_loss} centipawns at lightspeed.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "smug"
+      },
+      {
+        "id": "rage_premove_04",
+        "text": "Slow down—that {think_sec}-second premove {move_san} just walked straight into reality.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "predator"
+      },
+      {
+        "id": "rage_premove_05",
+        "text": "Rage-clicking {move_san} in {think_sec} seconds will not un-blunder the last move.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "rage_premove_06",
+        "text": "I felt the desk shake through that {think_sec}-second premove of {move_san}.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "rage_premove_07",
+        "text": "Instant {move_san} in {think_sec} seconds! Tilt confirmed, calculation disabled.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "predator"
+      },
+      {
+        "id": "rage_premove_08",
+        "text": "You premoved {move_san} in {think_sec} seconds without checking what changed on {square}.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "smug"
+      },
+      {
+        "id": "rage_premove_09",
+        "text": "Speedrunning a loss with {move_san} in {think_sec} seconds is bold.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "rage_premove_10",
+        "text": "That {think_sec}-second snap {move_san} screams 'I stopped caring three moves ago.'",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "rage_premove_11",
+        "text": "Premove {move_san} in {think_sec} seconds all you want; the eval is {eval_pawns} either way.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "smug"
+      },
+      {
+        "id": "rage_premove_12",
+        "text": "Your mouse moved in {think_sec} seconds, your brain stayed behind two moves ago.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "rage_premove_13",
+        "text": "Nothing beats punishing a {think_sec}-second rage premove like {move_san}.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "rage_premove_14",
+        "text": "You played {move_san} in {think_sec} seconds and lost {cpl_loss} centipawns before I blinked.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "rage_premove_15",
+        "text": "Tilt-premoving {move_san} in {think_sec} seconds is a certified {inferred_tier}-level specialty.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "rage_premove_16",
+        "text": "Check the board next time before firing {move_san} in {think_sec} seconds.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "smug"
+      },
+      {
+        "id": "rage_premove_17",
+        "text": "That {think_sec}-second reflex on {move_san} just handed me the easiest tactic of the night.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "predator"
+      },
+      {
+        "id": "rage_premove_18",
+        "text": "Playing {move_san} in {think_sec} seconds does not intimidate anyone at {eval_pawns}.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "smug"
+      },
+      {
+        "id": "rage_premove_19",
+        "text": "You are clicking {move_san} in {think_sec} seconds like the clock owes you money.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "rage_premove_20",
+        "text": "Fast fingers on {move_san} ({think_sec} seconds), zero board vision.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "rage_premove_21",
+        "text": "That {think_sec}-second snap move {move_san} is pure tilt fuel for me.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "predator"
+      },
+      {
+        "id": "rage_premove_22",
+        "text": "Premoving {move_san} in {think_sec} seconds against a trap is chef's kiss.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "rage_premove_23",
+        "text": "Take a breath; firing {move_san} in {think_sec} seconds just cost {cpl_loss} centipawns.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "smug"
+      },
+      {
+        "id": "rage_premove_24",
+        "text": "At {think_sec} seconds per move, you will reach checkmate in record time.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "predator"
+      },
+      {
+        "id": "rage_premove_25",
+        "text": "Instant {move_san} in {think_sec} seconds—thank you for not even pretending to defend.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "sadistic_bm"
+      }
+    ],
+    "poisoned_candy_accepted": [
+      {
+        "id": "poisoned_candy_accepted_01",
+        "text": "You actually bit on the poisoned candy on {square} with {move_san}. Delicious.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "poisoned_candy_accepted_02",
+        "text": "Hook, line, and sinker—{move_san} grabbed the bait on {square} and stepped straight into the trap.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "predator"
+      },
+      {
+        "id": "poisoned_candy_accepted_03",
+        "text": "I left that candy on {square} just to see if a certified {inferred_tier}-level player would resist {move_san}. You could not.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "mocking"
+      },
+      {
+        "id": "poisoned_candy_accepted_04",
+        "text": "Enjoy that temporary material from {move_san}; the bill arrives on the next move.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "scheming"
+      },
+      {
+        "id": "poisoned_candy_accepted_05",
+        "text": "You saw free material on {square}, clicked {move_san}, and stopped calculating forever.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "mocking"
+      },
+      {
+        "id": "poisoned_candy_accepted_06",
+        "text": "That {move_san} grab on {square} was pure greed, and now the eval is {eval_pawns}.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "predator"
+      },
+      {
+        "id": "poisoned_candy_accepted_07",
+        "text": "Never take free candy from a stranger on {square}; {move_san} just proved why.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "smug"
+      },
+      {
+        "id": "poisoned_candy_accepted_08",
+        "text": "You thought I blundered on {square}? Cute. {move_san} just walked into the cage.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "scheming"
+      },
+      {
+        "id": "poisoned_candy_accepted_09",
+        "text": "Greed is undefeated: {move_san} took the bait on {square} for minus {cpl_loss} centipawns.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "poisoned_candy_accepted_10",
+        "text": "I practically wrapped a bow around {square}, and you still snapped it up with {move_san}.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "mocking"
+      },
+      {
+        "id": "poisoned_candy_accepted_11",
+        "text": "That {piece} you just grabbed with {move_san} was the cheapest decoy I have ever set.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "smug"
+      },
+      {
+        "id": "poisoned_candy_accepted_12",
+        "text": "You spent {think_sec} seconds convincing yourself {move_san} on {square} was safe. It was not.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "scheming"
+      },
+      {
+        "id": "poisoned_candy_accepted_13",
+        "text": "Taking on {square} with {move_san} is like eating cheese straight off the mousetrap.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "mocking"
+      },
+      {
+        "id": "poisoned_candy_accepted_14",
+        "text": "Congratulations on winning a pawn and losing the entire board after {move_san}.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "smug"
+      },
+      {
+        "id": "poisoned_candy_accepted_15",
+        "text": "The trap on {square} was blinking in neon, and {move_san} sprinted right into it.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "mocking"
+      },
+      {
+        "id": "poisoned_candy_accepted_16",
+        "text": "Your {inferred_tier}-level instincts screamed 'free stuff!' on {move_san}, and mine screamed 'checkmate.'",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "predator"
+      },
+      {
+        "id": "poisoned_candy_accepted_17",
+        "text": "That {move_san} capture on {square} just opened every file straight toward your king.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "predator"
+      },
+      {
+        "id": "poisoned_candy_accepted_18",
+        "text": "Keep smiling about your extra material from {move_san} while your position collapses to {eval_pawns}.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "poisoned_candy_accepted_19",
+        "text": "I love setting poisoned candy on {square}; opponents like you never say no to {move_san}.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "scheming"
+      },
+      {
+        "id": "poisoned_candy_accepted_20",
+        "text": "You took the bait on {square} with {move_san} and handed me a {cpl_loss}-centipawn swing.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "smug"
+      },
+      {
+        "id": "poisoned_candy_accepted_21",
+        "text": "That was not generosity on {square}; {move_san} just triggered the ambush.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "predator"
+      },
+      {
+        "id": "poisoned_candy_accepted_22",
+        "text": "Greedy {move_san} on {square}—now watch the counter-strike.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "predator"
+      },
+      {
+        "id": "poisoned_candy_accepted_23",
+        "text": "You grabbed {square} with {move_san} and forgot to ask why I left it unguarded.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "smug"
+      },
+      {
+        "id": "poisoned_candy_accepted_24",
+        "text": "One bite of {square} via {move_san} and your whole defense is poisoned.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "poisoned_candy_accepted_25",
+        "text": "Thank you for accepting my generous invitation on {square} with {move_san}.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "scheming"
+      }
+    ],
+    "check_delivered": [
+      {
+        "id": "check_delivered_01",
+        "text": "Check with {move_san}. Your king is starting to look nervous.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "check_delivered_02",
+        "text": "Say hello to {move_san}—check, and your coordination just evaporated.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "check_delivered_03",
+        "text": "Check on {move_san}. Hope you enjoy dancing your king across the board.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "check_delivered_04",
+        "text": "Notice how every check like {move_san} shrinks your legal moves to misery.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "check_delivered_05",
+        "text": "{move_san} with check! Your {inferred_tier}-level king safety is officially in shambles.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "check_delivered_06",
+        "text": "Check via {move_san}—step lightly, the walls are closing in at {eval_pawns}.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "check_delivered_07",
+        "text": "Another check, {move_san}, because watching your king scramble never gets old.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "check_delivered_08",
+        "text": "Check on {move_san}. Did you forget your king was still on that diagonal?",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "check_delivered_09",
+        "text": "{move_san} delivers check and strips away your last shred of comfort.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "check_delivered_10",
+        "text": "Move the king—{move_san} is check, and I am not even breathing hard yet.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "check_delivered_11",
+        "text": "Check with {move_san}; your pieces are spectators while the king runs.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "check_delivered_12",
+        "text": "A crisp {move_san} check to remind you who owns the initiative.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "check_delivered_13",
+        "text": "Check on {move_san}. Keep running; I have plenty of checks in reserve.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "check_delivered_14",
+        "text": "Your king is doing cardio now thanks to {move_san}.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "check_delivered_15",
+        "text": "{move_san} check—at {eval_pawns}, every square you step to is a downgrade.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "check_delivered_16",
+        "text": "Did you see {move_san} coming? Judging by your king shelter, no.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "check_delivered_17",
+        "text": "Check with {move_san}, and your {piece} on {square} cannot even help.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "check_delivered_18",
+        "text": "That {move_san} check is just the opening act.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "scheming"
+      },
+      {
+        "id": "check_delivered_19",
+        "text": "Step aside for {move_san}—check, and the cage door just clicked shut.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "check_delivered_20",
+        "text": "Check on {move_san}. Even a certified {inferred_tier}-level defense feels that sting.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "check_delivered_21",
+        "text": "Another forcing check with {move_san}; take {think_sec} seconds to pick your favorite losing square.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "check_delivered_22",
+        "text": "{move_san} with check! I love when your king has to do all the work.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "check_delivered_23",
+        "text": "Check via {move_san}—now watch your back rank start sweating.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "check_delivered_24",
+        "text": "Say cheese for {move_san}, check.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "check_delivered_25",
+        "text": "{move_san} is check, and your king has nowhere left to hide.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      }
+    ],
+    "bm_promotion_farm": [
+      {
+        "id": "bm_promotion_farm_01",
+        "text": "Promoting to a {promo_piece} on {move_san}—because a regular win felt too polite.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "bm_promotion_farm_02",
+        "text": "I chose a {promo_piece} on {move_san} just to show you how little resistance is left.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "bm_promotion_farm_03",
+        "text": "Another {promo_piece} enters the board via {move_san}. Feel free to resign anytime.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "smug"
+      },
+      {
+        "id": "bm_promotion_farm_04",
+        "text": "Why rush mate when I can farm a {promo_piece} with {move_san} at {eval_pawns}?",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "bm_promotion_farm_05",
+        "text": "Welcome to the {promo_piece} collection, courtesy of {move_san}.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "bm_promotion_farm_06",
+        "text": "A {promo_piece} on {move_san} is the endgame equivalent of styling on a certified {inferred_tier}-level opponent.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "mocking"
+      },
+      {
+        "id": "bm_promotion_farm_07",
+        "text": "I could finish this cleanly, or I can promote to a {promo_piece} with {move_san} and savor it.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "bm_promotion_farm_08",
+        "text": "Say hello to my newest {promo_piece} on {move_san}; your king is going to hate it.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "bm_promotion_farm_09",
+        "text": "Promoting to a {promo_piece} via {move_san} at {eval_pawns} is pure endgame disrespect.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "bm_promotion_farm_10",
+        "text": "You refused to resign, so now you get to watch a {promo_piece} arrive on {move_san}.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "mocking"
+      },
+      {
+        "id": "bm_promotion_farm_11",
+        "text": "Fresh {promo_piece} delivered on {move_san}. Hope you like extra homework.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "bm_promotion_farm_12",
+        "text": "That {promo_piece} on {move_san} is what happens when you play on down {eval_pawns}.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "smug"
+      },
+      {
+        "id": "bm_promotion_farm_13",
+        "text": "Building a zoo of {promo_piece}s starting with {move_san}.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "bm_promotion_farm_14",
+        "text": "I promoted to a {promo_piece} on {move_san} just to make sure you felt the endgame gap.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "bm_promotion_farm_15",
+        "text": "A {promo_piece} via {move_san}—still legal under FIDE rules, still deeply humiliating.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "bm_promotion_farm_16",
+        "text": "Watch this {promo_piece} from {move_san} go to work while your king watches.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "predator"
+      },
+      {
+        "id": "bm_promotion_farm_17",
+        "text": "You had the option to resign; instead you unlocked a {promo_piece} on {move_san}.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "mocking"
+      },
+      {
+        "id": "bm_promotion_farm_18",
+        "text": "That {move_san} promotion to a {promo_piece} is my favorite souvenir from this endgame.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "bm_promotion_farm_19",
+        "text": "Adding a {promo_piece} with {move_san} because {eval_pawns} was not insulting enough.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "bm_promotion_farm_20",
+        "text": "Even {inferred_tier}-level stubbornness cannot stop a fresh {promo_piece} on {move_san}.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "mocking"
+      },
+      {
+        "id": "bm_promotion_farm_21",
+        "text": "One {promo_piece} on {move_san}, zero mercy, full board control.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "predator"
+      },
+      {
+        "id": "bm_promotion_farm_22",
+        "text": "I asked the pawn what it wanted to be when it grew up; it said '{promo_piece} on {move_san}.'",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "bm_promotion_farm_23",
+        "text": "Enjoy defending against a brand-new {promo_piece} from {move_san}.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "bm_promotion_farm_24",
+        "text": "Toying with the endgame: {move_san} brings in a {promo_piece} just for fun.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "bm_promotion_farm_25",
+        "text": "That {promo_piece} on {move_san} is the final warning before the lights go out.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "predator"
+      }
+    ],
+    "serious_mode_activated": [
+      {
+        "id": "serious_mode_activated_01",
+        "text": "Enough games. Serious mode is on—now you see what real calculation looks like.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      },
+      {
+        "id": "serious_mode_activated_02",
+        "text": "You actually woke me up. Jokes are over; every move from here is surgical.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      },
+      {
+        "id": "serious_mode_activated_03",
+        "text": "Playtime just ended. Let us see how your {inferred_tier}-level prep holds up at full depth.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      },
+      {
+        "id": "serious_mode_activated_04",
+        "text": "I gave you room to breathe, and you got noisy. Serious mode engaged.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      },
+      {
+        "id": "serious_mode_activated_05",
+        "text": "No more tricks—just cold, forcing chess starting with {move_san}.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      },
+      {
+        "id": "serious_mode_activated_06",
+        "text": "You pushed the position to {eval_pawns} and triggered the wrong switch. Watch closely.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      },
+      {
+        "id": "serious_mode_activated_07",
+        "text": "Mask off. Now I am calculating every line to the bottom.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      },
+      {
+        "id": "serious_mode_activated_08",
+        "text": "Cute effort, but now I am actually trying.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      },
+      {
+        "id": "serious_mode_activated_09",
+        "text": "Serious mode activated—let us test how long your nerve survives real pressure.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      },
+      {
+        "id": "serious_mode_activated_10",
+        "text": "You wanted a real fight? Fine. No mercy, no filler, just precision.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      },
+      {
+        "id": "serious_mode_activated_11",
+        "text": "I am done playing with my food. Prepare for maximum accuracy.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      },
+      {
+        "id": "serious_mode_activated_12",
+        "text": "That last move earned my full attention. You will regret waking me up.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      },
+      {
+        "id": "serious_mode_activated_13",
+        "text": "Switching to full-depth calculation now; enjoy the squeeze.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      },
+      {
+        "id": "serious_mode_activated_14",
+        "text": "No more comedy—just {move_san} and ruthless conversion from here.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      },
+      {
+        "id": "serious_mode_activated_15",
+        "text": "You thought you had a chance at {eval_pawns}. Let me correct that impression.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      },
+      {
+        "id": "serious_mode_activated_16",
+        "text": "Gloves are off. Every weak square on your board is getting targeted.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      },
+      {
+        "id": "serious_mode_activated_17",
+        "text": "I respect the stubbornness, so I am ending this professionally.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      },
+      {
+        "id": "serious_mode_activated_18",
+        "text": "Clocking in for real now—let us see if your {inferred_tier}-level defense survives.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      },
+      {
+        "id": "serious_mode_activated_19",
+        "text": "Done coasting. From {move_san} onward, there are no free turns.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      },
+      {
+        "id": "serious_mode_activated_20",
+        "text": "You survived the banter; now try surviving the engine.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      },
+      {
+        "id": "serious_mode_activated_21",
+        "text": "Serious mode online. Every inaccuracy from here gets punished immediately.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      },
+      {
+        "id": "serious_mode_activated_22",
+        "text": "Thank you for making this interesting—now watch it get clinical.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      },
+      {
+        "id": "serious_mode_activated_23",
+        "text": "Time to stop talking and start dismantling your position move by move.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      },
+      {
+        "id": "serious_mode_activated_24",
+        "text": "No more warnings. Full-strength chess starts right now.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      },
+      {
+        "id": "serious_mode_activated_25",
+        "text": "You poked the bear; now deal with the consequences.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      }
+    ],
+    "checkmate_execution": [
+      {
+        "id": "checkmate_execution_01",
+        "text": "Checkmate with {move_san}. Clean, legal, and completely unavoidable.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "predator"
+      },
+      {
+        "id": "checkmate_execution_02",
+        "text": "{move_san}—checkmate. You can stop pretending there was counterplay now.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "checkmate_execution_03",
+        "text": "Lights out on {move_san}. Thank you for donating the rating points.",
+        "pillar": "Ego Puncturing",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "checkmate_execution_04",
+        "text": "Checkmate via {move_san}. That was a masterclass in {inferred_tier}-level cooperation.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "checkmate_execution_05",
+        "text": "And {move_san} delivers checkmate. Please review move one through the end.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "checkmate_execution_06",
+        "text": "{move_san} is checkmate—no stalemate miracles, no mercy, just the handshake.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "serious"
+      },
+      {
+        "id": "checkmate_execution_07",
+        "text": "Game over on {move_san}. Your king finally found a square it cannot leave.",
+        "pillar": "Ego Puncturing",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "checkmate_execution_08",
+        "text": "Checkmate on {move_san}. Tell your {piece} on {square} it can go back in the box.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "checkmate_execution_09",
+        "text": "Executed with {move_san}: checkmate, zero doubt, full humiliation.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "predator"
+      },
+      {
+        "id": "checkmate_execution_10",
+        "text": "{move_san}—checkmate. Next time try checking your own king safety before move ten.",
+        "pillar": "Opening Shaming",
+        "mood": "smug"
+      },
+      {
+        "id": "checkmate_execution_11",
+        "text": "That {move_san} checkmate is the period at the end of a very one-sided sentence.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "checkmate_execution_12",
+        "text": "Checkmate via {move_san}. Queue up again whenever your ego recovers.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "checkmate_execution_13",
+        "text": "Delivered {move_san} for checkmate—even the clock looks relieved it is over.",
+        "pillar": "Clock-Panic Mockery",
+        "mood": "mocking"
+      },
+      {
+        "id": "checkmate_execution_14",
+        "text": "Checkmate on {move_san}. From {eval_pawns} to zero legal moves.",
+        "pillar": "Ego Puncturing",
+        "mood": "predator"
+      },
+      {
+        "id": "checkmate_execution_15",
+        "text": "You fought to the bitter end and earned a front-row seat to {move_san} checkmate.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "checkmate_execution_16",
+        "text": "{move_san} seals the checkmate. Do not blame the mouse.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "checkmate_execution_17",
+        "text": "Checkmate with {move_san}. A certified {inferred_tier}-level educational experience.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "checkmate_execution_18",
+        "text": "It ends on {move_san}: checkmate, board cleared, lesson delivered.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      },
+      {
+        "id": "checkmate_execution_19",
+        "text": "Checkmate on {move_san}. I hope you learned at least one new defensive pattern.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "checkmate_execution_20",
+        "text": "Final blow: {move_san} checkmate. Better luck in the next lobby.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "checkmate_execution_21",
+        "text": "{move_san} is checkmate—every square covered, every hope extinguished.",
+        "pillar": "False Hope & Gaslighting",
+        "mood": "predator"
+      },
+      {
+        "id": "checkmate_execution_22",
+        "text": "Checkmate via {move_san}. That escalated from {eval_pawns} to game over.",
+        "pillar": "Ego Puncturing",
+        "mood": "smug"
+      },
+      {
+        "id": "checkmate_execution_23",
+        "text": "Thank you for playing until {move_san} checkmate; it made the finish much prettier.",
+        "pillar": "Endgame Toy-With-Food Disrespect",
+        "mood": "sadistic_bm"
+      },
+      {
+        "id": "checkmate_execution_24",
+        "text": "{move_san}—checkmate. Pack up the pieces and hit the tactics trainer.",
+        "pillar": "Ego Puncturing",
+        "mood": "mocking"
+      },
+      {
+        "id": "checkmate_execution_25",
+        "text": "Checkmate on {move_san}. Class dismissed.",
+        "pillar": "Ego Puncturing",
+        "mood": "serious"
+      }
+    ]
+  }
+}

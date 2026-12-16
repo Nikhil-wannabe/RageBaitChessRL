@@ -43,3 +43,27 @@
 - **Total Strikes**: 0
 - **Retries / Extensions**: `researcher-transcripts` (2), `researcher-math` (1), `architect` (1 ext +6), `prog-arena` (1 CLI QC), `prog-simple-gui` (1 CSS fix)
 - **RL Training Cycles**: `3 / 4 — EARLY EXIT` (Cycle 4 saved)
+
+## v1.1 Upgrade (gate-5-v11-brutal-host)
+- **Tool-Call Budget**: Max 18 tool calls per phase worker
+
+| Agent | Model Tier | Exact Model ID | Phase | Status | Retries / Strikes | Reap Timestamp |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `monitor` | Default/Strong | `gemini-4-neon-xhigh` | Standing | Active | 0 / 0 | — |
+| `supervisor` | Strong | `gemini-4-neon-xhigh` | Standing (COO) | Active | 0 / 0 | — |
+| `budget-cfo` | Fast | `gemini-4-hydrogen-low` | Standing (CFO) | Active | 0 / 0 | — |
+| `researcher-humiliation` | Fast | `gemini-4-hydrogen-medium` | Phase 0 | Reaped | 0 / 0 | 2026-12-16 18:06:26 (Gate 0B passed, 0 P0/P1, 350 lines) |
+| `critic-roast` | Fast | `gemini-4-hydrogen-medium` | Phase 0 (Gate 0B) | Reaped | 0 / 0 | 2026-12-16 18:06:26 (Gate 0B passed, 0 P0/P1) |
+| `prog-bm-banter` | Strong | `gemini-4-neon-xhigh` | Phase 1 | Reaped | 0 / 0 | 2026-12-16 18:26:26 (Phase 1B APPROVED, 0 P0/P1) |
+| `prog-host-backend` | Fast | `gemini-4-hydrogen-medium` | Phase 1 | Reaped | 0 / 0 | 2026-12-16 18:26:26 (Phase 1B APPROVED, 0 P0/P1) |
+| `prog-ui-overhaul` | Strong | `gemini-4-neon-xhigh` | Phase 1 | Reaped | 0 / 0 | 2026-12-16 18:26:26 (Phase 1B APPROVED, 0 P0/P1) |
+| `critic-chess-bm` | Strong | `gemini-4-neon-xhigh` | Phase 1B (Critic #2) | Reaped | 0 / 0 | 2026-12-16 18:26:26 (APPROVED, 0 P0/P1) |
+| `critic-infra-sec` | Strong | `gemini-4-neon-xhigh` | Phase 1B (Critic #3) | Reaped | 0 / 0 | 2026-12-16 18:26:26 (APPROVED, 0 P0/P1) |
+| `critic-ux-theater` | Strong | `gemini-4-neon-xhigh` | Phase 1B (Critic #4) | Reaped | 0 / 0 | 2026-12-16 18:26:26 (APPROVED, 0 P0/P1) |
+| `critic-ui-visual` | Strong | `gemini-4-neon-xhigh` | Phase 1B (Critic #5) | Reaped | 0 / 0 | 2026-12-16 18:26:26 (APPROVED, 0 P0/P1) |
+| `tester-e2e-v11` | Fast | `gemini-4-hydrogen-medium` | Phase 2 (E2E) | Reaped | 0 / 0 | 2026-12-16 18:29:30 (Phase 2 E2E passed: 42/44 pytest, 6-move desktop+mobile E2E, 0 errors, 6/6 banter, 0 new zombies) |
+
+## v1.1 Final Totals (gate-5-v11-brutal-host)
+- **Total Agents Spawned (v1.1)**: 13 (Strong: 8 incl. `monitor`, `supervisor`, 2 builders, 4 critics; Fast: 5 incl. `budget-cfo`, `researcher-humiliation`, `critic-roast`, `prog-host-backend`, `tester-e2e-v11`)
+- **Active (Standing)**: 3 (`monitor`, `supervisor`, `budget-cfo`) | **Reaped**: 10
+- **Total Strikes**: 0
