@@ -134,17 +134,33 @@ class RageBaitPolicyNet(nn.Module):
         self,
         raw_logits: torch.Tensor,
         safe_mask: torch.Tensor,
+        valid_mask: Optional[torch.Tensor] = None,
     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
-        mask_bool = _ensure_nonempty_mask(safe_mask.to(device=raw_logits.device))
-        neg_inf = torch.finfo(raw_logits.dtype).min
-        masked_logits = raw_logits.masked_fill(~mask_bool, neg_inf)
-        # FP32 log_softmax & softmax for strict FP16/BF16 numerical safety (P1-4)
-        log_probs_all = torch.log_softmax(masked_logits.float(), dim=-1)
-        probs = torch.softmax(masked_logits.float(), dim=-1)
-        probs = probs.masked_fill(~mask_bool, 0.0)
-        probs = probs / probs.sum(dim=-1, keepdim=True).clamp_min(1e-12)
+        mask_bool = safe_mask.to(device=raw_logits.device).bool()
+        if valid_mask is not None:
+            v_bool = _ensure_nonempty_mask(valid_mask.to(device=raw_logits.device))
+            inter = mask_bool & v_bool
+            mask_bool = torch.where(inter.any(dim=-1, keepdim=True), inter, mask_bool)
+        mask_bool = _ensure_nonempty_mask(mask_bool)
+
+        # FP32 sanitization & finite -1e9 mask for strict FP16/BF16/CUDA numerical safety (P1-4)
+        logits_f32 = torch.nan_to_num(raw_logits.float(), nan=0.0, posinf=50.0, neginf=-50.0)
+        masked_logits_f32 = logits_f32.masked_fill(~mask_bool, -1e9)
+        log_probs_all = torch.log_softmax(masked_logits_f32, dim=-1)
+        probs = torch.softmax(masked_logits_f32, dim=-1)
+        probs = torch.nan_to_num(probs, nan=0.0, posinf=0.0, neginf=0.0).masked_fill(~mask_bool, 0.0)
+        row_sum = probs.sum(dim=-1, keepdim=True)
+        bad_row = (~torch.isfinite(row_sum)) | (row_sum <= 1e-12)
+        if bad_row.any():
+            uniform = mask_bool.float()
+            uniform = uniform / uniform.sum(dim=-1, keepdim=True).clamp_min(1.0)
+            probs = torch.where(bad_row, uniform, probs / row_sum.clamp_min(1e-12))
+        else:
+            probs = probs / row_sum
         entropy = -(probs * log_probs_all).masked_fill(~mask_bool, 0.0).sum(dim=-1)
-        entropy = entropy.clamp_min(0.0)
+        entropy = torch.nan_to_num(entropy, nan=0.0, posinf=0.0, neginf=0.0).clamp_min(0.0)
+        neg_inf = torch.finfo(raw_logits.dtype).min
+        masked_logits = logits_f32.to(raw_logits.dtype).masked_fill(~mask_bool, neg_inf)
         return masked_logits, log_probs_all, probs, entropy
 
     def act(
@@ -165,7 +181,7 @@ class RageBaitPolicyNet(nn.Module):
 
         raw_logits = self._raw_logits(x, valid_mask=valid_mask)
         masked_logits, log_probs_all, probs, entropy = self._masked_distribution(
-            raw_logits, safe_mask
+            raw_logits, safe_mask, valid_mask=valid_mask
         )
 
         if deterministic:
@@ -193,7 +209,9 @@ class RageBaitPolicyNet(nn.Module):
     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         """Evaluate ``(log_prob, entropy, probs)`` for PPO updates on batched actions."""
         raw_logits = self._raw_logits(x, valid_mask=valid_mask)
-        _, log_probs_all, probs, entropy = self._masked_distribution(raw_logits, safe_mask)
+        _, log_probs_all, probs, entropy = self._masked_distribution(
+            raw_logits, safe_mask, valid_mask=valid_mask
+        )
         log_prob = log_probs_all.gather(-1, actions.long().unsqueeze(-1)).squeeze(-1)
         return log_prob, entropy, probs
 
@@ -254,10 +272,11 @@ class RageBaitValueNet(nn.Module):
             h = self.encoder(h)
 
         h = self.final_ln(h)
-        attn_logits = self.pool_attn(h).squeeze(-1)
-        neg_inf = torch.finfo(attn_logits.dtype).min
-        attn_w = torch.softmax(attn_logits.masked_fill(~v_mask, neg_inf).float(), dim=-1)
-        attn_w = attn_w.masked_fill(~v_mask, 0.0)
+        attn_logits = torch.nan_to_num(
+            self.pool_attn(h).squeeze(-1).float(), nan=0.0, posinf=50.0, neginf=-50.0
+        )
+        attn_w = torch.softmax(attn_logits.masked_fill(~v_mask, -1e9), dim=-1)
+        attn_w = torch.nan_to_num(attn_w, nan=0.0, posinf=0.0, neginf=0.0).masked_fill(~v_mask, 0.0)
         attn_w = (attn_w / attn_w.sum(dim=-1, keepdim=True).clamp_min(1e-12)).to(h.dtype)
 
         pooled = (h * attn_w.unsqueeze(-1)).sum(dim=-2)

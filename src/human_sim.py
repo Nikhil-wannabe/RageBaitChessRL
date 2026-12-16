@@ -32,9 +32,20 @@ from src.config import (
 from src.types import CandidateMove
 from src.uci_pool import StockfishEngine, phi_tempt
 
-# Tier-specific temptation / temperature adjustments for realistic trap-biting
-_TEMP_SCALE_BY_TIER: tuple[float, ...] = (1.15, 1.05, 1.00, 0.70)
-_BLUNDER_GREED_BOOST_BY_TIER: tuple[float, ...] = (1.25, 1.10, 0.90, 0.15)
+# Tier-specific temptation / temperature adjustments & calibrated mistake bands
+_SIM_LAMBDA_BY_TIER: tuple[float, ...] = (0.0020, 0.0095, 0.0280, 0.1400)
+_TEMP_SCALE_BY_TIER: tuple[float, ...] = (1.20, 1.00, 0.95, 0.60)
+_BLUNDER_GREED_BOOST_BY_TIER: tuple[float, ...] = (1.30, 1.10, 0.90, 0.10)
+_SIM_MULTIPV_BY_TIER: tuple[int, ...] = (4, 6, 6, 4)
+_MISTAKE_PROB_BY_TIER: tuple[float, ...] = (0.82, 0.62, 0.36, 0.00)
+_MISTAKE_BAND_CP_BY_TIER: tuple[tuple[float, float], ...] = (
+    (85.0, 450.0),
+    (26.0, 88.0),
+    (7.0, 28.0),
+    (0.0, 0.0),
+)
+_MISTAKE_SAMPLE_K_BY_TIER: tuple[int, ...] = (6, 5, 4, 0)
+_MISTAKE_TARGET_CP_BY_TIER: tuple[float, ...] = (150.0, 48.0, 15.0, 0.0)
 
 
 def _sample_opening_prior(
@@ -95,7 +106,7 @@ class HumanSimOpponent:
         self.tier_idx: int = TIER_INDEX[tier]
         self.engine: StockfishEngine = engine
         self.rng: random.Random = rng if rng is not None else random.Random()
-        self._lam: float = PC_LAMBDA_BY_TIER[self.tier_idx]
+        self._lam: float = _SIM_LAMBDA_BY_TIER[self.tier_idx]
         self._beta: float = PC_BETA_TEMPT_BY_TIER[self.tier_idx]
         self._temp: float = _TEMP_SCALE_BY_TIER[self.tier_idx]
         self._greed_boost: float = _BLUNDER_GREED_BOOST_BY_TIER[self.tier_idx]
@@ -132,14 +143,18 @@ class HumanSimOpponent:
             return only_move, 0.0, dt, {
                 "best_eval_cp": 0.0,
                 "chosen_eval_cp": 0.0,
+                "second_eval_cp": None,
+                "fourth_eval_cp": None,
+                "raw_cpl_cp": 0.0,
                 "gamma_t": 0.5,
                 "phi_tempt": 0.0,
             }
 
-        # Unified opponent-turn Stockfish MultiPV=4, nodes=12000 search (Section 1.2B & 2.1)
+        # Tier-calibrated opponent-turn Stockfish MultiPV search
+        core_multipv = min(_SIM_MULTIPV_BY_TIER[self.tier_idx], len(legal_moves))
         core_cands = self.engine.analyze_multipv(
             board,
-            multipv=PC_TRAIN_OPP_MULTIPV,
+            multipv=core_multipv,
             nodes=PC_TRAIN_OPP_NODES,
             populate_flags=False,
         )
@@ -151,13 +166,24 @@ class HumanSimOpponent:
             return fallback_move, 0.0, dt, {
                 "best_eval_cp": 0.0,
                 "chosen_eval_cp": 0.0,
+                "second_eval_cp": None,
+                "fourth_eval_cp": None,
+                "raw_cpl_cp": 0.0,
                 "gamma_t": 0.5,
                 "phi_tempt": 0.0,
             }
 
         best_cp = float(core_cands[0].score_cp)
-        v2_cp = float(core_cands[1].score_cp) if len(core_cands) >= 2 else best_cp
-        v4_cp = float(core_cands[-1].score_cp)
+        second_eval_cp: Optional[float] = (
+            float(core_cands[1].score_cp) if len(core_cands) >= 2 else None
+        )
+        fourth_eval_cp: Optional[float] = (
+            float(core_cands[3].score_cp)
+            if len(core_cands) >= 4
+            else (float(core_cands[-1].score_cp) if len(core_cands) >= 2 else None)
+        )
+        v2_cp = second_eval_cp if second_eval_cp is not None else best_cp
+        v4_cp = fourth_eval_cp if fourth_eval_cp is not None else best_cp
         gamma_t = max(0.5, min(2.5, (best_cp - v2_cp) / 120.0 + 0.5 * (best_cp - v4_cp) / 250.0))
 
         agent_to_sq = last_agent_move.to_square if last_agent_move is not None else -1
@@ -186,30 +212,49 @@ class HumanSimOpponent:
             return opening_move, cpl, dt, {
                 "best_eval_cp": best_cp,
                 "chosen_eval_cp": chosen_cp,
+                "second_eval_cp": second_eval_cp,
+                "fourth_eval_cp": fourth_eval_cp,
+                "raw_cpl_cp": max(0.0, best_cp - chosen_cp),
                 "gamma_t": gamma_t,
                 "phi_tempt": phi,
             }
 
-        # For non-Shark tiers, also evaluate top-2 static-greedy moves outside MultiPV4
-        # so Beginner/Intermediate/Club realistically bite on Poisoned-Candy traps.
+        # For non-Shark tiers, also evaluate top-2 static-greedy bait moves outside core_cands
+        # AND sample random non-core moves when mistake-band error is triggered.
         all_cands: list[CandidateMove] = list(core_cands)
+        err_triggered = False
         if self.tier != "Shark":
             core_ucis = {c.uci for c in core_cands}
             greedy_candidates: list[tuple[float, chess.Move]] = []
+            non_core_moves: list[chess.Move] = []
             for m in legal_moves:
-                if m.uci() in core_ucis:
+                u = m.uci()
+                if u in core_ucis:
                     continue
+                non_core_moves.append(m)
                 pt = phi_tempt(board, m, agent_to_sq, last_agent_was_capture)
                 if pt >= 1.0:
                     greedy_candidates.append((pt, m))
+
+            extra_ucis: list[str] = []
             if greedy_candidates:
                 greedy_candidates.sort(key=lambda pair: pair[0], reverse=True)
-                bait_ucis = [m.uci() for _, m in greedy_candidates[:2]]
+                extra_ucis.extend(m.uci() for _, m in greedy_candidates[:2])
+
+            err_triggered = self.rng.random() < _MISTAKE_PROB_BY_TIER[self.tier_idx]
+            sample_k = _MISTAKE_SAMPLE_K_BY_TIER[self.tier_idx]
+            if err_triggered and sample_k > 0 and non_core_moves:
+                avail_extra = [m.uci() for m in non_core_moves if m.uci() not in extra_ucis]
+                if avail_extra:
+                    picked = self.rng.sample(avail_extra, k=min(sample_k, len(avail_extra)))
+                    extra_ucis.extend(picked)
+
+            if extra_ucis:
                 extra_cands = self.engine.analyze_multipv(
                     board,
-                    multipv=len(bait_ucis),
-                    nodes=3000,
-                    searchmoves=bait_ucis,
+                    multipv=len(extra_ucis),
+                    nodes=max(3000, 1500 * len(extra_ucis)),
+                    searchmoves=extra_ucis,
                     populate_flags=False,
                 )
                 seen = {c.uci for c in all_cands}
@@ -218,11 +263,30 @@ class HumanSimOpponent:
                         all_cands.append(ec)
                         seen.add(ec.uci)
 
+        # Restrict to calibrated mistake band when triggered, preserving Poisoned-Candy bait
+        pool_cands: list[CandidateMove] = all_cands
+        if err_triggered and len(all_cands) > 1:
+            band_lo, band_hi = _MISTAKE_BAND_CP_BY_TIER[self.tier_idx]
+            best_uci = core_cands[0].uci
+            non_best = [c for c in all_cands if c.uci != best_uci]
+            in_band = [
+                c for c in non_best
+                if band_lo <= max(0.0, best_cp - float(c.score_cp)) <= band_hi
+            ]
+            if in_band:
+                pool_cands = in_band
+            elif non_best:
+                target_cp = _MISTAKE_TARGET_CP_BY_TIER[self.tier_idx]
+                pool_cands = sorted(
+                    non_best,
+                    key=lambda c: abs(max(0.0, best_cp - float(c.score_cp)) - target_cp),
+                )[:3]
+
         # Quantal Response move selection with tier-calibrated rationality & greed bias
         logits: list[float] = []
         phis: list[float] = []
         cpls: list[float] = []
-        for cand in all_cands:
+        for cand in pool_cands:
             m = chess.Move.from_uci(cand.uci)
             d_eff = effective_cp_loss(best_cp, float(cand.score_cp))
             phi = phi_tempt(board, m, agent_to_sq, last_agent_was_capture)
@@ -237,11 +301,12 @@ class HumanSimOpponent:
         z = sum(weights) or 1.0
         probs = [w / z for w in weights]
 
-        chosen_idx = self.rng.choices(range(len(all_cands)), weights=probs, k=1)[0]
-        chosen_cand = all_cands[chosen_idx]
+        chosen_idx = self.rng.choices(range(len(pool_cands)), weights=probs, k=1)[0]
+        chosen_cand = pool_cands[chosen_idx]
         chosen_move = chess.Move.from_uci(chosen_cand.uci)
         chosen_cpl = cpls[chosen_idx]
         chosen_phi = phis[chosen_idx]
+        chosen_eval_cp = float(chosen_cand.score_cp)
 
         dt = self.sample_move_time(
             board,
@@ -253,7 +318,10 @@ class HumanSimOpponent:
         )
         return chosen_move, chosen_cpl, dt, {
             "best_eval_cp": best_cp,
-            "chosen_eval_cp": float(chosen_cand.score_cp),
+            "chosen_eval_cp": chosen_eval_cp,
+            "second_eval_cp": second_eval_cp,
+            "fourth_eval_cp": fourth_eval_cp,
+            "raw_cpl_cp": max(0.0, best_cp - chosen_eval_cp),
             "gamma_t": gamma_t,
             "phi_tempt": chosen_phi,
         }

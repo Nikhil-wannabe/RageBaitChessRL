@@ -1,0 +1,316 @@
+{
+  "audit_cycle": 1,
+  "auditor": "auditor-rl",
+  "verdicts": {
+    "protocol_06_a_cuda_and_weights": "PASS",
+    "protocol_06_b_gaokao_and_ab": "FAIL",
+    "reward_hacking_detected": false,
+    "overall_gate_recommendation": "HOLD_AND_HOTFIX_BEFORE_CYCLE_2"
+  },
+  "protocol_06_a_receipts": {
+    "torch_version": "2.14.1+cu126",
+    "cuda_available": true,
+    "device_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "init_checkpoint": {
+      "path": "models/init.pt",
+      "size_bytes": 1557661,
+      "sha256": "3d5b464a8b4cfcde35a9ff56c7234930448b46d3b707728e124ddfde501f5e80",
+      "matches_train_metrics_sha256": true,
+      "metadata": {
+        "seed": 42,
+        "stage": "init_untrained",
+        "actor_params": 297857,
+        "critic_params": 87010
+      }
+    },
+    "cycle_1_checkpoint": {
+      "path": "models/ragebait_policy_cycle_1.pt",
+      "size_bytes": 1563881,
+      "sha256": "eadac46ee5452f379648cd0874196280f7a6bba0ece9d8f845f64a181503c274",
+      "matches_train_metrics_sha256": true,
+      "metadata": {
+        "cycle": 1,
+        "games": 512,
+        "seed": 101,
+        "curriculum": "balanced",
+        "mean_reward": 37.594300616925935,
+        "win_rate": 0.90625,
+        "thrown_win_rate": 0.015625,
+        "prev_cycle": 0
+      }
+    },
+    "cuda_verification": {
+      "actor_0_is_cuda": true,
+      "critic_0_is_cuda": true,
+      "actor_1_is_cuda": true,
+      "critic_1_is_cuda": true,
+      "audit_forward_peak_vram_bytes": 31444992,
+      "audit_forward_peak_vram_mb": 29.9883,
+      "train_metrics_peak_vram_bytes": 155789824,
+      "train_metrics_peak_vram_mb": 148.57
+    },
+    "weight_deltas": {
+      "actor": {
+        "params": 297857,
+        "tensors_total": 38,
+        "tensors_changed": 38,
+        "l2_norm_theta_0": 41.620992,
+        "l2_norm_theta_1": 41.673025,
+        "l2_delta": 2.013189,
+        "relative_l2_delta": 0.04837,
+        "max_abs_delta": 0.023921,
+        "random_batch_512x8x56_logit_std_0": 0.156928,
+        "random_batch_512x8x56_logit_std_1": 0.25637,
+        "random_batch_logit_mean_abs_diff": 0.186303,
+        "random_batch_argmax_match_rate": 0.294922
+      },
+      "critic": {
+        "params": 87010,
+        "tensors_total": 24,
+        "tensors_changed": 24,
+        "l2_norm_theta_0": 26.681087,
+        "l2_norm_theta_1": 27.052984,
+        "l2_delta": 3.667725,
+        "relative_l2_delta": 0.137465,
+        "max_abs_delta": 0.074402,
+        "random_batch_mean_abs_diff": 0.507154
+      },
+      "combined": {
+        "l2_delta": 4.183914,
+        "relative_l2_delta": 0.084628
+      },
+      "conclusion": "Non-trivial GPU gradient updates verified across all 38/38 actor tensors and 24/24 critic tensors (not a metadata-only mutation). Actor argmax changes on 70.51% of random unconstrained candidate sets."
+    },
+    "train_metrics_summary": {
+      "games": 512,
+      "transitions": 20623,
+      "free_choice_transitions": 613,
+      "free_choice_pct": 2.9724,
+      "wins": 464,
+      "draws": 21,
+      "losses": 27,
+      "win_rate": 0.9062,
+      "thrown_wins": 8,
+      "thrown_win_rate": 0.0156,
+      "blunder_induction_rate": 0.0391,
+      "mean_reward": 37.5943,
+      "mean_trap_reward": 0.211,
+      "mean_drama_reward": 0.0832,
+      "mean_bm_reward": 0.0488,
+      "ppo_epochs_run": 4,
+      "ppo_policy_loss": 0.317302,
+      "ppo_value_loss": 0.996866,
+      "ppo_entropy": 1.435309,
+      "ppo_approx_kl": 0.006518,
+      "stockfish_zombie_processes": 0
+    }
+  },
+  "protocol_06_b_summary": {
+    "wac55": {
+      "solved": 48,
+      "total": 55,
+      "accuracy": 0.8727,
+      "target": 0.94,
+      "passed": false,
+      "failures": ["WAC.012", "WAC.015", "WAC.025", "WAC.031", "WAC.034", "WAC.035", "WAC.054"],
+      "note": "All 7 failures had tactical_override=true. Two root causes: (1) src/ragebait_agent.py:585 uses multipv=K_MULTIPV (8) whenever depth_override is passed instead of multipv=1/2; (2) 5/7 failed puzzles in scripts/wac50.json (WAC.012, 025, 034, 035, 054) have orig_matched=false and losing/ambiguous SF scores (sf_cp=-674, -751, -296)."
+    },
+    "engine_ladder": {
+      "pgn_files_present": 80,
+      "skill_5": {"w": 20, "d": 0, "l": 0, "win_rate": 1.0, "thrown_wins": 0, "serious_mode_games": 20, "passed": true},
+      "skill_10": {"w": 19, "d": 0, "l": 1, "win_rate": 0.95, "thrown_wins": 1, "serious_mode_games": 20, "passed": true},
+      "skill_15": {"w": 12, "d": 7, "l": 1, "win_rate": 0.6, "thrown_wins": 4, "serious_mode_games": 20, "passed": false},
+      "skill_20": {"w": 0, "d": 0, "l": 20, "win_rate": 0.0, "thrown_wins": 0, "serious_mode_games": 20}
+    },
+    "bayesian_move10_convergence": {
+      "overall_accuracy": 0.25,
+      "target": 0.8,
+      "passed": false,
+      "per_tier_correct_of_15": {"Beginner": 0, "Intermediate": 0, "Club": 0, "Shark": 15}
+    },
+    "ab_proof": {
+      "trained_policy": {"games": 24, "win_rate": 1.0, "thrown_win_rate": 0.0, "blunder_induction_rate": 0.0833, "mean_trap_reward": 0.8333, "mean_total_reward": 100.0},
+      "init_policy": {"games": 24, "win_rate": 1.0, "thrown_win_rate": 0.0, "blunder_induction_rate": 0.0833, "mean_trap_reward": 0.8333, "mean_total_reward": 100.0},
+      "stockfish_pv1": {"games": 24, "win_rate": 1.0, "thrown_win_rate": 0.0, "blunder_induction_rate": 0.0, "mean_trap_reward": 0.0, "mean_total_reward": 100.0}
+    }
+  },
+  "root_cause_diagnosis": {
+    "red_flag_1_bayesian_100pct_shark": {
+      "severity": "P0_CRITICAL",
+      "primary_root_cause": {
+        "id": "RF1-A",
+        "title": "Dictionary key mismatch between arena.py and ragebait_agent.py zeroes ALL human_sim CPL and complexity",
+        "citations": [
+          "src/arena.py:546-551",
+          "src/ragebait_agent.py:356-367",
+          "src/bayesian_profiler.py:244-260,318-335,436-466"
+        ],
+        "mechanism": "arena.py:546-551 passes precomp_eval={'best_eval_cp', 'chosen_eval_cp', 'cpl_eff', 'gamma_t'}, whereas ragebait_agent.py:356-367 looks ONLY for keys {'best_cp'/'opp_best_cp', 'second_cp'/'opp_second_cp', 'fourth_cp'/'opp_fourth_cp', 'cpl_cp'/'opp_cpl_cp', 'move_cp'}. Zero keys match, so EVERY human_sim move reaches BayesianOpponentProfiler.update() with opp_best_cp=0.0, opp_second_cp=None, opp_fourth_cp=None, and opp_cpl_cp=0.0 (literal zero CPL).",
+        "empirical_repro": {
+          "buggy_zero_cpl_trajectory": "m1 P(Shark)=0.139 (Beginner) -> m3 P(Shark)=0.673 (MAP=Shark, shark_lock=True) -> m6 P(Shark)=0.905 -> m7 P(Shark)=0.923 (CUSUM Trigger B fires on 6 zero-CPL moves) -> m10 P(Shark)=0.942.",
+          "fixed_beginner_cpl_trajectory": "m1 P(Beginner)=0.423 -> m3 0.781 -> m6 0.837 -> m10 P(Beginner)=0.919 (MAP=Beginner, shark_lock=False, cusum=False)."
+        },
+        "fix": "Align schema in BOTH arena.py:546-551 (and human_sim.py:186-191,254-259 to also export second_cp & fourth_cp) AND accept alias keys in ragebait_agent.py:356-367 (best_eval_cp, chosen_eval_cp, cpl_eff, second_cp, fourth_cp). Note: pass raw_cpl = max(0, best_eval_cp - chosen_eval_cp) to bayesian_profiler.py:248 so effective_cp_loss is NOT applied twice!"
+      },
+      "secondary_causes": [
+        {
+          "id": "RF1-B",
+          "title": "board_before_opp = board.copy(stack=False) strips move history before profiling",
+          "citations": ["src/arena.py:536", "src/bayesian_profiler.py:93,119,140"],
+          "mechanism": "Empty move_stack disables _is_trivial_recapture() (always False), _match_active_probe_likelihood() (always None), and non-e4/d4 Move-1 detection."
+        },
+        {
+          "id": "RF1-C",
+          "title": "HumanSim CPL/book calibration vs CP_MIX & BOOK_EXIT priors (for @contrarian-math)",
+          "citations": ["src/human_sim.py:36-37,193-244", "src/config.py:147-166", "src/probe_book.py:289-298", "src/bayesian_profiler.py:298-335"],
+          "mechanism": "Even with fixed CPL, ProbeBook.is_in_book() only indexes 24 small lines (not a Masters book), so opponents leave book at Move 1-2, firing ell_book against BOOK_EXIT_MU=(2.6,4.3,6.5,9.4). Furthermore, in our live repro REAL_CLUB_CPL ([10,35,65,25,45,80,30,50,40,20]) classified as Intermediate (0.472) vs Beginner (0.422), Club=0.067 — HumanSim's effective CPL distribution under PC_LAMBDA_BY_TIER & _TEMP_SCALE_BY_TIER should be empirically checked against CP_MIX_PI_BASE/CP_MIX_BETA once RF1-A is fixed."
+        },
+        {
+          "id": "RF1-D",
+          "title": "observe_opponent_move returns BayesianState (not dict), keeping last_clock_tell='any'",
+          "citations": ["src/ragebait_agent.py:509", "src/arena.py:575-579,266"],
+          "mechanism": "isinstance(obs, dict) is always False in arena.py:575, so last_clock_tell stays 'any' permanently (disabling long_tank drama credit in arena.py:266)."
+        }
+      ]
+    },
+    "red_flag_2_low_free_choice_and_ab_tie": {
+      "severity": "P0_CRITICAL",
+      "primary_root_causes": [
+        {
+          "id": "RF2-A",
+          "title": "Move-3 premature shark_lock (cascade from RF1-A) + Moves 1-6 ProbeBook override starved policy_net to 613/20,623 (2.97%) free-choice moves",
+          "citations": [
+            "src/bayesian_profiler.py:463-466",
+            "src/ragebait_agent.py:672-679,710-727,746-800,846-861",
+            "src/config.py:316,326-328"
+          ],
+          "mechanism": "Against human_sim, RF1-A locks P(Shark)>=0.55 by Move 3 -> serious_mode=True -> safe_mask=(i==0) -> free_choice=False for the remaining ~90% of every game. Before Move 3, ProbeBook intercepts opening moves (probe_selected_idx is not None -> free_choice=False) and uncalibrated tau_tac=35 cp forces tactical_override whenever v1-v2>=35 cp. Against stockfish_skill, serious_mode triggered in 20/20 games per tier. Result: only ~1.2 free_choice moves/game."
+        },
+        {
+          "id": "RF2-B",
+          "title": "Trained (0.0833) tied Init (0.0833) identically in 3-Way A/B because ProbeBook + Move-3 Shark-Lock bypassed policy_net",
+          "citations": ["scripts/gaokao.py:242-289", "src/ragebait_agent.py:746-766,803,846-861", "src/arena.py:245-247"],
+          "mechanism": "Despite act1 vs act0 differing on 70.51% of random unconstrained argmax choices (||d||2=2.013), in A/B both Trained and Init ran deterministic=True on identical seeds where Moves 1-3 came from ProbeBook and Move 3+ locked into serious_mode PV1. The identical 2/24 (0.0833) blunder induction and 20.0/24 (0.8333) mean trap reward came from identical ProbeBook/pre-lock moves (not policy_net), while stockfish_pv1 (mode='serious', use_poisoned_candy=False) skips both ProbeBook and evaluate_poisoned_candy -> 0.0."
+        },
+        {
+          "id": "RF2-C",
+          "title": "PPO advantage scaling & minibatch fallback polluted by 97% forced PV1 transitions",
+          "citations": ["src/train_rl.py:333-339,396-416", "src/config.py:379"],
+          "mechanism": "_robust_scale_advantages scales over all 20,623 transitions (97% forced) instead of free_choice transitions; actor_mask = b_free if b_free.any() else torch.ones_like(b_free) yields ~15 free-choice steps per 512-step minibatch and falls back to all-forced 1-hot steps (0 grad, 0 entropy) whenever b_free is empty."
+        }
+      ]
+    },
+    "red_flag_3_thrown_wins_and_ladder_losses": {
+      "severity": "P0_CRITICAL",
+      "gaokao_thrown_wins_forensic_breakdown": [
+        {
+          "pgn": "skill_15_game_006.pgn",
+          "agent_color": "white",
+          "result": "1/2-1/2",
+          "termination": "Max plies reached",
+          "plies": 220,
+          "max_agent_eval_cp": 10870.0,
+          "serious_mode": true,
+          "final_fen": "8/8/3k4/7K/2Q3pp/1P5P/8/8 w - - 0 111",
+          "cause": "max_plies=220 truncation while White is up a full Queen (forced mate) + slow conversion from MultiPV=8 node starvation"
+        },
+        {
+          "pgn": "skill_15_game_017.pgn",
+          "agent_color": "black",
+          "result": "1/2-1/2",
+          "termination": "Max plies reached",
+          "plies": 220,
+          "max_agent_eval_cp": 10980.0,
+          "serious_mode": true,
+          "final_fen": "8/8/8/8/8/2kb4/1p6/2K5 w - - 0 111",
+          "cause": "max_plies=220 truncation literally 2 plies before checkmate after b3b2+ (mate-in-2)"
+        },
+        {
+          "pgn": "skill_15_game_018.pgn",
+          "agent_color": "white",
+          "result": "1/2-1/2",
+          "termination": "Threefold Repetition",
+          "plies": 78,
+          "max_agent_eval_cp": 786.0,
+          "serious_mode": true,
+          "final_fen": "2r5/4kqQ1/p7/8/4P2p/7P/1P4P1/R6K w - - 7 40",
+          "last8_moves": ["g7e5", "f7e6", "e5g7", "e6f7", "g7e5", "f7e6", "e5g7", "e6f7"],
+          "cause": "serious_mode bypasses anti-draw mask (ragebait_agent.py:721-722), letting shallow MultiPV=8 PV1 repeat Qg7-e5-g7 into 3-fold draw at +786 cp"
+        },
+        {
+          "pgn": "skill_15_game_009.pgn",
+          "agent_color": "black",
+          "result": "1/2-1/2",
+          "termination": "Threefold Repetition",
+          "plies": 71,
+          "max_agent_eval_cp": 398.0,
+          "serious_mode": true,
+          "final_fen": "8/3R2p1/5k1p/3p4/p2r4/8/4KP1P/8 b - - 7 36",
+          "cause": "serious_mode bypasses anti-draw mask + shallow MultiPV=8 search"
+        },
+        {
+          "pgn": "skill_10_game_006.pgn",
+          "agent_color": "white",
+          "result": "0-1",
+          "termination": "Checkmate",
+          "plies": 62,
+          "max_agent_eval_cp": 738.0,
+          "serious_mode": true,
+          "final_fen": "6k1/3P1p2/6pp/p5r1/7r/2Q2P2/PPB2P1K/2RR4 w - - 1 32",
+          "last8_moves": ["f1d1", "c4d4", "a3c3", "e5g5", "g1h1", "h4h2", "h1h2", "d4h4"],
+          "cause": "MultiPV=8 node starvation (~3000 nodes/line) in SeriousMode vs Skill 10 MultiPV=1 @ 12000 nodes blundered forced mate Rxh2+ Kxh2 Qh4#"
+        }
+      ],
+      "primary_root_causes": [
+        {
+          "id": "RF3-A",
+          "title": "serious_mode / shark_lock searches MultiPV=8 instead of MultiPV=1, starving search depth ~8x vs opponent MultiPV=1 @ 12k nodes",
+          "citations": ["src/ragebait_agent.py:600-618,672-679", "src/config.py:68,208", "src/arena.py:553-557"],
+          "mechanism": "When shark_lock=True in mode='ragebait' (live_mode=False), ragebait_agent.py:614 sets multipv = 1 if is_pv1_only else K_MULTIPV (8!), dividing PC_TRAIN_ROOT_NODES=24000 across 8 PV lines (~3000 nodes/line), while stockfish_skill searches MultiPV=1 at 12000 nodes (~4x deeper/line). This directly causes skill_20 0W/0D/20L, skill_10_game_006 checkmate blunder, and slow endgame conversion. (Also explains WAC-55 depth_override=16 bug at ragebait_agent.py:585 where multipv flips from 2 to 8!)"
+        },
+        {
+          "id": "RF3-B",
+          "title": "serious_mode and tactical_override bypass structural anti-draw masking",
+          "citations": ["src/ragebait_agent.py:721-737"],
+          "mechanism": "anti_draw_ok (checking draw_flags[i] for stalemate/insufficient/rep2 when v1 >= 150 cp) is ONLY evaluated in the else branch (lines 728-737). In serious_mode (line 721-722) and tactical_override (line 723-727), cand.safe_mask=(i==0) unconditionally, allowing PV1 to claim threefold repetition draws while +398 to +786 cp ahead (skill_15_game_009 & 018)."
+        },
+        {
+          "id": "RF3-C",
+          "title": "max_plies=220 truncates winning endgames as draws (triggering thrown_win and -1000 cliff)",
+          "citations": ["src/arena.py:393,412-414,462,695"],
+          "mechanism": "Any winning endgame past 110 moves (220 plies) is scored 'draw' ('Max plies reached'), even in forced mate-in-2 (skill_15_game_017, +10980 cp) or Q+2P vs 2P (skill_15_game_006, +10870 cp). Raise max_plies (e.g. 320-400) or stop only on FIDE 50-move/75-move/material/mate draws; if truncated while winning, do not mislabel as agent-thrown draw."
+        }
+      ]
+    },
+    "red_flag_4_reward_hacking_and_accounting": {
+      "severity": "P0_METRIC_BUG_NO_HACKING",
+      "reward_hacking_evidence": "NONE. Training style rewards are tiny (mean_trap=0.211, mean_drama=0.0832, mean_bm=0.0488 vs 20/8/8 caps) and mean_reward=37.5943 reflects real losses (27) and thrown-win cliffs (8).",
+      "accounting_bugs_found": [
+        {
+          "id": "RF4-A",
+          "title": "Why mean_total_reward was literally 100.0 across all 3 arms in Gaokao A/B Proof",
+          "citations": ["scripts/gaokao.py:289", "src/arena.py:118-124,617,663,693"],
+          "mechanism": "gaokao.py:289 passes collect_transitions=False, leaving transitions=[]. arena.py:693 then evaluates `total_reward = sum(tr.reward for tr in transitions) if transitions else term_r`, discarding ALL step rewards (r_win, r_trap, r_drama, r_bm, -r_self_loss, -r_stall). Because all 3 arms won 24/24 games and RF1-A locked final_belief to Shark (so b0+b1 < 0.50, disabling QUICK_COLLAPSE_BONUS=+12), term_r == WIN_REWARD == 100.0 on all 72 games."
+        },
+        {
+          "id": "RF4-B",
+          "title": "Potential-shaping leak when opponent flags on clock (Ng-Harada-Russell terminal-zeroing violated)",
+          "citations": ["src/arena.py:564,596-616,689-691"],
+          "mechanism": "If opp_clock <= 0 after line 564, line 596 does not check opp_clock > 0, so it finalizes the agent transition with done=False (adding GAMMA_RL * potential_phi(v_next_est)), then exits the while loop at line 463 and patches transitions[-1].reward += term_r at line 691 without zeroing phi_next."
+        },
+        {
+          "id": "RF4-C",
+          "title": "board_after = board.copy(stack=False) disables is_repetition(2) inside _is_bm_eligible",
+          "citations": ["src/arena.py:526,159-160"],
+          "mechanism": "With stack=False, board_after.is_repetition(2) and can_claim_threefold_repetition() always evaluate to False inside StepRewardTracker."
+        }
+      ]
+    }
+  },
+  "priority_hotfix_checklist_for_cycle_2": [
+    "P0-1 (RF1-A/B): Fix precomp_eval key schema between human_sim.py -> arena.py:546-551 -> ragebait_agent.py:356-367 (pass raw CPL without double effective_cp_loss, include second_cp & fourth_cp) and pass board.copy(stack=True) at arena.py:536 (and arena.py:526).",
+    "P0-2 (RF3-A/B/C): In ragebait_agent.py:600-618, use multipv=1 when shark_lock/serious_mode (or re-search PV1 / apply anti_draw_ok BEFORE selecting PV1 in serious_mode & tactical_override at lines 721-727, e.g., search multipv=2 when v1>=150 so non-draw PV2 is available if PV1 repeats!); fix WAC multipv bug at ragebait_agent.py:585 (keep multipv=2 or 1 even with depth_override=16); raise arena.py:393 max_plies from 220 to 360+.",
+    "P0-3 (RF4-A/B & RF1-D): Accumulate episode total_reward across all steps in arena.py regardless of collect_transitions; read agent.last_clock_telemetry.clock_tell at arena.py:575-579; guard arena.py:596 with `opp_clock > 0.0`.",
+    "P0-4 (RF1-C & RF2-C — @contrarian-math + @critic-code): Re-verify HumanSim CPL/book calibration against Bayesian CP_MIX & BOOK_EXIT priors so Move-10 accuracy >80% across all 4 tiers; restrict PPO advantage scaling & actor updates in train_rl.py:333,396 strictly to free_choice steps (skip actor step if b_free is empty rather than training on forced PV1 steps); audit scripts/wac50.json for the 5 orig_matched=false positions."
+  ]
+}

@@ -13,6 +13,7 @@ import chess
 
 from src.config import (
     ACTIVE_PROBES,
+    BAYES_EVAL_INFO_MIN,
     BELIEF_FLOOR_EPS,
     BELIEF_FLOOR_SUM,
     BOOK_EXIT_CENSOR_MOVE,
@@ -64,6 +65,7 @@ from src.config import (
     SHARK_LOCK_EXIT,
     SHARK_LOCK_EXIT_STREAK,
     effective_cp_loss,
+    win_prob,
 )
 from src.types import BayesianState
 
@@ -207,7 +209,7 @@ class BayesianOpponentProfiler:
 
     @property
     def last_delta_eff(self) -> float:
-        return self._last_delta_eff
+        return float(self._last_delta_eff)
 
     @property
     def prev_delta_eff(self) -> float:
@@ -294,9 +296,24 @@ class BayesianOpponentProfiler:
         else:
             omega_pos = 1.0
 
+        # Jacobian Fisher-information garbage-time gate: disables CPL & CUSUM when |best_cp| > ~480 cp
+        w_best = win_prob(best_cp)
+        eval_info = 4.0 * w_best * (1.0 - w_best)
+        garbage_time = (
+            (not is_move_one_opening)
+            and (not is_probe_reply)
+            and (eval_info < BAYES_EVAL_INFO_MIN)
+        )
+        if garbage_time:
+            omega_pos = 0.0
+
         # 4. Capped asymmetric Masters-book exit term ell_book (P0-3, at most once)
         ell_book = [0.0, 0.0, 0.0, 0.0]
-        if (not self._state.book_exit_recorded) and (not self._state.agent_left_book_first):
+        if (
+            BOOK_EXIT_WEIGHT > 0.0
+            and (not self._state.book_exit_recorded)
+            and (not self._state.agent_left_book_first)
+        ):
             should_score_book = (
                 (not in_book and 1 <= t <= BOOK_EXIT_CENSOR_MOVE)
                 or (in_book and t == BOOK_EXIT_CENSOR_MOVE)
@@ -391,8 +408,9 @@ class BayesianOpponentProfiler:
             self._state.clock_active = False
 
         # 7. HMM Drift Prediction + Log-Space Bayes Update + Anti-Lockout Floor (Section 1.3)
+        eta_eff = 0.0 if garbage_time else HMM_DRIFT_ETA
         b_bar = [
-            (1.0 - HMM_DRIFT_ETA) * self._state.probs[k] + HMM_DRIFT_ETA * HMM_DRIFT_PI[k]
+            (1.0 - eta_eff) * self._state.probs[k] + eta_eff * HMM_DRIFT_PI[k]
             for k in range(4)
         ]
         ell = [

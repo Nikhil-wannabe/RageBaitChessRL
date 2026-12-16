@@ -22,6 +22,7 @@ if str(_PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(_PROJECT_ROOT))
 
 import chess
+import numpy as np
 import torch
 
 from src.arena import ArenaGameSpec, run_arena_games
@@ -38,7 +39,7 @@ def run_wac_gauntlet(
     device: torch.device,
     workers: int = 6,
 ) -> dict[str, Any]:
-    """Run WAC-50 tactical puzzle suite with depth=16 override (>= 94% gate)."""
+    """Run WAC-55 tactical puzzle suite with depth=18 override (>= 94% gate)."""
     with wac_path.open("r", encoding="utf-8") as f:
         puzzles = json.load(f)
 
@@ -46,6 +47,7 @@ def run_wac_gauntlet(
     policy_net.eval()
 
     def _solve_one(engine: StockfishEngine, item: dict[str, Any]) -> dict[str, Any]:
+        engine.new_game()
         board = chess.Board(item["fen"])
         agent = RageBaitAgent(
             engine=engine,
@@ -63,7 +65,7 @@ def run_wac_gauntlet(
             clock=None,
             deterministic=True,
             is_wac=True,
-            depth_override=16,
+            depth_override=18,
         )
         passed = dec.move_uci in item["best_moves_uci"]
         return {
@@ -86,6 +88,20 @@ def run_wac_gauntlet(
         "gate_passed": acc >= 0.94,
         "failures": [r for r in results if not r["passed"]],
     }
+
+
+_LADDER_ECO_OPENINGS: tuple[tuple[str, ...], ...] = (
+    ("e2e4", "e7e5"),
+    ("e2e4", "c7c5"),
+    ("e2e4", "e7e6"),
+    ("e2e4", "c7c6"),
+    ("d2d4", "d7d5"),
+    ("d2d4", "g8f6"),
+    ("c2c4", "e7e5"),
+    ("g1f3", "d7d5"),
+    ("e2e4", "d7d6"),
+    ("d2d4", "e7e6"),
+)
 
 
 def run_engine_ladder(
@@ -128,6 +144,8 @@ def run_engine_ladder(
                 timed=False,
                 deterministic=True,
                 use_poisoned_candy=(skill < 20),
+                opponent_nodes=12000,
+                opening_uci=_LADDER_ECO_OPENINGS[(i // 2) % len(_LADDER_ECO_OPENINGS)],
                 extra_headers={
                     "StockfishSkill": str(skill),
                     "AgentWeights": str(weights_path),
@@ -154,6 +172,10 @@ def run_engine_ladder(
             "non_loss_rate": round((wins + draws) / max(1, len(episodes)), 4),
             "thrown_wins": thrown,
             "serious_mode_games": serious_cnt,
+            "agent_serious_nodes": 24000,
+            "agent_serious_multipv": 1,
+            "opponent_nodes": 12000,
+            "opponent_multipv": 1,
         }
     return ladder_summary
 
@@ -225,6 +247,50 @@ def run_bayesian_benchmark(
     }
 
 
+def _paired_significance(
+    trained_vals: list[float],
+    baseline_vals: list[float],
+    n_resamples: int = 10000,
+    rng_seed: int = 2026,
+) -> dict[str, Any]:
+    """Compute paired bootstrap 95% CI and one-sided sign-flip permutation p-value (H1: trained > baseline)."""
+    if not trained_vals or len(trained_vals) != len(baseline_vals):
+        return {
+            "mean_diff": 0.0,
+            "paired_wins": 0,
+            "paired_ties": 0,
+            "paired_losses": 0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "p_value": 1.0,
+        }
+    diffs = np.asarray(trained_vals, dtype=np.float64) - np.asarray(baseline_vals, dtype=np.float64)
+    n = diffs.size
+    obs_mean = float(np.mean(diffs))
+    p_wins = int(np.sum(diffs > 1e-9))
+    p_ties = int(np.sum(np.abs(diffs) <= 1e-9))
+    p_losses = int(np.sum(diffs < -1e-9))
+
+    rng = np.random.default_rng(rng_seed)
+    idx = rng.integers(0, n, size=(n_resamples, n))
+    boot_means = diffs[idx].mean(axis=1)
+    ci_low, ci_high = np.percentile(boot_means, [2.5, 97.5])
+
+    signs = rng.choice([-1.0, 1.0], size=(n_resamples, n))
+    perm_means = (diffs[None, :] * signs).mean(axis=1)
+    p_val = float((np.sum(perm_means >= obs_mean - 1e-12) + 1) / (n_resamples + 1))
+
+    return {
+        "mean_diff": round(obs_mean, 4),
+        "paired_wins": p_wins,
+        "paired_ties": p_ties,
+        "paired_losses": p_losses,
+        "ci95_low": round(float(ci_low), 4),
+        "ci95_high": round(float(ci_high), 4),
+        "p_value": round(p_val, 6),
+    }
+
+
 def run_ab_proof(
     weights_path: Path,
     init_weights_path: Path,
@@ -240,13 +306,14 @@ def run_ab_proof(
     init_pol.eval()
 
     target_tiers = ("Beginner", "Intermediate", "Club")
+    ab_seeds = [seed + 90000 + i * 17 for i in range(ab_games)]
     base_specs = [
         ArenaGameSpec(
             episode_id=f"ab_{i:03d}",
             agent_color=chess.WHITE if (i % 2 == 0) else chess.BLACK,
             opponent_kind="human_sim",
             opponent_tier=target_tiers[i % len(target_tiers)],
-            seed=seed + 50000 + i * 17,
+            seed=ab_seeds[i],
             timed=True,
             deterministic=True,
             use_poisoned_candy=True,
@@ -284,20 +351,48 @@ def run_ab_proof(
         ),
     }
 
-    summary: dict[str, Any] = {}
+    summary: dict[str, Any] = {
+        "ab_seed_range": [ab_seeds[0], ab_seeds[-1]] if ab_seeds else [seed + 90000, seed + 90000],
+    }
+    arm_episodes: dict[str, list[Any]] = {}
     for arm_name, factory in arms.items():
         eps = run_arena_games(base_specs, factory, workers=workers, collect_transitions=False)
+        arm_episodes[arm_name] = eps
         wins = sum(1 for e in eps if e.outcome == "win")
         thrown = sum(1 for e in eps if e.draw_from_winning or e.loss_from_winning or (e.confirmed_peak_cp >= 500.0 and e.outcome != "win"))
         trap_eps = sum(1 for e in eps if e.trap_reward > 0.0)
+        traps = np.array([e.trap_reward for e in eps], dtype=np.float64)
+        totals = np.array([e.total_reward for e in eps], dtype=np.float64)
+        dramas = np.array([e.drama_reward for e in eps], dtype=np.float64)
+        bms = np.array([e.bm_reward for e in eps], dtype=np.float64)
+        plies = np.array([e.plies for e in eps], dtype=np.float64)
         summary[arm_name] = {
             "games": len(eps),
             "win_rate": round(wins / max(1, len(eps)), 4),
             "thrown_win_rate": round(thrown / max(1, len(eps)), 4),
             "blunder_induction_rate": round(trap_eps / max(1, len(eps)), 4),
-            "mean_trap_reward": round(sum(e.trap_reward for e in eps) / max(1, len(eps)), 4),
-            "mean_total_reward": round(sum(e.total_reward for e in eps) / max(1, len(eps)), 4),
+            "mean_trap_reward": round(float(traps.mean()) if traps.size else 0.0, 4),
+            "std_trap_reward": round(float(traps.std()) if traps.size else 0.0, 4),
+            "mean_drama_reward": round(float(dramas.mean()) if dramas.size else 0.0, 4),
+            "mean_bm_reward": round(float(bms.mean()) if bms.size else 0.0, 4),
+            "mean_total_reward": round(float(totals.mean()) if totals.size else 0.0, 4),
+            "std_total_reward": round(float(totals.std()) if totals.size else 0.0, 4),
+            "mean_plies": round(float(plies.mean()) if plies.size else 0.0, 2),
         }
+
+    tr_eps = arm_episodes["trained_policy"]
+    in_eps = arm_episodes["init_policy"]
+    pv_eps = arm_episodes["stockfish_pv1"]
+    summary["significance"] = {
+        "trained_vs_init": {
+            "trap_reward": _paired_significance([e.trap_reward for e in tr_eps], [e.trap_reward for e in in_eps]),
+            "total_reward": _paired_significance([e.total_reward for e in tr_eps], [e.total_reward for e in in_eps]),
+        },
+        "trained_vs_pv1": {
+            "trap_reward": _paired_significance([e.trap_reward for e in tr_eps], [e.trap_reward for e in pv_eps]),
+            "total_reward": _paired_significance([e.total_reward for e in tr_eps], [e.total_reward for e in pv_eps]),
+        },
+    }
     return summary
 
 
@@ -309,7 +404,7 @@ def main() -> None:
     parser.add_argument("--report-out", type=Path, default=PROJECT_ROOT / "GAOKAO_REPORT.json")
     parser.add_argument("--pgn-dir", type=Path, default=GAOKAO_GAMES_DIR)
     parser.add_argument("--games-per-skill", type=int, default=20)
-    parser.add_argument("--ab-games", type=int, default=24)
+    parser.add_argument("--ab-games", type=int, default=36)
     parser.add_argument("--bayes-games-per-tier", type=int, default=15)
     parser.add_argument("--seed", type=int, default=2026)
     parser.add_argument("--workers", type=int, default=6)

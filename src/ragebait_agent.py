@@ -10,6 +10,7 @@ from __future__ import annotations
 import math
 import random
 import statistics
+import threading
 import time
 from pathlib import Path
 from typing import Any, Optional, Sequence
@@ -45,6 +46,7 @@ from src.config import (
     PC_TRAIN_OPP_MULTIPV,
     PC_TRAIN_OPP_NODES,
     PC_TRAIN_ROOT_NODES,
+    PROBE_BOOK_MAX_PLY,
     PROBE_MIN_EVAL_CP,
     RATCHET_FLOOR_CP,
     RATCHET_MAX_DROP_CP,
@@ -74,7 +76,30 @@ from src.types import (
 from src.uci_pool import StockfishEngine
 
 _LN4: float = math.log(4.0)
+_TORCH_MOVE_LOCK = threading.Lock()
 _VALID_MODES: tuple[str, ...] = ("ragebait", "serious", "pv1", "untrained")
+
+
+def _ensure_module_on_device(module: torch.nn.Module, device: torch.device) -> torch.nn.Module:
+    """Thread-safe device transfer preventing concurrent CPU->CUDA parameter copy races."""
+    with _TORCH_MOVE_LOCK:
+        first_param = next(module.parameters(), None)
+        if first_param is None or first_param.device != device:
+            module.to(device)
+            if device.type == "cuda" and torch.cuda.is_available():
+                torch.cuda.synchronize(device)
+    return module
+_BEST_KEYS: tuple[str, ...] = ("best_eval_cp", "best_cp", "opp_best_cp")
+_SEC_KEYS: tuple[str, ...] = ("second_eval_cp", "second_cp", "opp_second_cp")
+_FTH_KEYS: tuple[str, ...] = ("fourth_eval_cp", "fourth_cp", "opp_fourth_cp")
+_CHOSEN_KEYS: tuple[str, ...] = ("chosen_eval_cp", "move_cp")
+
+
+def _first_present(mapping: dict[str, Any], keys: tuple[str, ...]) -> Any:
+    for k in keys:
+        if k in mapping and mapping[k] is not None:
+            return mapping[k]
+    return None
 
 
 def _sigmoid(x: float) -> float:
@@ -271,20 +296,32 @@ class RageBaitAgent:
         if weights_path is not None and policy_net is None:
             loaded_p, loaded_v, meta = load_checkpoint(weights_path, device=self.device)
             self.policy_net = loaded_p
-            self.value_net = value_net.to(self.device) if value_net is not None else loaded_v
+            self.value_net = (
+                _ensure_module_on_device(value_net, self.device)
+                if value_net is not None
+                else loaded_v
+            )
             self.checkpoint_metadata = meta
         elif policy_net is not None:
-            self.policy_net = policy_net.to(self.device)
-            self.value_net = value_net.to(self.device) if value_net is not None else None
+            self.policy_net = _ensure_module_on_device(policy_net, self.device)
+            self.value_net = (
+                _ensure_module_on_device(value_net, self.device)
+                if value_net is not None
+                else None
+            )
         elif mode in ("ragebait", "untrained"):
             self.policy_net = RageBaitPolicyNet().to(self.device)
             self.value_net = (
-                value_net.to(self.device)
+                _ensure_module_on_device(value_net, self.device)
                 if value_net is not None
                 else RageBaitValueNet().to(self.device)
             )
         else:
-            self.value_net = value_net.to(self.device) if value_net is not None else None
+            self.value_net = (
+                _ensure_module_on_device(value_net, self.device)
+                if value_net is not None
+                else None
+            )
 
         self.probe_book, self.banter_engine, self.cadence = _load_optional_components()
 
@@ -297,6 +334,7 @@ class RageBaitAgent:
         self.prev_agent_had_bait: bool = False
         self.last_opp_delta_eff: float = 0.0
         self.last_opp_move_time_s: Optional[float] = None
+        self.last_clock_tell: str = "any"
         self.last_clock_telemetry: ClockTelemetry = ClockTelemetry()
         self.last_features: Optional[np.ndarray] = None
         self.last_valid_mask: Optional[np.ndarray] = None
@@ -314,6 +352,7 @@ class RageBaitAgent:
         self.prev_agent_had_bait = False
         self.last_opp_delta_eff = 0.0
         self.last_opp_move_time_s = None
+        self.last_clock_tell = "any"
         self.last_clock_telemetry = ClockTelemetry()
         self.last_features = None
         self.last_valid_mask = None
@@ -343,6 +382,7 @@ class RageBaitAgent:
         opp_fourth_cp: Optional[float] = None
         opp_cpl_cp: float = 0.0
 
+        used_precomputed = False
         if isinstance(precomputed_opp_eval, dict):
             if "candidates" in precomputed_opp_eval and isinstance(
                 precomputed_opp_eval["candidates"], list
@@ -352,26 +392,37 @@ class RageBaitAgent:
                         board_before, opp_uci, precomputed_opp_eval["candidates"]
                     )
                 )
+                used_precomputed = True
             else:
-                opp_best_cp = float(precomputed_opp_eval.get("best_cp", precomputed_opp_eval.get("opp_best_cp", 0.0)))
-                sec = precomputed_opp_eval.get("second_cp", precomputed_opp_eval.get("opp_second_cp"))
-                opp_second_cp = float(sec) if sec is not None else None
-                fth = precomputed_opp_eval.get("fourth_cp", precomputed_opp_eval.get("opp_fourth_cp"))
-                opp_fourth_cp = float(fth) if fth is not None else None
-                if "cpl_cp" in precomputed_opp_eval or "opp_cpl_cp" in precomputed_opp_eval:
-                    opp_cpl_cp = max(
-                        0.0,
-                        float(precomputed_opp_eval.get("cpl_cp", precomputed_opp_eval.get("opp_cpl_cp", 0.0))),
-                    )
-                elif "move_cp" in precomputed_opp_eval:
-                    opp_cpl_cp = max(0.0, opp_best_cp - float(precomputed_opp_eval["move_cp"]))
+                best_val = _first_present(precomputed_opp_eval, _BEST_KEYS)
+                if best_val is not None:
+                    opp_best_cp = float(best_val)
+                    sec_val = _first_present(precomputed_opp_eval, _SEC_KEYS)
+                    opp_second_cp = float(sec_val) if sec_val is not None else None
+                    fth_val = _first_present(precomputed_opp_eval, _FTH_KEYS)
+                    opp_fourth_cp = float(fth_val) if fth_val is not None else None
+
+                    # Pass RAW CPL to profiler.update() so effective_cp_loss is applied strictly once
+                    if precomputed_opp_eval.get("raw_cpl_cp") is not None:
+                        opp_cpl_cp = max(0.0, float(precomputed_opp_eval["raw_cpl_cp"]))
+                    elif (chosen_val := _first_present(precomputed_opp_eval, _CHOSEN_KEYS)) is not None:
+                        opp_cpl_cp = max(0.0, opp_best_cp - float(chosen_val))
+                    elif (legacy_cpl := _first_present(precomputed_opp_eval, ("cpl_cp", "opp_cpl_cp"))) is not None:
+                        opp_cpl_cp = max(0.0, float(legacy_cpl))
+                    elif precomputed_opp_eval.get("cpl_eff") is not None:
+                        opp_cpl_cp = max(0.0, float(precomputed_opp_eval["cpl_eff"]))
+                    else:
+                        opp_cpl_cp = 0.0
+                    used_precomputed = True
         elif isinstance(precomputed_opp_eval, list):
             opp_best_cp, opp_second_cp, opp_fourth_cp, opp_cpl_cp = (
                 self._extract_opp_metrics_from_candidates(
                     board_before, opp_uci, precomputed_opp_eval
                 )
             )
-        else:
+            used_precomputed = True
+
+        if not used_precomputed:
             opp_nodes = PC_LIVE_OPP_NODES if self.live_mode else PC_TRAIN_OPP_NODES
             cands = self.engine.analyze_multipv(
                 board_before,
@@ -506,6 +557,9 @@ class RageBaitAgent:
             z_win=self.profiler.last_z_win,
             cadence_ratio=self.profiler.cadence_ratio,
         )
+        setattr(state, "last_clock_tell", tell)
+        setattr(state, "last_delta_eff", float(self.profiler.last_delta_eff))
+        self.last_clock_tell = tell
         return state
 
     def _extract_opp_metrics_from_candidates(
@@ -518,7 +572,11 @@ class RageBaitAgent:
             return 0.0, None, None, 0.0
         best_cp = float(cands[0].score_cp)
         second_cp = float(cands[1].score_cp) if len(cands) >= 2 else None
-        fourth_cp = float(cands[3].score_cp) if len(cands) >= 4 else None
+        fourth_cp = (
+            float(cands[3].score_cp)
+            if len(cands) >= 4
+            else (float(cands[-1].score_cp) if len(cands) >= 2 else None)
+        )
 
         matched = next((c for c in cands if c.uci == opp_uci), None)
         if matched is not None:
@@ -578,16 +636,19 @@ class RageBaitAgent:
         is_pv1_only = self.mode in ("pv1", "serious")
 
         # 1. Root Stockfish Search (node-budgeted or decoupled movetime-capped)
+        used_focused_pv1 = False
         if is_wac:
+            used_focused_pv1 = True
             wac_depth = depth_override if depth_override is not None else WAC_DEPTH
             candidates = self.engine.analyze_multipv(
                 board,
-                multipv=2 if depth_override is None else K_MULTIPV,
+                multipv=1,
                 nodes=nodes_override,
                 depth=wac_depth if nodes_override is None else depth_override,
                 populate_flags=True,
             )
         elif emergency_blitz and agent_rem_s is not None:
+            used_focused_pv1 = True
             mt_ms = compute_emergency_movetime_ms(agent_rem_s, inc_s)
             candidates = self.engine.analyze_multipv(
                 board,
@@ -598,6 +659,7 @@ class RageBaitAgent:
                 populate_flags=True,
             )
         elif is_pv1_only or self.profiler.state.shark_lock:
+            used_focused_pv1 = True
             if self.live_mode and agent_rem_s is not None and depth_override is None and nodes_override is None:
                 mt_ms = compute_serious_movetime_ms(agent_rem_s, inc_s)
                 candidates = self.engine.analyze_multipv(
@@ -611,7 +673,7 @@ class RageBaitAgent:
             else:
                 candidates = self.engine.analyze_multipv(
                     board,
-                    multipv=1 if is_pv1_only else K_MULTIPV,
+                    multipv=1,
                     nodes=nodes_override if nodes_override is not None else (None if depth_override is not None else PC_TRAIN_ROOT_NODES),
                     depth=depth_override,
                     populate_flags=True,
@@ -653,7 +715,6 @@ class RageBaitAgent:
             ]
 
         v1 = float(candidates[0].score_cp)
-        v2 = float(candidates[1].score_cp) if len(candidates) >= 2 else v1
         ply = _estimate_ply(board)
         if not is_wac:
             self._update_confirmed_peak(v1, ply)
@@ -677,6 +738,87 @@ class RageBaitAgent:
             or ratchet_tripped
             or halfmove_guard
         )
+
+        # Post-search focused MultiPV=1 re-search when serious_mode trips after an initial MultiPV=8 search
+        if serious_mode and (not used_focused_pv1) and (not is_wac) and (not emergency_blitz):
+            if self.live_mode and agent_rem_s is not None and depth_override is None and nodes_override is None:
+                mt_ms = compute_serious_movetime_ms(agent_rem_s, inc_s)
+                focused = self.engine.analyze_multipv(
+                    board,
+                    multipv=1,
+                    nodes=None,
+                    depth=SERIOUS_DEPTH_CAP,
+                    movetime_ms=mt_ms,
+                    populate_flags=True,
+                )
+            else:
+                focused = self.engine.analyze_multipv(
+                    board,
+                    multipv=1,
+                    nodes=nodes_override if nodes_override is not None else (None if depth_override is not None else PC_TRAIN_ROOT_NODES),
+                    depth=depth_override,
+                    populate_flags=True,
+                )
+            if focused:
+                candidates = focused
+                v1 = float(candidates[0].score_cp)
+                if v1 >= WINNING_PEAK_INSTANT_CP:
+                    self.v_peak_conf = max(self.v_peak_conf, v1)
+                self.prev_agent_eval = v1
+                if v1 >= BM_MIN_EVAL_CP and self.ply_first_700 is None:
+                    self.ply_first_700 = ply
+
+        # Anti-draw MultiPV=3 escalation when focused PV1 repeats/stalemates while winning
+        if (
+            (not is_wac)
+            and len(candidates) == 1
+            and v1 >= ANTI_DRAW_MASK_MIN_EVAL_CP
+            and len(legal_moves) >= 2
+        ):
+            pv1_stale, pv1_insuff, pv1_rep = _move_creates_structural_draw(board, candidates[0].uci)
+            if pv1_stale or pv1_insuff or pv1_rep:
+                def _run_antidraw_search(mpv: int) -> list[CandidateMove]:
+                    if emergency_blitz and agent_rem_s is not None:
+                        return self.engine.analyze_multipv(
+                            board,
+                            multipv=mpv,
+                            nodes=None,
+                            depth=None,
+                            movetime_ms=compute_emergency_movetime_ms(agent_rem_s, inc_s),
+                            populate_flags=True,
+                        )
+                    if self.live_mode and agent_rem_s is not None and depth_override is None and nodes_override is None:
+                        return self.engine.analyze_multipv(
+                            board,
+                            multipv=mpv,
+                            nodes=None,
+                            depth=SERIOUS_DEPTH_CAP,
+                            movetime_ms=compute_serious_movetime_ms(agent_rem_s, inc_s),
+                            populate_flags=True,
+                        )
+                    return self.engine.analyze_multipv(
+                        board,
+                        multipv=mpv,
+                        nodes=nodes_override if nodes_override is not None else (None if depth_override is not None else PC_TRAIN_ROOT_NODES),
+                        depth=depth_override,
+                        populate_flags=True,
+                    )
+
+                esc_mpv = min(3, len(legal_moves))
+                esc_cands = _run_antidraw_search(esc_mpv)
+                if esc_cands:
+                    candidates = esc_cands
+                    if len(legal_moves) > esc_mpv and all(
+                        any(_move_creates_structural_draw(board, c.uci)) for c in candidates
+                    ):
+                        wide_mpv = min(K_MULTIPV, len(legal_moves))
+                        wide_cands = _run_antidraw_search(wide_mpv)
+                        if wide_cands:
+                            candidates = wide_cands
+                    v1 = float(candidates[0].score_cp)
+                    self.prev_agent_eval = v1
+
+        v2 = float(candidates[1].score_cp) if len(candidates) >= 2 else v1
 
         # 3. Structural Anti-Draw & Safe Endgame BM Gate G_BM (P0-6, P1-2)
         draw_flags: list[bool] = []
@@ -706,41 +848,77 @@ class RageBaitAgent:
             eval_bm_ok = (cand.score_cp >= BM_MIN_Q_CP) or mate_le_5
             cand.bm_eligible = bool(bm_window_ok and (not creates_draw) and eval_bm_ok and is_bm_motif)
 
-        # 4. Single-Best-Move Tactical Override S_tac (Section 5.2, WAC >= 94%)
+        # 4. Monotone Eval Safety Floor delta_max(b_t, V_1) & Single-Best-Move Tactical Override S_tac
+        delta_max = compute_delta_max(self.profiler.state.probs, v1)
         uncalibrated = is_wac or (self.profiler.state.entropy > TAU_TAC_ENTROPY_FRAC * _LN4)
         tau_tac = TAU_TAC_UNCALIBRATED_CP if uncalibrated else TAU_TAC_DEFAULT_CP
+        effective_tau_tac = (
+            max(tau_tac, delta_max + 1.0)
+            if ((not is_wac) and (not serious_mode) and (delta_max > 0.0))
+            else tau_tac
+        )
         forced_mate = v1 >= MATE_SCORE_BASE
-        sharp_gap = (len(candidates) >= 2) and ((v1 - v2) >= tau_tac)
+        sharp_gap = (len(candidates) >= 2) and ((v1 - v2) >= effective_tau_tac)
         tactical_override = is_wac or forced_mate or sharp_gap
 
-        # 5. Monotone Eval Safety Floor delta_max(b_t, V_1) & Safe Mask (Section 5.3)
-        delta_max = compute_delta_max(self.profiler.state.probs, v1)
+        # 5. Safe Mask with Universal Structural Anti-Draw Protection (Section 5.3, P0-6)
+        need_anti_draw = (not is_wac) and (v1 >= ANTI_DRAW_MASK_MIN_EVAL_CP)
+        best_non_draw_idx: Optional[int] = None
+        if need_anti_draw and draw_flags[0]:
+            non_draw = [
+                j for j, c in enumerate(candidates)
+                if (not draw_flags[j]) and c.score_cp >= 0
+            ]
+            if not non_draw:
+                non_draw = [
+                    j for j, c in enumerate(candidates)
+                    if (not draw_flags[j]) and c.score_cp >= SERIOUS_DISADVANTAGE_CP
+                ]
+            if non_draw:
+                best_non_draw_idx = max(non_draw, key=lambda j: candidates[j].score_cp)
 
         for i, cand in enumerate(candidates):
             cand.delta_self_eff = effective_cp_loss(v1, cand.score_cp)
             if is_pv1_only or serious_mode:
-                cand.safe_mask = (i == 0)
+                target_idx = best_non_draw_idx if best_non_draw_idx is not None else 0
+                cand.safe_mask = (i == target_idx)
             elif tactical_override:
-                if (not is_wac) and cand.bm_eligible:
-                    cand.safe_mask = True
-                else:
+                if is_wac:
                     cand.safe_mask = (i == 0)
+                else:
+                    target_idx = best_non_draw_idx if best_non_draw_idx is not None else 0
+                    cand.safe_mask = (i == target_idx) or (
+                        cand.bm_eligible and (not draw_flags[i])
+                    )
             else:
                 within_eval = ((v1 - cand.score_cp) <= delta_max) and (
                     cand.score_cp >= SERIOUS_DISADVANTAGE_CP
                 )
-                anti_draw_ok = (not draw_flags[i]) if (v1 >= ANTI_DRAW_MASK_MIN_EVAL_CP) else True
+                anti_draw_ok = (not draw_flags[i]) if need_anti_draw else True
                 underpromo_ok = cand.bm_eligible if cand.is_underpromotion_knight else True
                 if i == 0:
                     cand.safe_mask = anti_draw_ok
                 else:
-                    cand.safe_mask = bool((within_eval or cand.bm_eligible) and anti_draw_ok and underpromo_ok)
+                    cand.safe_mask = bool(
+                        (within_eval or cand.bm_eligible) and anti_draw_ok and underpromo_ok
+                    )
 
-        # Guaranteed legal fallback: PV1 is ALWAYS unmasked if safe_mask is ever empty
+        if (
+            (not is_pv1_only)
+            and (not serious_mode)
+            and (not tactical_override)
+            and need_anti_draw
+            and draw_flags[0]
+            and best_non_draw_idx is not None
+        ):
+            candidates[best_non_draw_idx].safe_mask = True
+
+        # Guaranteed legal fallback: prefer best_non_draw_idx over drawing PV1 if safe_mask is ever empty
         if not any(c.safe_mask for c in candidates):
-            candidates[0].safe_mask = True
+            fallback_idx = best_non_draw_idx if best_non_draw_idx is not None else 0
+            candidates[fallback_idx].safe_mask = True
 
-        # 6. Optional Safe Diagnostic Probe Book Lookup (Moves 1-6)
+        # 6. Optional Safe Diagnostic Probe Book Lookup (Moves 1-4)
         probe_selected_idx: Optional[int] = None
         probe_banter_trigger: Optional[str] = None
         if (
@@ -749,7 +927,7 @@ class RageBaitAgent:
             and (self.mode == "ragebait")
             and (self.probe_book is not None)
             and (v1 >= PROBE_MIN_EVAL_CP)
-            and (ply <= 12)
+            and (ply <= PROBE_BOOK_MAX_PLY)
         ):
             try:
                 probe_hit = self.probe_book.lookup(
@@ -822,7 +1000,7 @@ class RageBaitAgent:
         )
         safe_mask_arr = np.zeros((K_MULTIPV,), dtype=np.bool_)
         for i, cand in enumerate(candidates[:K_MULTIPV]):
-            safe_mask_arr[i] = bool(cand.safe_mask)
+            safe_mask_arr[i] = bool(cand.safe_mask) and bool(valid_mask[i])
         if not safe_mask_arr.any():
             safe_mask_arr[0] = True
 

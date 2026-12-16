@@ -1,0 +1,24 @@
+[Event "RageBaitChessRL Arena"]
+[Site "Local"]
+[Date "????.??.??"]
+[Round "?"]
+[White "RageBaitAgent"]
+[Black "stockfish_skill:Intermediate"]
+[Result "1-0"]
+[Termination "Checkmate"]
+[MaxAgentEvalCp "10990.0"]
+[ThrownWin "False"]
+[SeriousMode "True"]
+[BlundersInduced "0"]
+[TrapsSprung "0"]
+[IllegalMoves "0"]
+[StockfishSkill "10"]
+[AgentWeights "models\ragebait_policy_cycle_1.pt"]
+
+1. e4 e5 2. Nc3 d6 3. d4 exd4 4. Qxd4 Nf6 5. Bf4 Nc6 6. Qd2 Ne5 7. O-O-O Be6 8.
+Bg3 Be7 9. Qe1 Nc6 10. f4 Rb8 11. Kb1 a6 12. e5 Nh5 13. Be2 Nxg3 14. hxg3 Qc8
+15. g4 Bxg4 16. Qg3 Bxe2 17. Ngxe2 O-O 18. Rh5 Qe6 19. Rdh1 Qg6 20. Qh3 f5 21.
+exf6 Bxf6 22. f5 Qe8 23. Rxh7 Kf7 24. g4 Bxc3 25. Nxc3 Qe5 26. g5 Rbe8 27. f6
+Rg8 28. Qh5+ Kf8 29. f7 Ke7 30. fxe8=B Rxe8 31. a3 Nd4 32. Rxg7+ Qxg7 33. Re1+
+Qe5 34. Rxe5+ dxe5 35. Nd5+ Kd8 36. Qf7 Re6 37. g6 Nb5 38. Qxe6 c6 39. Qe7+ Kc8
+40. Qe8# 1-0

@@ -23,10 +23,13 @@ import torch
 from src.bayesian_profiler import BayesianOpponentProfiler
 from src.config import (
     BELIEF_FLOOR_EPS,
+    BOOK_EXIT_WEIGHT,
     D_IN,
     K_MULTIPV,
     MODELS_DIR,
+    PC_TRAIN_ROOT_NODES,
     compute_delta_max,
+    effective_cp_loss,
 )
 from src.features import extract_candidate_features
 from src.policy_net import (
@@ -54,28 +57,28 @@ def sf_engine():
 # 1. Bayesian Opponent Profiler Tests (P0-3 & P1-3)
 # ---------------------------------------------------------------------------
 def test_bayesian_skill20_untimed_convergence_p0_3():
-    """Stockfish Skill 20 untimed (dt=0.05s, 1.d4, t_exit=4, 3cp CPL) locks Shark >0.80 by Move 10."""
+    """Stockfish Skill 20 untimed (dt=0.05s, 1.d4, realistic 2.3cp mean CPL) locks Shark >0.80 by Move 10."""
     profiler = BayesianOpponentProfiler()
     board = chess.Board()
-    # Legal 10-move sequence for opponent (White) with synthetic Skill-20 low CPL
+    # Legal 10-move sequence for opponent (White) with realistic live SF20 CPL profile (mean 2.3 cp)
     moves_pairs = [
-        ("d2d4", "d7d5"),
-        ("c2c4", "e7e6"),
-        ("b1c3", "g8f6"),
-        ("c1g5", "f8e7"),
-        ("e2e3", "e8g8"),
-        ("g1f3", "h7h6"),
-        ("g5h4", "b7b6"),
-        ("c4d5", "f6d5"),
-        ("h4e7", "d8e7"),
-        ("c3d5", "e6d5"),
+        ("d2d4", "d7d5", 0.0),
+        ("c2c4", "e7e6", 1.0),
+        ("b1c3", "g8f6", 0.0),
+        ("c1g5", "f8e7", 2.0),
+        ("e2e3", "e8g8", 5.0),
+        ("g1f3", "h7h6", 1.0),
+        ("g5h4", "b7b6", 0.0),
+        ("c4d5", "f6d5", 2.0),
+        ("h4e7", "d8e7", 9.0),
+        ("c3d5", "e6d5", 3.0),
     ]
-    for idx, (w_uci, b_uci) in enumerate(moves_pairs, start=1):
+    for idx, (w_uci, b_uci, cpl_cp) in enumerate(moves_pairs, start=1):
         in_book = idx <= 3  # leaves book at move 4
         state = profiler.update(
             board_before=board,
             opp_move=w_uci,
-            opp_cpl_cp=3.0,
+            opp_cpl_cp=cpl_cp,
             opp_best_cp=25.0,
             opp_second_cp=-20.0,
             move_time_sec=0.05,  # engine speed -> must trigger alpha_clk = 0!
@@ -159,12 +162,15 @@ def test_bayesian_dual_trigger_cusum_and_hysteresis():
     assert st_a.shark_prob >= 0.65
     assert st_a.shark_lock is True
 
-    # Trigger B: Quiet positional squeeze (gamma = 0.50, avg <= 7.0, max <= 18.0)
+    # Trigger B: Quiet positional squeeze (window=7, avg <= 4.0, max <= 12.0; 6 Club-like moves must NOT false-lock)
     prof_b = BayesianOpponentProfiler()
     for _ in range(4):
         prof_b.update(board, quiet_move, opp_cpl_cp=260.0, opp_best_cp=0.0, opp_second_cp=-100.0)
     assert prof_b.state.shark_prob < 0.10
     for cpl in (5.0, 6.0, 4.0, 8.0, 5.0, 6.0):
+        st_club = prof_b.update(board, quiet_move, opp_cpl_cp=cpl, opp_best_cp=10.0, opp_second_cp=5.0)
+    assert st_club.cusum_triggered is False, "Calibrated Trigger B must not false-lock on 6 Club moves"
+    for cpl in (3.0, 4.0, 2.0, 6.0, 3.0, 4.0, 3.0):
         st_b = prof_b.update(board, quiet_move, opp_cpl_cp=cpl, opp_best_cp=10.0, opp_second_cp=5.0)
     assert st_b.cusum_triggered is True
     assert st_b.shark_prob >= 0.65
@@ -421,7 +427,9 @@ def test_agent_strict_clamps_zero_stalemate_zero_repetition_and_safe_bm(sf_engin
             assert c.safe_mask is False
 
     # Safe Endgame BM #1: Safe En Passant in crushing (+900+) position with P(Shark) < 0.35
-    b_ep = chess.Board("4k3/8/8/3pP3/8/8/4Q3/4K3 w - d6 0 1")
+    # Black just played d7-d5+; White has <= 8 legal moves so e5d6+ (en passant discovered check) is always in MultiPV=8
+    b_ep = chess.Board("4k3/8/8/3pP3/4K3/8/4Q3/8 w - d6 0 1")
+    assert b_ep.is_valid()
     agent.reset_game()
     agent.profiler.state.probs = [0.80, 0.10, 0.08, 0.02]
     dec_ep = agent.select_move(b_ep)
@@ -445,3 +453,251 @@ def test_agent_strict_clamps_zero_stalemate_zero_repetition_and_safe_bm(sf_engin
         ag = RageBaitAgent(engine=sf_engine, weights_path=MODELS_DIR / "init.pt", mode=mode, deterministic=True)
         d = ag.select_move(chess.Board())
         assert chess.Move.from_uci(d.move_uci) in chess.Board().legal_moves
+
+
+# ---------------------------------------------------------------------------
+# 5. Cycle 2 Patch Set A Regression Tests (Contract 1/2, Jacobian Gate, MultiPV=1, Anti-Draw, WAC, Free-Choice)
+# ---------------------------------------------------------------------------
+def test_precomputed_opp_eval_canonical_schema_and_telemetry(sf_engine):
+    """Canonical Contract 1 keys apply effective_cp_loss strictly once, attach telemetry, and fall back if missing."""
+    agent = RageBaitAgent(engine=sf_engine, weights_path=MODELS_DIR / "init.pt", mode="ragebait", deterministic=True)
+    mid_board = chess.Board("r1bq1rk1/pp2bppp/2n1pn2/2pp4/3P1B2/2PBPN2/PP1N1PPP/R2Q1RK1 w - - 4 8")
+    quiet_move = [m for m in mid_board.legal_moves if not mid_board.is_capture(m)][0]
+
+    precomp = {
+        "best_eval_cp": 40.0,
+        "chosen_eval_cp": -120.0,
+        "second_eval_cp": -50.0,
+        "fourth_eval_cp": -150.0,
+        "raw_cpl_cp": 160.0,
+        "cpl_eff": effective_cp_loss(40.0, -120.0),
+        "gamma_t": 1.13,
+    }
+    state = agent.observe_opponent_move(
+        board_before=mid_board,
+        opp_move=quiet_move,
+        move_time_sec=2.4,
+        base_time_sec=300.0,
+        precomputed_opp_eval=precomp,
+        opp_rem_sec=250.0,
+    )
+    expected_delta = effective_cp_loss(40.0, -120.0)
+    expected_gamma = (90.0 / 120.0) + 0.5 * (190.0 / 250.0)  # 1.13
+    assert math.isclose(agent.profiler.last_delta_eff, expected_delta, rel_tol=1e-6)
+    assert math.isclose(agent.profiler.last_gamma, expected_gamma, rel_tol=1e-6)
+    assert math.isclose(getattr(state, "last_delta_eff"), expected_delta, rel_tol=1e-6)
+    assert getattr(state, "last_clock_tell") == agent.last_clock_tell == agent.last_clock_telemetry.clock_tell
+
+    # Dict missing all best-eval keys must fall back to live Stockfish analysis instead of silent 0.0 CPL
+    calls: list[dict] = []
+    orig_analyze = sf_engine.analyze_multipv
+
+    def spy_analyze(*args, **kwargs):
+        calls.append({"args": args, "kwargs": kwargs})
+        return orig_analyze(*args, **kwargs)
+
+    sf_engine.analyze_multipv = spy_analyze
+    try:
+        agent.observe_opponent_move(
+            board_before=mid_board,
+            opp_move=quiet_move,
+            precomputed_opp_eval={"unknown_key": 123.0},
+        )
+    finally:
+        sf_engine.analyze_multipv = orig_analyze
+    assert len(calls) >= 1, "Missing best_eval_cp keys must fall back to live Stockfish analysis"
+
+
+def test_bayesian_jacobian_garbage_time_gate():
+    """Dead-lost Beginner blunders (|best_cp| > 480 cp) must never flip belief to Shark or trigger CUSUM."""
+    assert BOOK_EXIT_WEIGHT == 0.0
+    prof = BayesianOpponentProfiler()
+    mid_board = chess.Board("r1bq1rk1/pp2bppp/2n1pn2/2pp4/3P1B2/2PBPN2/PP1N1PPP/R2Q1RK1 w - - 4 8")
+    quiet_move = [m for m in mid_board.legal_moves if not mid_board.is_capture(m)][0]
+
+    # 3 competitive-position Beginner blunders establish Beginner posterior
+    for _ in range(3):
+        st = prof.update(mid_board, quiet_move, opp_cpl_cp=220.0, opp_best_cp=0.0, opp_second_cp=-80.0, in_book=False)
+    assert st.map_tier == "Beginner"
+    assert st.book_exit_recorded is False
+    n_deltas_before = len(st.nontrivial_deltas)
+
+    # 8 garbage-time moves at -750 cp (Jacobian 4*W*(1-W) ≈ 0.22 < 0.50) compress raw CPL near 0
+    for _ in range(8):
+        st = prof.update(mid_board, quiet_move, opp_cpl_cp=400.0, opp_best_cp=-750.0, opp_second_cp=-800.0, in_book=False)
+    assert st.map_tier == "Beginner", f"Garbage-time blunders flipped Beginner to {st.map_tier} ({st.probs})"
+    assert st.shark_lock is False
+    assert st.cusum_triggered is False
+    assert len(st.nontrivial_deltas) == n_deltas_before
+
+
+def test_serious_mode_focused_multipv1_and_antidraw_escalation(sf_engine):
+    """shark_lock searches MultiPV=1 at full 24k nodes, and anti-draw escalates to MultiPV=3 in serious & tactical modes."""
+    # (a) Live spy: shark_lock=True in mode='ragebait' calls analyze_multipv with multipv=1, nodes=24000
+    agent = RageBaitAgent(engine=sf_engine, weights_path=MODELS_DIR / "init.pt", mode="ragebait", deterministic=True)
+    agent.profiler.state.probs = [0.02, 0.03, 0.05, 0.90]
+    agent.profiler.state.shark_lock = True
+
+    calls: list[dict] = []
+    orig_analyze = sf_engine.analyze_multipv
+
+    def spy_analyze(*args, **kwargs):
+        calls.append(kwargs)
+        return orig_analyze(*args, **kwargs)
+
+    sf_engine.analyze_multipv = spy_analyze
+    try:
+        dec = agent.select_move(chess.Board())
+    finally:
+        sf_engine.analyze_multipv = orig_analyze
+
+    assert dec.serious_mode is True
+    assert len(calls) == 1
+    assert calls[0]["multipv"] == 1
+    assert calls[0]["nodes"] == PC_TRAIN_ROOT_NODES
+
+    # (b) Synthetic winning repetition board: e2d2 creates 2-fold repetition while winning (+780 cp)
+    b_rep = chess.Board("7k/8/8/8/8/8/4Q3/4K3 w - - 0 1")
+    b_rep.push_uci("e2d2")
+    b_rep.push_uci("h8g8")
+    b_rep.push_uci("d2e2")
+    b_rep.push_uci("g8h8")
+
+    class _RepStubEngine:
+        def __init__(self, sharp: bool = False):
+            self.calls: list[int] = []
+            self.sharp = sharp
+
+        def analyze_multipv(self, board, multipv=8, nodes=None, depth=None, movetime_ms=None, populate_flags=True, searchmoves=None):
+            self.calls.append(int(multipv))
+            pv1 = CandidateMove(uci="e2d2", san="Qd2", multipv_rank=1, score_cp=780, pv=["e2d2"])
+            pv2 = CandidateMove(uci="e2e7", san="Qe7", multipv_rank=2, score_cp=500 if self.sharp else 750, pv=["e2e7"])
+            pv3 = CandidateMove(uci="e1f2", san="Kf2", multipv_rank=3, score_cp=480 if self.sharp else 720, pv=["e1f2"])
+            return [pv1, pv2, pv3][:multipv]
+
+        def evaluate_poisoned_candy(self, **kwargs):
+            return kwargs.get("candidates", [])
+
+    # Serious mode (shark_lock): MultiPV=1 -> detects repetition -> escalates to MultiPV=3 -> plays non-draw e2e7
+    stub_ser = _RepStubEngine(sharp=False)
+    ag_ser = RageBaitAgent(engine=stub_ser, weights_path=MODELS_DIR / "init.pt", mode="ragebait", deterministic=True)
+    ag_ser.profiler.state.probs = [0.02, 0.03, 0.05, 0.90]
+    ag_ser.profiler.state.shark_lock = True
+    dec_ser = ag_ser.select_move(b_rep)
+    assert stub_ser.calls == [1, 3], f"Expected [1, 3] escalation, got {stub_ser.calls}"
+    assert dec_ser.serious_mode is True
+    assert dec_ser.move_uci == "e2e7"
+    assert dec_ser.candidates[0].safe_mask is False
+
+    # Tactical override (sharp gap v1-v2=280 cp, non-WAC, non-serious): blocks repeating PV1 and plays e2e7
+    stub_tac = _RepStubEngine(sharp=True)
+    ag_tac = RageBaitAgent(engine=stub_tac, weights_path=MODELS_DIR / "init.pt", mode="ragebait", deterministic=True)
+    ag_tac.profiler.state.probs = [0.85, 0.08, 0.05, 0.02]
+    ag_tac.profiler.state.shark_lock = False
+    dec_tac = ag_tac.select_move(b_rep)
+    assert dec_tac.serious_mode is False
+    assert dec_tac.tactical_override is True
+    assert dec_tac.move_uci == "e2e7"
+    assert dec_tac.candidates[0].safe_mask is False
+
+
+def test_wac_always_uses_focused_multipv1(sf_engine):
+    """is_wac=True must ALWAYS search MultiPV=1 even when depth_override=16 is supplied."""
+    agent = RageBaitAgent(engine=sf_engine, weights_path=MODELS_DIR / "init.pt", mode="ragebait", deterministic=True)
+    wac1 = chess.Board("2rr3k/pp3pp1/1nnqbN1p/3pN3/2pP4/2P3Q1/PPB4P/R4RK1 w - - 0 1")
+
+    calls: list[dict] = []
+    orig_analyze = sf_engine.analyze_multipv
+
+    def spy_analyze(*args, **kwargs):
+        calls.append(kwargs)
+        return orig_analyze(*args, **kwargs)
+
+    sf_engine.analyze_multipv = spy_analyze
+    try:
+        dec = agent.select_move(wac1, is_wac=True, depth_override=16)
+    finally:
+        sf_engine.analyze_multipv = orig_analyze
+
+    assert len(calls) == 1
+    assert calls[0]["multipv"] == 1
+    assert calls[0]["depth"] == 16
+    assert dec.tactical_override is True
+    assert dec.free_choice is False
+    assert dec.move_uci == "g3g6"
+
+
+def test_free_choice_policy_engagement_non_shark_middlegame():
+    """Beginner middlegame with v1 - v2 = 45 cp (< delta_max) must unlock free_choice and invoke policy_net.act()."""
+    mid_board = chess.Board("r1bq1rk1/pp2bppp/2n1pn2/2pp4/3P1B2/2PBPN2/PP1N1PPP/R2Q1RK1 w - - 4 8")
+
+    class _MidStubEngine:
+        def analyze_multipv(self, board, multipv=8, **kwargs):
+            return [
+                CandidateMove(uci="f3e5", san="Ne5", multipv_rank=1, score_cp=80, pv=["f3e5"]),
+                CandidateMove(uci="d1e2", san="Qe2", multipv_rank=2, score_cp=35, pv=["d1e2"]),
+                CandidateMove(uci="a2a3", san="a3", multipv_rank=3, score_cp=20, pv=["a2a3"]),
+            ][:multipv]
+
+        def evaluate_poisoned_candy(self, **kwargs):
+            return kwargs.get("candidates", [])
+
+    agent = RageBaitAgent(engine=_MidStubEngine(), weights_path=MODELS_DIR / "init.pt", mode="ragebait", deterministic=True)
+    agent.profiler.state.probs = [0.90, 0.05, 0.04, 0.01]
+    agent.profiler.state.shark_lock = False
+
+    act_calls = 0
+    orig_act = agent.policy_net.act
+
+    def spy_act(*args, **kwargs):
+        nonlocal act_calls
+        act_calls += 1
+        return orig_act(*args, **kwargs)
+
+    agent.policy_net.act = spy_act
+    dec = agent.select_move(mid_board)
+
+    assert dec.serious_mode is False
+    assert dec.tactical_override is False
+    assert dec.free_choice is True
+    assert sum(1 for c in dec.candidates if c.safe_mask) >= 2
+    assert act_calls == 1, "Expected policy_net.act() to be invoked on free-choice middlegame position"
+
+
+def test_policy_net_nan_mask_hardening_and_concurrent_device_transfer():
+    """Verify _masked_distribution handles non-finite logits/empty masks and concurrent CPU->CUDA transfers never NaN."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    pnet = RageBaitPolicyNet().to(device)
+    raw_bad = torch.tensor([[float("nan"), float("inf"), float("-inf"), 0.5, 0.0, 0.0, 0.0, 0.0]], device=device)
+    sm_empty = torch.zeros((1, K_MULTIPV), dtype=torch.bool, device=device)
+    vm = torch.tensor([[True, True, True, True, False, False, False, False]], dtype=torch.bool, device=device)
+    _, lp, probs, ent = pnet._masked_distribution(raw_bad, sm_empty, valid_mask=vm)
+    assert torch.isfinite(lp).all()
+    assert torch.isfinite(probs).all()
+    assert torch.isfinite(ent).all()
+    assert math.isclose(float(probs.sum().item()), 1.0, abs_tol=1e-5)
+
+    # Concurrent CPU->CUDA shared-model agent init + stochastic act() across 4 threads
+    shared_pol = RageBaitPolicyNet()
+    shared_val = RageBaitValueNet()
+
+    class _FastStub:
+        def analyze_multipv(self, board, multipv=8, **kwargs):
+            mvs = list(board.legal_moves)[:multipv]
+            return [CandidateMove(uci=m.uci(), san=board.san(m), multipv_rank=i + 1, score_cp=20 - 5 * i, pv=[m.uci()]) for i, m in enumerate(mvs)]
+
+        def evaluate_poisoned_candy(self, **kwargs):
+            return kwargs.get("candidates", [])
+
+    def _worker(_idx: int) -> bool:
+        ag = RageBaitAgent(engine=_FastStub(), policy_net=shared_pol, value_net=shared_val, deterministic=False)
+        ag.profiler.state.probs = [0.85, 0.08, 0.05, 0.02]
+        b = chess.Board("r1bq1rk1/pp2bppp/2n1pn2/2pp4/3P1B2/2PBPN2/PP1N1PPP/R2Q1RK1 w - - 4 8")
+        dec = ag.select_move(b)
+        return math.isfinite(dec.log_prob) and math.isfinite(dec.entropy)
+
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        results = list(ex.map(_worker, range(8)))
+    assert all(results)

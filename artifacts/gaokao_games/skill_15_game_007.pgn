@@ -1,0 +1,26 @@
+[Event "RageBaitChessRL Arena"]
+[Site "Local"]
+[Date "????.??.??"]
+[Round "?"]
+[White "stockfish_skill:Club"]
+[Black "RageBaitAgent"]
+[Result "1-0"]
+[Termination "Checkmate"]
+[MaxAgentEvalCp "65.0"]
+[ThrownWin "False"]
+[SeriousMode "True"]
+[BlundersInduced "0"]
+[TrapsSprung "0"]
+[IllegalMoves "0"]
+[StockfishSkill "15"]
+[AgentWeights "models\ragebait_policy_cycle_1.pt"]
+
+1. Nf3 d5 2. d4 c6 3. e3 Bf5 4. Be2 e6 5. c4 Nf6 6. Qb3 Qb6 7. O-O Be7 8. Qd1
+O-O 9. Nc3 h6 10. h3 Rd8 11. c5 Qc7 12. b4 Nbd7 13. a4 e5 14. Bd2 b6 15. a5
+bxc5 16. bxc5 Ne4 17. Na2 exd4 18. Nxd4 Bg6 19. Nb4 Nb8 20. Rc1 Nxc5 21. Bh5
+Be4 22. Qg4 Bf8 23. Rfd1 Nbd7 24. Qf4 Bd6 25. Qxf7+ Kh8 26. Na6 Qc8 27. Nxc5
+Nxc5 28. Bf3 Rf8 29. Qh5 Bxf3 30. gxf3 Rf6 31. Bb4 Qf8 32. Qg4 Re8 33. Kf1 Kh7
+34. Ba3 Re4 35. fxe4 Rxf2+ 36. Kg1 Bh2+ 37. Kh1 Be5 38. Nf5 Qd8 39. Bxc5 Qc7
+40. Rf1 Rh2+ 41. Kg1 Qd7 42. Bd4 Ra2 43. Bxe5 d4 44. Rxc6 Rg2+ 45. Qxg2 Qf7 46.
+Bxg7 Qh5 47. Rc7 Qf7 48. Rxf7 Kg8 49. Rf8+ Kh7 50. Nxd4 h5 51. Nc2 h4 52. R1f7
+a6 53. Bc3+ Kh6 54. Rh8# 1-0

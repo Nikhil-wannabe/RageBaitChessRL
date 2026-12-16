@@ -118,14 +118,14 @@ def test_config_and_types_v2_invariants() -> None:
     assert LOSS_FROM_WINNING_PENALTY == -1200.0
     assert LOSS_FROM_WINNING_PENALTY < DRAW_FROM_WINNING_PENALTY
     assert (EPISODE_TRAP_CAP, EPISODE_DRAMA_CAP, EPISODE_BM_CAP, EPISODE_STYLE_CAP) == (
-        20.0,
+        35.0,
         8.0,
         8.0,
-        36.0,
+        51.0,
     )
     assert SERIOUS_DISADVANTAGE_CP == -50.0
     assert (SHARK_LOCK_ENTER, SHARK_LOCK_EXIT, SHARK_LOCK_EXIT_STREAK) == (0.55, 0.35, 2)
-    assert (TAU_TAC_DEFAULT_CP, TAU_TAC_UNCALIBRATED_CP) == (50.0, 35.0)
+    assert (TAU_TAC_DEFAULT_CP, TAU_TAC_UNCALIBRATED_CP) == (100.0, 70.0)
     assert DEFAULT_POLICY_CONFIG.activation == "gelu"
     assert DEFAULT_VALUE_CONFIG.use_symlog is True
 

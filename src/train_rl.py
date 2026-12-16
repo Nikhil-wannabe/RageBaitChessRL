@@ -163,6 +163,7 @@ def _compute_gae_and_returns(
     episodes: Sequence[EpisodeResult],
     gamma: float,
     gae_lambda: float,
+    v_lin_override: Optional[np.ndarray] = None,
 ) -> tuple[
     np.ndarray,
     np.ndarray,
@@ -182,6 +183,7 @@ def _compute_gae_and_returns(
     adv_list: list[float] = []
     ret_list: list[float] = []
     free_list: list[bool] = []
+    offset = 0
 
     for ep in episodes:
         trs: list[Transition] = ep.transitions
@@ -190,9 +192,13 @@ def _compute_gae_and_returns(
         n = len(trs)
         rewards = np.array([t.reward for t in trs], dtype=np.float64)
         dones = np.array([1.0 if t.done else 0.0 for t in trs], dtype=np.float64)
-        # Convert stored symlog value predictions back to linear reward scale for GAE
-        v_symlog = torch.tensor([t.value_symlog for t in trs], dtype=torch.float32)
-        v_lin = symexp(v_symlog).numpy().astype(np.float64)
+        if v_lin_override is not None:
+            v_lin = v_lin_override[offset : offset + n].astype(np.float64)
+        else:
+            # Convert stored symlog value predictions back to linear reward scale for GAE
+            v_symlog = torch.tensor([t.value_symlog for t in trs], dtype=torch.float32)
+            v_lin = symexp(v_symlog).numpy().astype(np.float64)
+        offset += n
 
         adv = np.zeros(n, dtype=np.float64)
         gae = 0.0
@@ -234,10 +240,27 @@ def _robust_scale_advantages(
     clip_high: float,
     inlier_sigma: float,
     scale_floor: float,
+    free_mask: Optional[np.ndarray] = None,
 ) -> np.ndarray:
-    """Global-buffer MAD/IQR outlier-safe advantage scaling (P0-7)."""
+    """Global-buffer MAD/IQR outlier-safe advantage scaling (P0-7), restricted to free_mask."""
     if adv.size == 0:
-        return adv
+        return adv.astype(np.float32)
+    if free_mask is not None:
+        mask = np.asarray(free_mask, dtype=bool)
+        if not mask.any():
+            return np.zeros_like(adv, dtype=np.float32)
+        sub = adv[mask]
+        med = float(np.median(sub))
+        mad = float(np.median(np.abs(sub - med)))
+        q75, q25 = np.percentile(sub, [75.0, 25.0])
+        iqr_scale = float(q75 - q25) / 1.349
+        mad_scale = 1.4826 * mad
+        s_robust = max(scale_floor, mad_scale, iqr_scale)
+        inliers = sub[np.abs(sub - med) <= inlier_sigma * s_robust]
+        mu = float(np.mean(inliers)) if inliers.size > 0 else med
+        out = np.zeros_like(adv, dtype=np.float32)
+        out[mask] = np.clip((sub - mu) / s_robust, clip_low, clip_high).astype(np.float32)
+        return out
     med = float(np.median(adv))
     mad = float(np.median(np.abs(adv - med)))
     q75, q25 = np.percentile(adv, [75.0, 25.0])
@@ -324,35 +347,23 @@ def train_cycle(
     )
     rollout_sec = time.perf_counter() - t_rollout_start
 
-    # 2. GAE & Global-Buffer MAD/IQR Advantage Scaling
+    # 2. Initial GAE & Move Rollout Buffer onto RTX 4050 GPU
     feats_np, vmask_np, smask_np, act_np, old_lp_np, adv_raw, ret_np, free_np = _compute_gae_and_returns(
         episodes,
         gamma=cfg.gamma,
         gae_lambda=cfg.gae_lambda,
     )
-    adv_scaled = _robust_scale_advantages(
-        adv_raw,
-        clip_low=cfg.adv_clip_low,
-        clip_high=cfg.adv_clip_high,
-        inlier_sigma=cfg.adv_inlier_sigma,
-        scale_floor=cfg.adv_scale_floor,
-    )
 
-    # Move rollout buffer onto RTX 4050 GPU
     torch.cuda.reset_peak_memory_stats(device)
     feats_t = torch.from_numpy(feats_np).to(device)
     vmask_t = torch.from_numpy(vmask_np).to(device)
     smask_t = torch.from_numpy(smask_np).to(device)
     act_t = torch.from_numpy(act_np).to(device)
     old_lp_t = torch.from_numpy(old_lp_np).to(device)
-    adv_t = torch.from_numpy(adv_scaled).to(device)
     ret_symlog_t = symlog(torch.from_numpy(ret_np).to(device))
     free_t = torch.from_numpy(free_np).to(device)
 
-    # 3. Decoupled Masked Clipped PPO + Symlog Huber Critic Updates
-    policy_net.train()
-    value_net.train()
-
+    # 3. Decoupled Critic Pre-Fit + GAE Recomputation + Masked Clipped PPO
     actor_opt = torch.optim.AdamW(policy_net.parameters(), lr=cfg.actor_lr, weight_decay=cfg.weight_decay)
     critic_opt = torch.optim.AdamW(value_net.parameters(), lr=cfg.critic_lr, weight_decay=cfg.weight_decay)
 
@@ -361,74 +372,116 @@ def train_cycle(
 
     n_steps = feats_t.shape[0]
     batch_size = min(cfg.batch_size, n_steps)
+    critic_prefit_epochs = int(getattr(cfg, "critic_prefit_epochs", 4))
 
     t_ppo_start = time.perf_counter()
+    value_net.train()
+    for _ in range(critic_prefit_epochs):
+        perm = torch.randperm(n_steps, device=device)
+        for start in range(0, n_steps, batch_size):
+            idx = perm[start : start + batch_size]
+            v_pred = _call_value_symlog(value_net, feats_t[idx], vmask_t[idx])
+            v_loss = F.huber_loss(v_pred, ret_symlog_t[idx], delta=cfg.huber_delta)
+            critic_opt.zero_grad(set_to_none=True)
+            v_loss.backward()
+            torch.nn.utils.clip_grad_norm_(value_net.parameters(), cfg.grad_clip)
+            critic_opt.step()
+
+    if critic_prefit_epochs > 0:
+        value_net.eval()
+        with torch.no_grad():
+            v_lin_list: list[np.ndarray] = []
+            for start in range(0, n_steps, batch_size):
+                v_sym = _call_value_symlog(value_net, feats_t[start : start + batch_size], vmask_t[start : start + batch_size])
+                v_lin_list.append(symexp(v_sym).detach().cpu().numpy().astype(np.float64))
+            v_lin_prefit = np.concatenate(v_lin_list, axis=0)
+        _, _, _, _, _, adv_raw, ret_np, _ = _compute_gae_and_returns(
+            episodes,
+            gamma=cfg.gamma,
+            gae_lambda=cfg.gae_lambda,
+            v_lin_override=v_lin_prefit,
+        )
+        ret_symlog_t = symlog(torch.from_numpy(ret_np).to(device))
+
+    adv_scaled = _robust_scale_advantages(
+        adv_raw,
+        clip_low=cfg.adv_clip_low,
+        clip_high=cfg.adv_clip_high,
+        inlier_sigma=cfg.adv_inlier_sigma,
+        scale_floor=cfg.adv_scale_floor,
+        free_mask=free_np,
+    )
+    adv_t = torch.from_numpy(adv_scaled).to(device)
+
+    policy_net.train()
+    value_net.train()
+
     policy_losses: list[float] = []
     value_losses: list[float] = []
     entropies: list[float] = []
     kls: list[float] = []
     epochs_run = 0
+    actor_updates = 0
 
-    for epoch in range(cfg.ppo_epochs):
+    # Critic updates over all n_steps transitions
+    for _ in range(cfg.ppo_epochs):
         perm = torch.randperm(n_steps, device=device)
-        epoch_kls: list[float] = []
         for start in range(0, n_steps, batch_size):
             idx = perm[start : start + batch_size]
-            b_feat = feats_t[idx]
-            b_vmask = vmask_t[idx]
-            b_smask = smask_t[idx]
-            b_act = act_t[idx]
-            b_old_lp = old_lp_t[idx]
-            b_adv = adv_t[idx]
-            b_ret_sym = ret_symlog_t[idx]
-            b_free = free_t[idx]
-
-            # Critic update (all steps)
-            v_pred = _call_value_symlog(value_net, b_feat, b_vmask)
-            v_loss = F.huber_loss(v_pred, b_ret_sym, delta=cfg.huber_delta)
+            v_pred = _call_value_symlog(value_net, feats_t[idx], vmask_t[idx])
+            v_loss = F.huber_loss(v_pred, ret_symlog_t[idx], delta=cfg.huber_delta)
             critic_opt.zero_grad(set_to_none=True)
             v_loss.backward()
             torch.nn.utils.clip_grad_norm_(value_net.parameters(), cfg.grad_clip)
             critic_opt.step()
             value_losses.append(float(v_loss.item()))
 
-            # Actor update (masked over safe_mask; prefer free_choice steps when available)
-            actor_mask = b_free if b_free.any() else torch.ones_like(b_free)
-            a_feat = b_feat[actor_mask]
-            a_vmask = b_vmask[actor_mask]
-            a_smask = b_smask[actor_mask]
-            a_act = b_act[actor_mask]
-            a_old_lp = b_old_lp[actor_mask]
-            a_adv = b_adv[actor_mask]
+    # Actor updates strictly over free_choice transitions
+    free_idx = torch.nonzero(free_t, as_tuple=False).squeeze(-1)
+    if free_idx.numel() > 0:
+        actor_epochs = int(getattr(cfg, "actor_ppo_epochs", cfg.ppo_epochs))
+        actor_bs = min(256, max(32, int(free_idx.numel()) // 4), int(free_idx.numel()))
+        for _ in range(actor_epochs):
+            perm_f = free_idx[torch.randperm(free_idx.numel(), device=device)]
+            epoch_kls: list[float] = []
+            for start in range(0, perm_f.numel(), actor_bs):
+                idx = perm_f[start : start + actor_bs]
+                a_feat = feats_t[idx]
+                a_vmask = vmask_t[idx]
+                a_smask = smask_t[idx]
+                a_act = act_t[idx]
+                a_old_lp = old_lp_t[idx]
+                a_adv = adv_t[idx]
 
-            raw_logits = _call_policy_logits(policy_net, a_feat, a_vmask, a_smask)
-            neg_inf = torch.finfo(raw_logits.dtype).min
-            masked_logits = raw_logits.masked_fill(~a_smask, neg_inf)
-            log_probs_all = torch.log_softmax(masked_logits.float(), dim=-1)
-            probs_all = torch.softmax(masked_logits.float(), dim=-1)
-            new_lp = log_probs_all.gather(1, a_act.unsqueeze(1)).squeeze(1)
-            entropy = -(probs_all * log_probs_all).masked_fill(~a_smask, 0.0).sum(dim=-1).mean()
+                raw_logits = _call_policy_logits(policy_net, a_feat, a_vmask, a_smask)
+                neg_inf = torch.finfo(raw_logits.dtype).min
+                masked_logits = raw_logits.masked_fill(~a_smask, neg_inf)
+                log_probs_all = torch.log_softmax(masked_logits.float(), dim=-1)
+                probs_all = torch.softmax(masked_logits.float(), dim=-1)
+                new_lp = log_probs_all.gather(1, a_act.unsqueeze(1)).squeeze(1)
+                entropy = -(probs_all * log_probs_all).masked_fill(~a_smask, 0.0).sum(dim=-1).mean()
 
-            log_ratio = new_lp - a_old_lp
-            ratio = torch.exp(log_ratio)
-            surr1 = ratio * a_adv
-            surr2 = torch.clamp(ratio, 1.0 - cfg.clip_eps, 1.0 + cfg.clip_eps) * a_adv
-            p_loss = -torch.min(surr1, surr2).mean() - entropy_coef * entropy
+                log_ratio = new_lp - a_old_lp
+                ratio = torch.exp(log_ratio)
+                surr1 = ratio * a_adv
+                surr2 = torch.clamp(ratio, 1.0 - cfg.clip_eps, 1.0 + cfg.clip_eps) * a_adv
+                p_loss = -torch.min(surr1, surr2).mean() - entropy_coef * entropy
 
-            actor_opt.zero_grad(set_to_none=True)
-            p_loss.backward()
-            torch.nn.utils.clip_grad_norm_(policy_net.parameters(), cfg.grad_clip)
-            actor_opt.step()
+                actor_opt.zero_grad(set_to_none=True)
+                p_loss.backward()
+                torch.nn.utils.clip_grad_norm_(policy_net.parameters(), cfg.grad_clip)
+                actor_opt.step()
 
-            approx_kl = float(((ratio - 1.0) - log_ratio).mean().item())
-            policy_losses.append(float(p_loss.item()))
-            entropies.append(float(entropy.item()))
-            kls.append(approx_kl)
-            epoch_kls.append(approx_kl)
+                approx_kl = float(((ratio - 1.0) - log_ratio).mean().item())
+                policy_losses.append(float(p_loss.item()))
+                entropies.append(float(entropy.item()))
+                kls.append(approx_kl)
+                epoch_kls.append(approx_kl)
+                actor_updates += 1
 
-        epochs_run += 1
-        if epoch_kls and (sum(epoch_kls) / len(epoch_kls)) > 1.5 * cfg.target_kl:
-            break
+            epochs_run += 1
+            if epoch_kls and (sum(epoch_kls) / len(epoch_kls)) > 1.5 * cfg.target_kl:
+                break
 
     ppo_sec = time.perf_counter() - t_ppo_start
     peak_vram_bytes = int(torch.cuda.max_memory_allocated(device))
@@ -455,11 +508,19 @@ def train_cycle(
     save_checkpoint(out_weights, policy_net, value_net=value_net, metadata=metadata)
     out_sha256 = _sha256_file(out_weights)
 
+    free_adv_vals = adv_raw[free_np] if free_np.any() else np.array([0.0], dtype=np.float32)
+    free_adv_med = float(np.median(free_adv_vals))
+    free_adv_mad = float(np.median(np.abs(free_adv_vals - free_adv_med)))
+
     metrics: dict[str, Any] = {
         "cycle": cycle,
         "games": len(episodes),
         "transitions": int(n_steps),
         "free_choice_transitions": int(free_np.sum()),
+        "free_choice_pct": round(100.0 * float(free_np.mean()), 2),
+        "actor_updates": actor_updates,
+        "free_adv_median": round(free_adv_med, 4),
+        "free_adv_mad": round(free_adv_mad, 4),
         "cuda_verified": bool(next(policy_net.parameters()).is_cuda),
         "device_name": torch.cuda.get_device_name(device),
         "peak_vram_bytes": peak_vram_bytes,
@@ -480,10 +541,10 @@ def train_cycle(
         "mean_drama_reward": round(float(np.mean([e.drama_reward for e in episodes])), 4),
         "mean_bm_reward": round(float(np.mean([e.bm_reward for e in episodes])), 4),
         "ppo_epochs_run": epochs_run,
-        "ppo_policy_loss": round(float(np.mean(policy_losses)), 6),
-        "ppo_value_loss": round(float(np.mean(value_losses)), 6),
-        "ppo_entropy": round(float(np.mean(entropies)), 6),
-        "ppo_approx_kl": round(float(np.mean(kls)), 6),
+        "ppo_policy_loss": round(float(np.mean(policy_losses)), 6) if policy_losses else 0.0,
+        "ppo_value_loss": round(float(np.mean(value_losses)), 6) if value_losses else 0.0,
+        "ppo_entropy": round(float(np.mean(entropies)), 6) if entropies else 0.0,
+        "ppo_approx_kl": round(float(np.mean(kls)), 6) if kls else 0.0,
         "rollout_time_s": round(rollout_sec, 2),
         "ppo_time_s": round(ppo_sec, 3),
         "wall_time_s": round(time.perf_counter() - t_start, 2),

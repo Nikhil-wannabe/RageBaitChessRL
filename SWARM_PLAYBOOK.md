@@ -56,3 +56,10 @@ Repo: `c:\Users\nkris\Downloads\RageBaitChessRL` | Shell: Windows PowerShell 5.1
 4. **Phase 3 Guardrail (Zero-Zombie Stockfish Verification)**: After every RL training cycle and Gaokao run, assert `tasklist /FI "IMAGENAME eq stockfish.exe"` reports 0 leftover processes before closing a turn.
 5. **Phase 3 Guardrail (Hard 4-Cycle Cap & Forensic Audit)**: Enforce strict `<= 4` RL training cycles (`COST_LEDGER.md`), independent Protocol 06 forensic Gaokao + 3-way A/B audit after every cycle, and immediate checkpoint/tag (`gate-3-rl-cycle-N`).
 
+### Process Retro #4 (Gate 3 Cycle 1 — Baseline Forensic Audit & Hotfix)
+1. **Waste / Root Cause**: Cross-module `precomp_eval` dict key mismatch (zeroing `human_sim` CPL -> Move-3 100% Shark lock & `2.97%` free-choice) plus `MultiPV=8` node starvation in Serious/WAC and Jacobian garbage-time compression wasted Cycle 1 training signal; concurrent multi-thread `.to(cuda)` transfer also caused a NaN race caught in integration QC.
+2. **Integrity Verified**: Zero mocks or hallucinations confirmed independently via CUDA SHA-256 + L2 weight delta (`||theta_1 - theta_0||_2 = 4.1839`, 62/62 tensors mutated), `80/80` legal `python-chess` Gaokao PGN replays, `55/55` SF19 depth-18 WAC verification, and `34/34` full pytest PASS (0 strikes).
+3. **Cycle 2–4 Guardrail (Thread-Safe CUDA Transfers)**: Serialize shared model `.to(device)` transfers under a lock + `torch.cuda.synchronize` and apply finite logit masking (`-1e9` + `safe_mask & valid_mask`) so concurrent `StockfishPool` workers never hit NaN `Categorical` probs.
+4. **Cycle 2–4 Guardrail (Focused Serious/WAC Search + Anti-Draw)**: Always enforce focused `MultiPV=1` (24k nodes / `d=18` WAC) under `shark_lock`, `serious_mode`, and `is_wac=True`, escalating to `MultiPV=3` strictly to avoid winning 2-fold/3-fold/stalemate draws (`V1 >= +150 cp`).
+5. **Cycle 2–4 Guardrail (Free-Choice & Telemetry Gate)**: Before accepting any training cycle, verify `free_choice_pct >= 15%` in `train_metrics_cycle_N.json`, canonical `precomp_eval` / `board.copy(stack=True)` wiring, and `0` leftover `stockfish.exe` processes.
+

@@ -20,6 +20,7 @@ from typing import Any, Callable, Optional, Sequence
 import chess
 import chess.pgn
 
+import src.config as _cfg
 from src.config import (
     BM_MAX_HALFMOVE,
     BM_MAX_MATE_MOVES,
@@ -247,9 +248,10 @@ class StepRewardTracker:
         )
         raw_trap = 0.0
         if trap_gate and delta_opp_eff > TRAP_MIN_OPP_BLUNDER_CP:
+            trap_slope = float(getattr(_cfg, "TRAP_REWARD_SLOPE", 0.10))
             raw_trap = min(
                 STEP_TRAP_CAP,
-                0.05 * max(0.0, delta_opp_eff - TRAP_MIN_OPP_BLUNDER_CP) * (1.0 + 0.5 * float(has_bait)),
+                trap_slope * max(0.0, delta_opp_eff - TRAP_MIN_OPP_BLUNDER_CP) * (1.0 + 0.5 * float(has_bait)),
             )
         r_trap = min(raw_trap, max(0.0, EPISODE_TRAP_CAP - self.s_trap))
         self.s_trap += r_trap
@@ -390,11 +392,13 @@ class ArenaGameSpec:
     seed: int = 0
     base_time_sec: float = 300.0
     increment_sec: float = 0.0
-    max_plies: int = 220
+    max_plies: int = 360
     timed: bool = True
     agent_mode: str = "ragebait"
     deterministic: bool = False
     use_poisoned_candy: bool = True
+    opponent_nodes: int = 12000
+    opening_uci: tuple[str, ...] = ()
     extra_headers: dict[str, str] = field(default_factory=dict)
 
 
@@ -455,11 +459,44 @@ def play_single_arena_game(
     illegal_moves = 0
     move10_predicted_tier: Optional[str] = None
     opp_full_moves = 0
+    episode_total_reward: float = 0.0
+    terminal_step_recorded: bool = False
+
+    if spec.opening_uci:
+        for uci_str in spec.opening_uci:
+            mv = chess.Move.from_uci(uci_str)
+            if mv not in board.legal_moves:
+                raise chess.IllegalMoveError(f"Illegal opening move {uci_str} in {spec.episode_id}")
+            if board.turn != spec.agent_color:
+                board_before_open = board.copy(stack=True)
+                agent.observe_opponent_move(
+                    board_before_open,
+                    mv,
+                    move_time_sec=None,
+                    base_time_sec=spec.base_time_sec,
+                    increment_sec=spec.increment_sec,
+                    precomputed_opp_eval=None,
+                )
+                opp_full_moves += 1
+            else:
+                last_agent_was_cap = board.is_capture(mv)
+                last_agent_move = mv
+            board.push(mv)
+
+    def _effective_max_plies() -> int:
+        if (
+            spec.max_plies >= 200
+            and tracker.v_prev is not None
+            and tracker.v_prev >= WINNING_PEAK_CP
+            and board.halfmove_clock < 96
+        ):
+            return spec.max_plies + 80
+        return spec.max_plies
 
     # Pending agent step waiting for opponent reply to compute exact R_t
     pending: Optional[dict[str, Any]] = None
 
-    while not board.is_game_over(claim_draw=True) and board.ply() < spec.max_plies:
+    while not board.is_game_over(claim_draw=True) and board.ply() < _effective_max_plies():
         if agent_clock <= 0.0 or opp_clock <= 0.0:
             break
 
@@ -499,7 +536,7 @@ def play_single_arena_game(
 
             # Finalize previous pending step if opponent had no turn (e.g., first move) — not possible here,
             # pending is always finalized right after opponent's reply or at terminal.
-            board_before = board.copy(stack=False)
+            board_before = board.copy(stack=True)
             last_agent_was_cap = board.is_capture(move)
             last_agent_move = move
             board.push(move)
@@ -523,7 +560,7 @@ def play_single_arena_game(
                 "delta_max_cp": float(decision.delta_max_cp),
                 "cand": chosen_cand,
                 "board_before": board_before,
-                "board_after": board.copy(stack=False),
+                "board_after": board.copy(stack=True),
                 "move": move,
                 "ply": board.ply(),
                 "decision": decision,
@@ -533,7 +570,7 @@ def play_single_arena_game(
                 "shark_prob": last_shark_prob,
             }
         else:
-            board_before_opp = board.copy(stack=False)
+            board_before_opp = board.copy(stack=True)
             if human_opp is not None:
                 opp_move, opp_cpl, opp_dt, opp_info = human_opp.select_move(
                     board,
@@ -543,9 +580,14 @@ def play_single_arena_game(
                     increment_sec=spec.increment_sec,
                     rem_time_sec=opp_clock,
                 )
+                best_eval_cp = float(opp_info["best_eval_cp"])
+                chosen_eval_cp = float(opp_info["chosen_eval_cp"])
                 precomp_eval = {
-                    "best_eval_cp": opp_info["best_eval_cp"],
-                    "chosen_eval_cp": opp_info["chosen_eval_cp"],
+                    "best_eval_cp": best_eval_cp,
+                    "chosen_eval_cp": chosen_eval_cp,
+                    "second_eval_cp": opp_info.get("second_eval_cp"),
+                    "fourth_eval_cp": opp_info.get("fourth_eval_cp"),
+                    "raw_cpl_cp": float(opp_info.get("raw_cpl_cp", max(0.0, best_eval_cp - chosen_eval_cp))),
                     "cpl_eff": opp_cpl,
                     "gamma_t": opp_info["gamma_t"],
                 }
@@ -553,7 +595,7 @@ def play_single_arena_game(
                 opp_uci, opp_score = engine.play_with_skill(
                     board,
                     skill_level=spec.opponent_skill,
-                    nodes=12000,
+                    nodes=spec.opponent_nodes,
                 )
                 opp_move = chess.Move.from_uci(opp_uci)
                 opp_cpl = 0.0
@@ -576,7 +618,14 @@ def play_single_arena_game(
                 last_opp_cpl = float(obs.get("cpl_eff", opp_cpl))
                 last_clock_tell = str(obs.get("clock_tell", "any"))
             else:
-                last_opp_cpl = opp_cpl
+                prof_delta = getattr(obs, "last_delta_eff", None)
+                if prof_delta is None and hasattr(agent, "profiler"):
+                    prof_delta = getattr(agent.profiler, "last_delta_eff", None)
+                last_opp_cpl = float(prof_delta) if (human_opp is None and prof_delta is not None) else float(opp_cpl)
+                tell_attr = getattr(obs, "last_clock_tell", None)
+                if tell_attr is None and hasattr(agent, "last_clock_telemetry"):
+                    tell_attr = getattr(agent.last_clock_telemetry, "clock_tell", "any")
+                last_clock_tell = str(tell_attr or "any")
 
             if hasattr(agent, "profiler") and hasattr(agent.profiler, "state"):
                 bstate = agent.profiler.state
@@ -593,7 +642,13 @@ def play_single_arena_game(
             board.push(opp_move)
 
             # Finalize pending agent transition now that s_{t+1} is reached (if game not over)
-            if pending is not None and not board.is_game_over(claim_draw=True) and board.ply() < spec.max_plies:
+            if (
+                pending is not None
+                and not board.is_game_over(claim_draw=True)
+                and board.ply() < _effective_max_plies()
+                and opp_clock > 0.0
+                and agent_clock > 0.0
+            ):
                 # Estimate v_next from opponent eval (negated from opp POV to agent POV)
                 v_next_est = pending["v_t"]
                 if precomp_eval is not None:
@@ -614,6 +669,7 @@ def play_single_arena_game(
                     shark_prob=pending["shark_prob"],
                     done=False,
                 )
+                episode_total_reward += float(step_r)
                 if collect_transitions and pending["features"] is not None:
                     dec = pending["decision"]
                     transitions.append(
@@ -660,6 +716,8 @@ def play_single_arena_game(
             outcome=outcome,
             final_belief=final_belief,
         )
+        episode_total_reward += float(step_r)
+        terminal_step_recorded = True
         if collect_transitions and pending["features"] is not None:
             dec = pending["decision"]
             transitions.append(
@@ -686,11 +744,13 @@ def play_single_arena_game(
         final_ply=board.ply(),
         final_belief=final_belief,
     )
-    if transitions and not transitions[-1].done:
-        transitions[-1].done = True
-        transitions[-1].reward += term_r
+    if not terminal_step_recorded:
+        episode_total_reward += float(term_r)
+        if transitions and not transitions[-1].done:
+            transitions[-1].done = True
+            transitions[-1].reward += term_r
 
-    total_reward = sum(tr.reward for tr in transitions) if transitions else term_r
+    total_reward = episode_total_reward
     max_eval = tracker.max_agent_eval_cp if tracker.max_agent_eval_cp > -1e9 else 0.0
     thrown_win = (max_eval >= WINNING_PEAK_INSTANT_CP and outcome != "win") or draw_from_win or loss_from_win
 

@@ -1,0 +1,175 @@
+{
+  "weights": "models\\ragebait_policy_cycle_1.pt",
+  "init_weights": "models\\init.pt",
+  "seed": 2026,
+  "wall_time_s": 155.28,
+  "wac50": {
+    "total": 55,
+    "solved": 48,
+    "accuracy": 0.8727,
+    "gate_passed": false,
+    "failures": [
+      {
+        "id": "WAC.012",
+        "played_uci": "g7e7",
+        "expected_uci": [
+          "g8f8"
+        ],
+        "passed": false,
+        "tactical_override": true
+      },
+      {
+        "id": "WAC.015",
+        "played_uci": "g3g4",
+        "expected_uci": [
+          "b8b7"
+        ],
+        "passed": false,
+        "tactical_override": true
+      },
+      {
+        "id": "WAC.025",
+        "played_uci": "f6e8",
+        "expected_uci": [
+          "a6a5",
+          "g8h8"
+        ],
+        "passed": false,
+        "tactical_override": true
+      },
+      {
+        "id": "WAC.031",
+        "played_uci": "c6c5",
+        "expected_uci": [
+          "a4c2"
+        ],
+        "passed": false,
+        "tactical_override": true
+      },
+      {
+        "id": "WAC.034",
+        "played_uci": "a1d1",
+        "expected_uci": [
+          "f1e2",
+          "g5f6"
+        ],
+        "passed": false,
+        "tactical_override": true
+      },
+      {
+        "id": "WAC.035",
+        "played_uci": "f3g5",
+        "expected_uci": [
+          "d1e2",
+          "f1e1"
+        ],
+        "passed": false,
+        "tactical_override": true
+      },
+      {
+        "id": "WAC.054",
+        "played_uci": "f1e1",
+        "expected_uci": [
+          "d1b1",
+          "c3e2"
+        ],
+        "passed": false,
+        "tactical_override": true
+      }
+    ]
+  },
+  "engine_ladder": {
+    "skill_5": {
+      "games": 20,
+      "wins": 20,
+      "draws": 0,
+      "losses": 0,
+      "win_rate": 1.0,
+      "non_loss_rate": 1.0,
+      "thrown_wins": 0,
+      "serious_mode_games": 20
+    },
+    "skill_10": {
+      "games": 20,
+      "wins": 19,
+      "draws": 0,
+      "losses": 1,
+      "win_rate": 0.95,
+      "non_loss_rate": 0.95,
+      "thrown_wins": 1,
+      "serious_mode_games": 20
+    },
+    "skill_15": {
+      "games": 20,
+      "wins": 12,
+      "draws": 7,
+      "losses": 1,
+      "win_rate": 0.6,
+      "non_loss_rate": 0.95,
+      "thrown_wins": 4,
+      "serious_mode_games": 20
+    },
+    "skill_20": {
+      "games": 20,
+      "wins": 0,
+      "draws": 0,
+      "losses": 20,
+      "win_rate": 0.0,
+      "non_loss_rate": 0.0,
+      "thrown_wins": 0,
+      "serious_mode_games": 20
+    }
+  },
+  "bayesian_convergence": {
+    "overall_move10_accuracy": 0.25,
+    "gate_passed": false,
+    "per_tier": {
+      "Beginner": {
+        "games": 15,
+        "move10_correct": 0,
+        "accuracy": 0.0
+      },
+      "Intermediate": {
+        "games": 15,
+        "move10_correct": 0,
+        "accuracy": 0.0
+      },
+      "Club": {
+        "games": 15,
+        "move10_correct": 0,
+        "accuracy": 0.0
+      },
+      "Shark": {
+        "games": 15,
+        "move10_correct": 15,
+        "accuracy": 1.0
+      }
+    }
+  },
+  "ab_proof": {
+    "trained_policy": {
+      "games": 24,
+      "win_rate": 1.0,
+      "thrown_win_rate": 0.0,
+      "blunder_induction_rate": 0.0833,
+      "mean_trap_reward": 0.8333,
+      "mean_total_reward": 100.0
+    },
+    "init_policy": {
+      "games": 24,
+      "win_rate": 1.0,
+      "thrown_win_rate": 0.0,
+      "blunder_induction_rate": 0.0833,
+      "mean_trap_reward": 0.8333,
+      "mean_total_reward": 100.0
+    },
+    "stockfish_pv1": {
+      "games": 24,
+      "win_rate": 1.0,
+      "thrown_win_rate": 0.0,
+      "blunder_induction_rate": 0.0,
+      "mean_trap_reward": 0.0,
+      "mean_total_reward": 100.0
+    }
+  }
+}

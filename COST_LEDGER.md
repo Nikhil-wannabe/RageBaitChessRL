@@ -6,7 +6,7 @@
 - **Hard Ceilings**: Max 15 tool calls/worker without `@supervisor` extension; zero prose fluff; instant reaping after gate passes.
 
 ## RL Training Cycle Counter
-- **Cycles Used**: `0 / 4` (HARD CAP: 4 RL Training Cycles in Phase 3)
+- **Cycles Used**: `1 / 4` (HARD CAP: 4 RL Training Cycles in Phase 3)
 
 ## Agent Spawn & Cost Ledger
 
@@ -25,3 +25,11 @@
 | `prog-probe-banter` | Fast | `gemini-4-hydrogen-medium` | Phase 2 | Reaped | 0 / 0 | 2026-12-16 12:44:37 |
 | `prog-rl-policy` | Strong | `gemini-4-neon-xhigh` | Phase 2 | Reaped | 0 / 0 | 2026-12-16 12:44:37 |
 | `prog-arena` | Fast | `gemini-4-hydrogen-medium` | Phase 2 | Reaped | 0 / 0 (1 CLI QC) | 2026-12-16 12:44:37 |
+| `trainer-gpu` | Fast | `gemini-4-hydrogen-medium` | Phase 3 (Cycle 1) | Active | 0 / 0 | — |
+| `tester-gaokao` | Fast | `gemini-4-hydrogen-medium` | Phase 3 (Cycle 1) | Active | 0 / 0 | — |
+| `auditor-rl` | Strong | `gemini-4-neon-xhigh` | Phase 3 (Cycle 1) | Active | 0 / 0 | — |
+| `auditor-gaokao` | Fast | `gemini-4-hydrogen-low` | Phase 3 (Cycle 1) | Active | 0 / 0 | — |
+| `critic-code` | Strong | `gemini-4-neon-xhigh` | Phase 3 (Hotfix) | Reaped | 0 / 0 | 2026-12-16 13:24:38 |
+| `contrarian-math-2` | Strong | `gemini-4-neon-xhigh` | Phase 3 (Hotfix) | Reaped | 0 / 0 | 2026-12-16 13:24:38 |
+| `prog-arena-2` | Fast | `gemini-4-hydrogen-medium` | Phase 3 (Hotfix) | Reaped | 0 / 0 | 2026-12-16 13:24:38 |
+| `prog-rl-policy-2` | Strong | `gemini-4-neon-xhigh` | Phase 3 (Hotfix) | Reaped | 0 / 0 | 2026-12-16 13:24:38 |

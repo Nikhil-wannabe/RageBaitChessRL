@@ -144,26 +144,32 @@ PROBE_SIDELINE_MAX_CP: float = 100.0
 PROBE_MIN_EVAL_CP: float = -40.0
 
 # Capped asymmetric Masters-book exit term (P0-3)
+# Disabled while ProbeBook only indexes 24 lines (re-enable only with ECO/Polyglot book)
 BOOK_EXIT_MU: tuple[float, ...] = (2.6, 4.3, 6.5, 9.4)
 BOOK_EXIT_SIGMA: tuple[float, ...] = (1.1, 1.3, 1.5, 1.7)
-BOOK_EXIT_WEIGHT: float = 0.45
+BOOK_EXIT_WEIGHT: float = 0.0
 BOOK_EXIT_MIN_LLR: float = -1.2
 BOOK_EXIT_CENSOR_MOVE: int = 10
 
+# Jacobian Fisher-information floor for CPL/CUSUM updates: 4*W(v)*(1-W(v)) >= 0.50 <=> |best_cp| <= 480 cp
+BAYES_EVAL_INFO_MIN: float = 0.50
+
 # Complexity-conditioned 3-component hyperexponential CP-loss mixture (Section 1.2B)
+# Calibrated to competitive (|best_cp| <= 480 cp) Elo bands:
+#   Beginner (~128 cp) | Intermediate (~56 cp) | Club (~18 cp) | Shark/SF20 (~3.2 cp)
 CP_MIX_PI_BASE: tuple[tuple[float, float, float], ...] = (
-    (0.22, 0.44, 0.34),  # Beginner
-    (0.42, 0.43, 0.15),  # Intermediate
-    (0.65, 0.30, 0.05),  # Club
-    (0.86, 0.13, 0.01),  # Shark
+    (0.14, 0.26, 0.60),  # Beginner (600 Elo)
+    (0.16, 0.66, 0.18),  # Intermediate (1100 Elo)
+    (0.48, 0.46, 0.06),  # Club (1700 Elo)
+    (0.86, 0.13, 0.01),  # Shark / Stockfish Skill 20
 )
 CP_MIX_BETA: tuple[tuple[float, float, float], ...] = (
-    (18.0, 75.0, 260.0),
-    (14.0, 58.0, 220.0),
-    (10.0, 44.0, 185.0),
-    (5.5, 28.0, 150.0),
+    (4.0, 50.0, 190.0),  # E[Delta_eff] = 127.6 cp
+    (3.5, 44.0, 145.0),  # E[Delta_eff] =  55.7 cp
+    (2.5, 22.0, 110.0),  # E[Delta_eff] =  17.9 cp
+    (1.6, 10.0, 55.0),   # E[Delta_eff] =   3.2 cp
 )
-CP_MIX_KAPPA: tuple[float, ...] = (0.95, 0.60, 0.28, 0.05)
+CP_MIX_KAPPA: tuple[float, ...] = (0.55, 0.35, 0.15, 0.03)
 GAMMA_MIN: float = 0.5
 GAMMA_MAX: float = 2.5
 GAMMA_BASE: float = 0.8
@@ -192,19 +198,20 @@ BELIEF_FLOOR_SUM: float = sum(BELIEF_FLOOR_EPS)  # 0.05
 NONTRIVIAL_RECAPTURE_WEIGHT: float = 0.20
 CUSUM_NONTRIVIAL_WEIGHT_MIN: float = 0.50
 CUSUM_TAC_WINDOW: int = 5
-CUSUM_TAC_MEAN_CP: float = 9.5
+CUSUM_TAC_MEAN_CP: float = 5.5
 CUSUM_TAC_GAMMA_MIN: float = 0.85
-CUSUM_TAC_MOVE_CP: float = 8.0
+CUSUM_TAC_MOVE_CP: float = 5.5
 CUSUM_TAC_COUNT_MIN: int = 3
-CUSUM_POS_WINDOW: int = 6
-CUSUM_POS_MEAN_CP: float = 7.0
-CUSUM_POS_MAX_CP: float = 18.0
+CUSUM_POS_WINDOW: int = 7
+CUSUM_POS_MEAN_CP: float = 4.0
+CUSUM_POS_MAX_CP: float = 12.0
 CUSUM_SHARK_RESET: float = 0.65
 
 # ---------------------------------------------------------------------------
 # Node-Budgeted 2-Stage Poisoned-Candy Budgets & QRE Params (Section 2, P0-4)
 # ---------------------------------------------------------------------------
-PC_MAX_CANDIDATES: int = 4  # M <= 4 (PV1 + up to 3 pre-ranked safe candidates)
+PC_MAX_CANDIDATES: int = 6  # M <= 6 (PV1 + up to 5 pre-ranked safe candidates)
+PROBE_BOOK_MAX_PLY: int = 8  # Moves 1-4 only; frees Moves 5+ for RL policy_net
 PC_TRAIN_ROOT_NODES: int = 24000
 PC_TRAIN_CHILD_MULTIPV: int = 3
 PC_TRAIN_CHILD_NODES: int = 3500
@@ -276,19 +283,20 @@ POTENTIAL_SCALE: float = 40.0
 GAMMA_RL: float = 0.99
 GAE_LAMBDA: float = 0.95
 
-SELF_LOSS_COEF_LOW: float = 0.04
+SELF_LOSS_COEF_LOW: float = 0.02
 SELF_LOSS_COEF_HIGH: float = 0.15
 SELF_LOSS_HIGH_EVAL_CP: float = 500.0
 
-# Episode style caps (total <= 36.0 << +100.0 Win)
-EPISODE_TRAP_CAP: float = 20.0
+# Episode style caps (total <= 51.0 << +100.0 Win; -1000 + 51 = -949 << +100)
+EPISODE_TRAP_CAP: float = 35.0
 EPISODE_DRAMA_CAP: float = 8.0
 EPISODE_BM_CAP: float = 8.0
-EPISODE_STYLE_CAP: float = EPISODE_TRAP_CAP + EPISODE_DRAMA_CAP + EPISODE_BM_CAP  # 36.0
-STEP_TRAP_CAP: float = 10.0
-TRAP_MIN_OPP_BLUNDER_CP: float = 50.0
-TRAP_MIN_PC: float = 25.0
-TRAP_MIN_NU: float = 0.35
+EPISODE_STYLE_CAP: float = EPISODE_TRAP_CAP + EPISODE_DRAMA_CAP + EPISODE_BM_CAP  # 51.0
+STEP_TRAP_CAP: float = 15.0
+TRAP_REWARD_SLOPE: float = 0.10
+TRAP_MIN_OPP_BLUNDER_CP: float = 30.0
+TRAP_MIN_PC: float = 20.0
+TRAP_MIN_NU: float = 0.30
 
 DRAMA_MAX_SELF_LOSS_CP: float = 25.0
 DRAMA_MIN_Q_CP: float = -30.0
@@ -323,14 +331,14 @@ HALFMOVE_GUARD_WINNING: int = 50
 HALFMOVE_GUARD_WINNING_CP: float = 200.0
 HALFMOVE_GUARD_HARD: int = 70
 
-TAU_TAC_DEFAULT_CP: float = 50.0
-TAU_TAC_UNCALIBRATED_CP: float = 35.0
+TAU_TAC_DEFAULT_CP: float = 100.0
+TAU_TAC_UNCALIBRATED_CP: float = 70.0
 TAU_TAC_ENTROPY_FRAC: float = 0.90
 WAC_DEPTH: int = 16
 WAC_DEPTH_MAX: int = 18
 WAC_MOVETIME_MIN_MS: int = 250
 
-DELTA_TIER_CP: tuple[float, ...] = (75.0, 55.0, 30.0, 0.0)
+DELTA_TIER_CP: tuple[float, ...] = (90.0, 65.0, 40.0, 0.0)
 ANTI_DRAW_MASK_MIN_EVAL_CP: float = 150.0
 
 
@@ -376,20 +384,22 @@ class PPOConfig:
 
     games_per_cycle: int = 512
     max_cycles: int = 4
-    batch_size: int = 512
-    ppo_epochs: int = 4
+    batch_size: int = 256
+    critic_batch_size: int = 512
+    critic_prefit_epochs: int = 4
+    ppo_epochs: int = 6
     clip_eps: float = 0.20
     gamma: float = GAMMA_RL
     gae_lambda: float = GAE_LAMBDA
-    actor_lr: float = 3e-4
-    actor_lr_min: float = 5e-5
-    critic_lr: float = 5e-4
-    critic_lr_min: float = 1e-4
+    actor_lr: float = 5e-4
+    actor_lr_min: float = 1e-4
+    critic_lr: float = 1e-3
+    critic_lr_min: float = 2e-4
     weight_decay: float = 1e-4
     grad_clip: float = 0.5
-    entropy_coef_start: float = 0.015
+    entropy_coef_start: float = 0.020
     entropy_coef_end: float = 0.005
-    target_kl: float = 0.025
+    target_kl: float = 0.035
     huber_delta: float = 1.0
     adv_clip_low: float = -8.0
     adv_clip_high: float = 5.0

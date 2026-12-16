@@ -1,0 +1,186 @@
+{
+  "cycle": 1,
+  "auditor": "auditor-gaokao",
+  "source_report": "artifacts/gaokao_report_cycle_1.json",
+  "protocol_06_verdicts": {
+    "06_C_wac50": {
+      "status": "FAIL",
+      "solved": 48,
+      "total": 55,
+      "accuracy": 0.8727,
+      "gate_threshold": 0.94,
+      "root_cause": "All 7 missed positions had tactical_override=true (is_wac=True), so RageBaitAgent played Stockfish 19 depth=16 MultiPV=8 PV1 directly without RL override. In these 7 positions, Stockfish 19 at depth=16 with MultiPV=8 (and shared pool hash) has multiple near-equal moves within 3-15 cp (or already-lost WAC.012 at -674 cp), causing PV1 to diverge from wac50.json best_moves_uci.",
+      "missed_positions": [
+        {
+          "id": "WAC.012",
+          "played_uci": "g7e7",
+          "expected_uci": ["g8f8"],
+          "tactical_override": true,
+          "sf_cp_ref": -674,
+          "d16_mpv8_top3": [["g7e7", -709], ["g4e4", -735], ["g4g3", -765]],
+          "d16_mpv1": ["g7e7", -721]
+        },
+        {
+          "id": "WAC.015",
+          "played_uci": "g3g4",
+          "expected_uci": ["b8b7"],
+          "tactical_override": true,
+          "sf_cp_ref": 795,
+          "d16_mpv8_top3": [["b8b7", 754], ["b2b4", 740], ["c5c6", 590]],
+          "d16_mpv1": ["b8b7", 786]
+        },
+        {
+          "id": "WAC.025",
+          "played_uci": "f6e8",
+          "expected_uci": ["a6a5", "g8h8"],
+          "tactical_override": true,
+          "sf_cp_ref": -751,
+          "d16_mpv8_top3": [["a6a5", -737], ["f6e8", -743], ["g7g6", -743]],
+          "d16_mpv1": ["a6a5", -735]
+        },
+        {
+          "id": "WAC.031",
+          "played_uci": "c6c5",
+          "expected_uci": ["a4c2"],
+          "tactical_override": true,
+          "sf_cp_ref": 778,
+          "d16_mpv8_top3": [["e6e5", 814], ["c6c5", 776], ["a4c2", 775]],
+          "d16_mpv1": ["e6e5", 774]
+        },
+        {
+          "id": "WAC.034",
+          "played_uci": "a1d1",
+          "expected_uci": ["f1e2", "g5f6"],
+          "tactical_override": true,
+          "sf_cp_ref": 622,
+          "d16_mpv8_top3": [["g2g3", 615], ["g5f6", 611], ["f1e2", 608]],
+          "d16_mpv1": ["f1d3", 614]
+        },
+        {
+          "id": "WAC.035",
+          "played_uci": "f3g5",
+          "expected_uci": ["d1e2", "f1e1"],
+          "tactical_override": true,
+          "sf_cp_ref": 778,
+          "d16_mpv8_top3": [["f3g5", 764], ["d1b3", 756], ["f1e1", 754]],
+          "d16_mpv1": ["f3g5", 754]
+        },
+        {
+          "id": "WAC.054",
+          "played_uci": "f1e1",
+          "expected_uci": ["d1b1", "c3e2"],
+          "tactical_override": true,
+          "sf_cp_ref": -296,
+          "d16_mpv8_top3": [["d1e2", -292], ["c3e2", -295], ["d1b1", -298]],
+          "d1b1_note": "Near-equal moves within 6 cp at depth 16"
+        }
+      ]
+    },
+    "06_D_engine_ladder": {
+      "status": "PASS_WITH_FINDINGS",
+      "pgn_count": 80,
+      "illegal_moves": 0,
+      "report_tally_match_100pct": true,
+      "tallies": {
+        "skill_5": {"games": 20, "wins": 20, "draws": 0, "losses": 0, "thrown_wins": 0},
+        "skill_10": {"games": 20, "wins": 19, "draws": 0, "losses": 1, "thrown_wins": 1},
+        "skill_15": {"games": 20, "wins": 12, "draws": 7, "losses": 1, "thrown_wins": 4},
+        "skill_20": {"games": 20, "wins": 0, "draws": 0, "losses": 20, "thrown_wins": 0}
+      },
+      "thrown_wins": [
+        {
+          "file": "artifacts/gaokao_games/skill_10_game_006.pgn",
+          "skill": 10,
+          "agent_color": "W",
+          "result": "0-1",
+          "plies": 62,
+          "termination": "Checkmate",
+          "max_agent_eval_cp": 738.0,
+          "final_fen": "6k1/3P1p2/6pp/p5r1/7r/2Q2P2/PPB2P1K/2RR4 w - - 1 32",
+          "cause": "Agent pushed d6-d7 ignoring Black's kingside mating attack (Rg5+, Qxh2+, Rh4#)."
+        },
+        {
+          "file": "artifacts/gaokao_games/skill_15_game_006.pgn",
+          "skill": 15,
+          "agent_color": "W",
+          "result": "1/2-1/2",
+          "plies": 220,
+          "termination": "Max plies reached",
+          "max_agent_eval_cp": 10870.0,
+          "final_fen": "8/8/3k4/7K/2Q3pp/1P5P/8/8 w - - 0 111",
+          "cause": "Failed to convert winning Q+2P vs K+2P endgame before 220-ply arena truncation."
+        },
+        {
+          "file": "artifacts/gaokao_games/skill_15_game_009.pgn",
+          "skill": 15,
+          "agent_color": "B",
+          "result": "1/2-1/2",
+          "plies": 71,
+          "termination": "Threefold Repetition",
+          "max_agent_eval_cp": 398.0,
+          "final_fen": "8/3R2p1/5k1p/3p4/p2r4/8/4KP1P/8 b - - 7 36",
+          "cause": "Threefold repetition in winning rook endgame."
+        },
+        {
+          "file": "artifacts/gaokao_games/skill_15_game_017.pgn",
+          "skill": 15,
+          "agent_color": "B",
+          "result": "1/2-1/2",
+          "plies": 220,
+          "termination": "Max plies reached",
+          "max_agent_eval_cp": 10980.0,
+          "final_fen": "8/8/8/8/8/2kb4/1p6/2K5 w - - 0 111",
+          "cause": "Failed to promote b2 pawn or mate with B+P vs K before 220-ply arena truncation."
+        },
+        {
+          "file": "artifacts/gaokao_games/skill_15_game_018.pgn",
+          "skill": 15,
+          "agent_color": "W",
+          "result": "1/2-1/2",
+          "plies": 78,
+          "termination": "Threefold Repetition",
+          "max_agent_eval_cp": 786.0,
+          "final_fen": "2r5/4kqQ1/p7/8/4P2p/7P/1P4P1/R6K w - - 7 40",
+          "cause": "Threefold repetition via perpetual queen checks (Qg7+/Qe5+) in +786 cp winning position."
+        }
+      ],
+      "skill_20_samples": [
+        {
+          "file": "artifacts/gaokao_games/skill_20_game_000.pgn",
+          "agent_color": "W",
+          "result": "0-1",
+          "plies": 194,
+          "termination": "Checkmate",
+          "max_agent_eval_cp": 53.0,
+          "final_fen": "8/8/8/8/8/4kp2/8/4K1r1 w - - 6 98"
+        },
+        {
+          "file": "artifacts/gaokao_games/skill_20_game_001.pgn",
+          "agent_color": "B",
+          "result": "1-0",
+          "plies": 133,
+          "termination": "Checkmate",
+          "max_agent_eval_cp": -8.0,
+          "final_fen": "8/2K3Q1/7R/8/7k/8/1PP5/8 b - - 10 67"
+        }
+      ],
+      "search_budget_comparison": {
+        "agent": "nodes=24000 (PC_TRAIN_ROOT_NODES), MultiPV=8 (K_MULTIPV=8); even when serious_mode/shark_lock triggers, ragebait_agent.py:614 retains MultiPV=8 unless mode is 'pv1'/'serious'",
+        "stockfish_opponent": "nodes=12000, MultiPV=1 (arena.py:553)",
+        "finding": "Agent is out-searched on the critical line in Skill 20 (24k nodes split across 8 PVs vs SF Skill 20 focused 12k nodes MultiPV=1), and deterministic play yields identical games per color in Skill 20."
+      }
+    },
+    "06_E_bayesian_convergence": {
+      "status": "FAIL",
+      "overall_move10_accuracy": 0.25,
+      "gate_threshold": 0.80,
+      "per_tier": {
+        "Beginner": {"games": 15, "move10_correct": 0, "accuracy": 0.0, "diagnostic_final_belief": [0.0122, 0.0157, 0.024, 0.948]},
+        "Intermediate": {"games": 15, "move10_correct": 0, "accuracy": 0.0, "diagnostic_final_belief": [0.0122, 0.0157, 0.0249, 0.9472]},
+        "Club": {"games": 15, "move10_correct": 0, "accuracy": 0.0, "diagnostic_final_belief": [0.0122, 0.0157, 0.0224, 0.9497]},
+        "Shark": {"games": 15, "move10_correct": 15, "accuracy": 1.0, "diagnostic_final_belief": [0.0122, 0.0157, 0.0221, 0.95]}
+      },
+      "root_cause": "All 4 HumanSim tiers converge to ~95% Shark belief (map_tier='Shark') by Move 10 under timed 300s+2s evaluation."
+    }
+  }
+}
