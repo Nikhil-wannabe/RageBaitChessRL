@@ -34,3 +34,12 @@
 | `prog-arena-2` | Fast | `gemini-4-hydrogen-medium` | Phase 3 (Hotfix) | Reaped | 0 / 0 | 2026-12-16 13:24:38 |
 | `prog-rl-policy-2` | Strong | `gemini-4-neon-xhigh` | Phase 3 (Hotfix) | Reaped | 0 / 0 | 2026-12-16 13:24:38 |
 | `prog-rl-policy-3` | Strong | `gemini-4-neon-xhigh` | Phase 3 (Cycle 2 Polish) | Reaped | 0 / 0 | 2026-12-16 14:44:59 |
+| `prog-simple-gui` | Fast | `gemini-4-hydrogen-medium` | Phase 4 | Reaped | 0 / 0 (1 CSS fix) | 2026-12-16 16:47:55 |
+| `tester-e2e` | Fast | `gemini-4-hydrogen-medium` | Phase 4 | Reaped | 0 / 0 | 2026-12-16 16:47:55 |
+
+## Final Totals (Phases 0–4)
+- **Total Agents Spawned**: 18 (Strong: 7, Fast: 11)
+- **Active**: 3 (`monitor`, `supervisor`, `budget-cfo`) | **Reaped**: 15
+- **Total Strikes**: 0
+- **Retries / Extensions**: `researcher-transcripts` (2), `researcher-math` (1), `architect` (1 ext +6), `prog-arena` (1 CLI QC), `prog-simple-gui` (1 CSS fix)
+- **RL Training Cycles**: `3 / 4 — EARLY EXIT` (Cycle 4 saved)

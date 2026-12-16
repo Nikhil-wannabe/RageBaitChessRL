@@ -77,3 +77,10 @@ Repo: `c:\Users\nkris\Downloads\RageBaitChessRL` | Shell: Windows PowerShell 5.1
 4. **Phase 4 Guardrail (Local / CC0 Asset Compliance)**: Serve all chess pieces, audio, fonts, and frontend scripts locally with zero broken external CDNs and document every third-party/CC0 asset in `ASSETS_LICENSE.md`.
 5. **Phase 4 Guardrail (Zero-Error E2E & Clean Shutdown)**: Require 0 browser console/network errors in Playwright E2E and deterministic `stockfish.exe` teardown on exit/lifespan shutdown in both `server.py` and `ragebait_uci.py`.
 
+### Process Retro #7 (Gate 4 — Final Release v1.0)
+1. **Peer-to-Peer E2E Velocity**: Independent Playwright E2E (`@tester-e2e`) immediately caught a `200x402` CSS `cg-board` width squish and handed off directly to `@prog-simple-gui` (`#117` -> `#118`), resolving it to crisp `520x520` in 15s with zero coordinator overhead and zero strikes.
+2. **End-to-End Integrity Verified**: Zero mocks or hallucinations across all 5 gates (Gate 0 -> Gate 4): 20/20 legal `ragebait_uci.py` plies, 5-move live Chromium play on RTX 4050 CUDA (`models/ragebait_policy_cycle_3.pt`, SHA-256 `daa081fa...`), 0 console/page/HTTP>=400 errors, 0 leftover `stockfish.exe` zombies, and `artifacts/final-gui.png` (`87,947 B`).
+3. **Final Cost & Governance Scorecard**: 18 total workers spawned (`7` Strong, `11` Fast), `0` strikes, Early Exit at RL Cycle `3/4`, and `RELEASE_COMPLETE` persisted in `SWARM_CHECKPOINT.md` so `scripts/nudge-swarm.ps1` halts cleanly.
+4. **Future RL+GUI Swarm Lesson 1 (Contract Schemas First)**: Lock typed cross-module dict/dataclass contracts and explicit box-sizing (`520x520` fixed board containers) before parallel implementation to prevent silent telemetry drops and flex-layout regressions.
+5. **Future RL+GUI Swarm Lesson 2 (Independent Forensic Gates)**: Separating builders from read-only forensic auditors (`auditor-data`, `auditor-rl`, `auditor-gaokao`, `tester-e2e`) paired with mandatory merge-preserve/zero-zombie checks guarantees production-grade RL + GUI delivery without reward hacking or fabricated results.
+

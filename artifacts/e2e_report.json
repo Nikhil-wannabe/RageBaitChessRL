@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "uci_20ply": {
+    "uciok": true,
+    "readyok": true,
+    "exit_code": 0,
+    "total_plies": 20,
+    "legal_plies": 20,
+    "illegal_plies": 0,
+    "moves": [
+      "e2e4",
+      "e7e5",
+      "d2d4",
+      "g8f6",
+      "g1f3",
+      "d7d5",
+      "f1c4",
+      "d5c4",
+      "b1c3",
+      "e5d4",
+      "e1g1",
+      "b8c6",
+      "c1e3",
+      "d4c3",
+      "d1d2",
+      "c3d2",
+      "c2c3",
+      "f6e4",
+      "h2h3",
+      "h7h5"
+    ],
+    "info_strings_count": 10,
+    "sample_info_strings": [
+      "info string belief=[B:0.297,I:0.268,C:0.254,S:0.181] tier=Beginner serious=False banter='It is totally a mouse slip. Please capture it.'",
+      "info string belief=[B:0.213,I:0.388,C:0.357,S:0.041] tier=Intermediate serious=False banter=''",
+      "info string belief=[B:0.192,I:0.544,C:0.242,S:0.021] tier=Intermediate serious=False banter=''",
+      "info string belief=[B:0.634,I:0.296,C:0.050,S:0.020] tier=Beginner serious=False banter='I am only 1 Elo, I promise. Keep playing.'",
+      "info string belief=[B:0.612,I:0.291,C:0.057,S:0.039] tier=Beginner serious=False banter=''",
+      "info string belief=[B:0.592,I:0.287,C:0.064,S:0.057] tier=Beginner serious=False banter=''",
+      "info string belief=[B:0.572,I:0.283,C:0.071,S:0.074] tier=Beginner serious=False banter=''",
+      "info string belief=[B:0.554,I:0.278,C:0.078,S:0.091] tier=Beginner serious=False banter=''",
+      "info string belief=[B:0.536,I:0.274,C:0.084,S:0.106] tier=Beginner serious=False banter=''",
+      "info string belief=[B:0.519,I:0.271,C:0.089,S:0.121] tier=Beginner serious=False banter=''"
+    ],
+    "final_fen": "r1bqkb1r/ppp2pp1/2n5/7p/2p1n3/2P1BN1P/PP1p1PP1/R4RK1 w kq - 0 11"
+  },
+  "playwright_e2e": {
+    "health": {
+      "status": "ok",
+      "cuda": true,
+      "device": "cuda",
+      "weights": "models/ragebait_policy_cycle_3.pt",
+      "weights_sha256": "daa081fa1f994ee6150c5f98319b9cd5188a48217d6e5982de3045ddb670a962"
+    },
+    "cg_board_box": {
+      "x": 195,
+      "y": 124,
+      "width": 520,
+      "height": 520
+    },
+    "human_moves_played": [
+      "e2e4",
+      "d2d4",
+      "g1f3",
+      "b1c3",
+      "h2h3"
+    ],
+    "pgn_plies": 10,
+    "pgn_legal": true,
+    "banter_text": "You saw the pawn jump two squares and thought you were safe?",
+    "belief_pcts": [
+      "71%",
+      "9%",
+      "17%",
+      "4%"
+    ],
+    "eval_bar_toggle_ok": true,
+    "mode_select_ok": true,
+    "console_errors": [],
+    "page_errors": [],
+    "http_errors": [],
+    "screenshot_path": "c:\\Users\\nkris\\Downloads\\RageBaitChessRL\\artifacts\\final-gui.png",
+    "screenshot_bytes": 87947,
+    "conv_screenshot_path": "C:\\Users\\nkris\\.gemini\\antigravity\\brain\\167f626c-be41-42f6-9a5e-b5674bd4d71e\\final-gui.png"
+  },
+  "stockfish_zombies": 0
+}

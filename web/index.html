@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RageBaitChessRL — Cycle 3 Arena</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/static/vendor/chessground.base.css" />
+  <link rel="stylesheet" href="/static/vendor/chessground.brown.css" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>RageBaitChessRL</h1>
+      <span id="cuda-badge" class="badge">CUDA: ...</span>
+      <span id="serious-pill" class="badge serious-alert hidden">SERIOUS MODE</span>
+    </div>
+    <div class="controls">
+      <select id="mode-select" data-testid="mode-select" aria-label="Bot Mode">
+        <option value="ragebait">RageBait RL</option>
+        <option value="serious">Serious 3500+</option>
+      </select>
+      <select id="side-select" aria-label="Human Side">
+        <option value="white">Play White</option>
+        <option value="black">Play Black</option>
+      </select>
+      <button id="new-game-btn" class="primary" data-testid="new-game-btn">New Game</button>
+      <button id="toggle-eval-btn" data-testid="toggle-eval-btn">Toggle Eval Bar</button>
+      <button id="sound-btn">Sound: On</button>
+      <button id="export-pgn-btn" data-testid="export-pgn-btn">Export PGN</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="board-column">
+      <div id="eval-bar" class="eval-bar-wrap" data-testid="eval-bar">
+        <div id="eval-readout" class="eval-readout">0.0</div>
+        <div class="eval-track">
+          <div id="eval-fill" class="eval-fill"></div>
+        </div>
+      </div>
+
+      <div class="board-shell">
+        <div class="player-strip">
+          <span id="top-player-label">RageBaitRL (Cycle 3)</span>
+          <span id="bot-clock" class="clock">05:00</span>
+        </div>
+
+        <div id="board" class="board-wrap" data-testid="board"></div>
+
+        <div class="player-strip">
+          <span id="bottom-player-label">Human</span>
+          <span id="human-clock" class="clock">05:00</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="card">
+        <div class="card-header">
+          <span>Trash-Talk Bubble</span>
+          <span id="cadence-badge" class="badge">0.00s READY</span>
+        </div>
+        <div id="banter-text" class="banter-bubble" data-testid="banter-text">
+          Make a move. Let's see what you've got.
+        </div>
+        <div class="badge-row">
+          <span id="trigger-badge" class="badge">trigger: idle</span>
+          <span id="clock-tell-badge" class="badge">tell: any</span>
+          <span id="game-status-badge" class="badge">in progress</span>
+        </div>
+      </div>
+
+      <div class="card" id="belief-bar" data-testid="belief-bar">
+        <div class="card-header">
+          <span>Bayesian Opponent Belief</span>
+          <span id="map-tier-badge" class="badge">MAP: Intermediate</span>
+        </div>
+        <div class="belief-row">
+          <span>Beginner (400-800)</span>
+          <div class="belief-track"><div id="bar-0" class="belief-fill fill-beginner" style="width:25%"></div></div>
+          <span id="pct-0">25%</span>
+        </div>
+        <div class="belief-row">
+          <span>Interm. (800-1400)</span>
+          <div class="belief-track"><div id="bar-1" class="belief-fill fill-intermediate" style="width:25%"></div></div>
+          <span id="pct-1">25%</span>
+        </div>
+        <div class="belief-row">
+          <span>Club (1400-2000)</span>
+          <div class="belief-track"><div id="bar-2" class="belief-fill fill-club" style="width:25%"></div></div>
+          <span id="pct-2">25%</span>
+        </div>
+        <div class="belief-row">
+          <span>Shark (2000+)</span>
+          <div class="belief-track"><div id="bar-3" class="belief-fill fill-shark" style="width:25%"></div></div>
+          <span id="pct-3">25%</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span>Move History</span>
+          <span id="think-timer" class="badge">think: 0.0s</span>
+        </div>
+        <div id="move-list" class="move-list"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="promo-modal" class="promo-modal hidden">
+    <div class="promo-box">
+      <button class="promo-btn" data-piece="q"><img src="/static/assets/pieces/wQ.svg" alt="Q" /></button>
+      <button class="promo-btn" data-piece="r"><img src="/static/assets/pieces/wR.svg" alt="R" /></button>
+      <button class="promo-btn" data-piece="b"><img src="/static/assets/pieces/wB.svg" alt="B" /></button>
+      <button class="promo-btn" data-piece="n"><img src="/static/assets/pieces/wN.svg" alt="N" /></button>
+    </div>
+  </div>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
