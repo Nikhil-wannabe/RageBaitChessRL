@@ -1,0 +1,923 @@
+"""Windows-safe native Stockfish UCI engine wrapper, worker pool, and fast 2-stage Poisoned-Candy evaluator.
+
+Implements ``research/RL_PSYCH_MATH.md`` v2.0 Section 2 (P0-4) with zero-zombie subprocess cleanup
+via context managers and ``atexit`` tracking, plus thread-pooled persistent Stockfish processes
+for zero-pickle Windows multi-core parallelism.
+"""
+
+from __future__ import annotations
+
+import atexit
+import math
+import queue
+import subprocess
+import threading
+import weakref
+from concurrent.futures import Future, ThreadPoolExecutor
+from contextlib import contextmanager
+from pathlib import Path
+from typing import Callable, Iterable, Iterator, Optional, Sequence, TypeVar
+
+import chess
+
+from src.config import (
+    K_MULTIPV,
+    PC_BAIT_MIN_CAP_VAL,
+    PC_BAIT_MIN_OPP_BLUNDER_CP,
+    PC_BETA_TEMPT_BY_TIER,
+    PC_ETA_SELF_BY_TIER,
+    PC_LAMBDA_BY_TIER,
+    PC_MAX_CANDIDATES,
+    PC_NARROW_WEIGHT,
+    PC_TRAIN_BAIT_NODES,
+    PC_TRAIN_BAIT_TOP_G,
+    PC_TRAIN_CHILD_MULTIPV,
+    PC_TRAIN_CHILD_NODES,
+    PC_TRAIN_ROOT_NODES,
+    PIECE_VALUES,
+    STOCKFISH_PATH,
+    UNIFORM_PRIOR,
+    StockfishConfig,
+    clamp_non_mate_cp,
+    effective_cp_loss,
+    mate_in_to_cp,
+)
+from src.types import CandidateMove
+
+T = TypeVar("T")
+R = TypeVar("R")
+
+_CREATE_NO_WINDOW: int = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+_ACTIVE_ENGINES: "weakref.WeakSet[StockfishEngine]" = weakref.WeakSet()
+_ACTIVE_LOCK = threading.Lock()
+
+
+def _cleanup_all_engines() -> None:
+    """Best-effort interpreter-exit hook guaranteeing zero leftover stockfish.exe processes."""
+    with _ACTIVE_LOCK:
+        engines = list(_ACTIVE_ENGINES)
+    for engine in engines:
+        try:
+            engine.close()
+        except Exception:
+            pass
+
+
+atexit.register(_cleanup_all_engines)
+
+
+def _sigmoid(x: float) -> float:
+    if x >= 35.0:
+        return 1.0
+    if x <= -35.0:
+        return 0.0
+    return 1.0 / (1.0 + math.exp(-x))
+
+
+def _captured_piece_value(board: chess.Board, move: chess.Move) -> float:
+    if board.is_en_passant(move):
+        return 1.0
+    piece = board.piece_at(move.to_square)
+    if piece is None:
+        return 0.0
+    return PIECE_VALUES.get(piece.piece_type, 0.0)
+
+
+def _moved_piece_value(board: chess.Board, move: chess.Move) -> float:
+    piece = board.piece_at(move.from_square)
+    if piece is None:
+        return 0.0
+    return PIECE_VALUES.get(piece.piece_type, 0.0)
+
+
+def _board_position_command(board: chess.Board) -> str:
+    """Build UCI position command preserving move stack for repetition awareness."""
+    if board.move_stack:
+        root_fen = board.root().fen()
+        moves_str = " ".join(m.uci() for m in board.move_stack)
+        if root_fen == chess.STARTING_FEN:
+            return f"position startpos moves {moves_str}"
+        return f"position fen {root_fen} moves {moves_str}"
+    return f"position fen {board.fen()}"
+
+
+def _parse_info_line(line: str) -> Optional[dict[str, object]]:
+    """Parse a UCI ``info`` line containing score and pv fields."""
+    tokens = line.split()
+    if not tokens or tokens[0] != "info":
+        return None
+    if "score" not in tokens or "pv" not in tokens:
+        return None
+
+    multipv = 1
+    depth = 0
+    nodes = 0
+    score_cp: Optional[int] = None
+    mate_in: Optional[int] = None
+    pv: list[str] = []
+
+    i = 1
+    n = len(tokens)
+    while i < n:
+        tok = tokens[i]
+        if tok == "multipv" and i + 1 < n:
+            multipv = int(tokens[i + 1])
+            i += 2
+        elif tok == "depth" and i + 1 < n:
+            depth = int(tokens[i + 1])
+            i += 2
+        elif tok == "nodes" and i + 1 < n:
+            nodes = int(tokens[i + 1])
+            i += 2
+        elif tok == "score" and i + 2 < n:
+            kind = tokens[i + 1]
+            val = int(tokens[i + 2])
+            if kind == "cp":
+                score_cp = clamp_non_mate_cp(val)
+                mate_in = None
+            elif kind == "mate":
+                mate_in = val
+                score_cp = mate_in_to_cp(val)
+            i += 3
+            # Skip optional upperbound/lowerbound tokens
+            if i < n and tokens[i] in ("upperbound", "lowerbound"):
+                i += 1
+        elif tok == "pv":
+            pv = tokens[i + 1 :]
+            break
+        else:
+            i += 1
+
+    if score_cp is None or not pv:
+        return None
+    return {
+        "multipv": multipv,
+        "depth": depth,
+        "nodes": nodes,
+        "score_cp": score_cp,
+        "mate_in": mate_in,
+        "pv": pv,
+    }
+
+
+def _populate_move_flags(board: chess.Board, cand: CandidateMove) -> CandidateMove:
+    """Enrich CandidateMove with python-chess tactical, promotion, and anti-draw flags."""
+    move = chess.Move.from_uci(cand.uci)
+    cand.san = board.san(move)
+    cand.is_capture = board.is_capture(move)
+    cand.is_en_passant = board.is_en_passant(move)
+    cand.is_castling = board.is_castling(move)
+    cand.is_underpromotion_knight = move.promotion == chess.KNIGHT
+    cand.captured_value = _captured_piece_value(board, move)
+    cand.moved_piece_value = _moved_piece_value(board, move)
+
+    board.push(move)
+    try:
+        cand.is_check = board.is_check()
+        cand.creates_repetition_2 = board.is_repetition(2)
+        cand.is_stalemate_after = board.is_stalemate()
+        cand.is_insufficient_after = board.is_insufficient_material()
+    finally:
+        board.pop()
+    return cand
+
+
+def _static_bait_score(
+    board: chess.Board,
+    cand: CandidateMove,
+    best_eval_cp: int,
+) -> float:
+    """Zero-cost static pre-ranking heuristic psi_static(s_t, a_i) (Section 2.1)."""
+    move = chess.Move.from_uci(cand.uci)
+    agent_color = board.turn
+    opp_color = not agent_color
+
+    board.push(move)
+    try:
+        to_sq = move.to_square
+        opp_attackers = board.attackers(opp_color, to_sq)
+        agent_defenders = board.attackers(agent_color, to_sq)
+
+        see_neg_2 = False
+        if opp_attackers:
+            min_opp_val = min(
+                PIECE_VALUES.get(board.piece_type_at(sq) or 6, 9.0)
+                for sq in opp_attackers
+            )
+            if not agent_defenders:
+                see_approx = cand.captured_value - cand.moved_piece_value
+            elif min_opp_val < cand.moved_piece_value:
+                see_approx = cand.captured_value - cand.moved_piece_value + min_opp_val
+            else:
+                see_approx = cand.captured_value
+            see_neg_2 = see_approx <= -2.0
+
+        offers_hanging = False
+        for piece_type in (chess.QUEEN, chess.ROOK, chess.BISHOP, chess.KNIGHT, chess.PAWN):
+            val = PIECE_VALUES[piece_type]
+            for sq in board.pieces(piece_type, agent_color):
+                att = board.attackers(opp_color, sq)
+                if not att:
+                    continue
+                defs = board.attackers(agent_color, sq)
+                if not defs:
+                    offers_hanging = True
+                    break
+                min_att = min(
+                    PIECE_VALUES.get(board.piece_type_at(a_sq) or 6, 9.0)
+                    for a_sq in att
+                )
+                if min_att < val:
+                    offers_hanging = True
+                    break
+            if offers_hanging:
+                break
+    finally:
+        board.pop()
+
+    return (
+        2.0 * float(see_neg_2)
+        + 1.2 * float(offers_hanging)
+        + 0.8 * float(cand.is_check)
+        + 0.5 * float(cand.is_capture)
+        - 0.01 * max(0.0, float(best_eval_cp - cand.score_cp))
+    )
+
+
+def phi_tempt(
+    child_board: chess.Board,
+    opp_move: chess.Move,
+    agent_to_square: int,
+    agent_was_capture: bool,
+) -> float:
+    """Human salience potential phi_tempt(s'_i, o) (RL_PSYCH_MATH.md v2.0 Section 2.2)."""
+    is_cap = child_board.is_capture(opp_move)
+    cap_val = _captured_piece_value(child_board, opp_move) if is_cap else 0.0
+    is_chk = child_board.gives_check(opp_move)
+    is_same_sq_cap = is_cap and (opp_move.to_square == agent_to_square)
+    is_recap = is_same_sq_cap and agent_was_capture
+
+    mover_color = child_board.turn
+    piece = child_board.piece_at(opp_move.from_square)
+    from_rank = chess.square_rank(opp_move.from_square)
+    to_rank = chess.square_rank(opp_move.to_square)
+    back_rank = 0 if mover_color == chess.WHITE else 7
+
+    is_dev_or_castle = child_board.is_castling(opp_move) or (
+        piece is not None
+        and piece.piece_type in (chess.KNIGHT, chess.BISHOP)
+        and from_rank == back_rank
+        and to_rank != back_rank
+    )
+
+    moved_backward = (to_rank < from_rank) if mover_color == chess.WHITE else (to_rank > from_rank)
+    is_quiet_retreat = (
+        (not is_cap)
+        and (not is_chk)
+        and (not child_board.is_castling(opp_move))
+        and moved_backward
+    )
+
+    return (
+        0.45 * cap_val
+        + 1.60 * float(is_same_sq_cap)
+        + 0.85 * float(is_chk)
+        + 1.10 * float(is_recap)
+        + 0.35 * float(is_dev_or_castle)
+        - 0.90 * float(is_quiet_retreat)
+    )
+
+
+class StockfishEngine:
+    """Persistent, thread-safe native Windows Stockfish UCI engine process."""
+
+    def __init__(
+        self,
+        path: str | Path = STOCKFISH_PATH,
+        threads: int = 1,
+        hash_mb: int = 32,
+        config: Optional[StockfishConfig] = None,
+    ) -> None:
+        cfg = config or StockfishConfig(
+            path=Path(path),
+            threads=threads,
+            hash_mb=hash_mb,
+        )
+        self.path = Path(cfg.path)
+        if not self.path.exists():
+            raise FileNotFoundError(f"Stockfish binary not found at {self.path}")
+
+        self.threads = max(1, int(cfg.threads))
+        self.hash_mb = max(1, int(cfg.hash_mb))
+        self._lock = threading.RLock()
+        self._closed = False
+        self._current_multipv: Optional[int] = None
+        self._current_skill: Optional[int] = None
+        self.id_name: str = ""
+        self.options: dict[str, str] = {}
+
+        self._proc = subprocess.Popen(
+            [str(self.path)],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            bufsize=1,
+            creationflags=_CREATE_NO_WINDOW,
+        )
+        with _ACTIVE_LOCK:
+            _ACTIVE_ENGINES.add(self)
+
+        try:
+            self._handshake()
+        except Exception:
+            self.close()
+            raise
+
+    @property
+    def pid(self) -> Optional[int]:
+        return None if self._proc is None else self._proc.pid
+
+    @property
+    def is_alive(self) -> bool:
+        return (not self._closed) and (self._proc is not None) and (self._proc.poll() is None)
+
+    def _send(self, cmd: str) -> None:
+        if self._closed or self._proc is None or self._proc.stdin is None:
+            raise RuntimeError("StockfishEngine is closed")
+        self._proc.stdin.write(cmd + "\n")
+        self._proc.stdin.flush()
+
+    def _readline(self) -> str:
+        if self._proc is None or self._proc.stdout is None:
+            raise RuntimeError("StockfishEngine stdout unavailable")
+        line = self._proc.stdout.readline()
+        if line == "":
+            rc = self._proc.poll()
+            raise RuntimeError(f"Stockfish process terminated unexpectedly (exit code {rc})")
+        return line.strip()
+
+    def _handshake(self) -> None:
+        self._send("uci")
+        while True:
+            line = self._readline()
+            if line.startswith("id name "):
+                self.id_name = line[len("id name ") :].strip()
+            elif line.startswith("option name "):
+                rest = line[len("option name ") :]
+                name = rest.split(" type ", 1)[0].strip()
+                self.options[name] = rest
+            elif line == "uciok":
+                break
+
+        self._send(f"setoption name Threads value {self.threads}")
+        self._send(f"setoption name Hash value {self.hash_mb}")
+        self._set_skill(20)
+        self._set_multipv(1)
+        self.isready()
+
+    def isready(self) -> None:
+        with self._lock:
+            self._send("isready")
+            while True:
+                if self._readline() == "readyok":
+                    return
+
+    def new_game(self) -> None:
+        """Reset engine transposition table between independent games."""
+        with self._lock:
+            self._send("ucinewgame")
+            self.isready()
+
+    def _set_multipv(self, multipv: int) -> None:
+        mpv = max(1, int(multipv))
+        if self._current_multipv != mpv:
+            self._send(f"setoption name MultiPV value {mpv}")
+            self._current_multipv = mpv
+
+    def _set_skill(self, skill_level: int) -> None:
+        lvl = max(0, min(20, int(skill_level)))
+        if self._current_skill != lvl:
+            self._send(f"setoption name Skill Level value {lvl}")
+            self._current_skill = lvl
+
+    def _build_go_command(
+        self,
+        nodes: Optional[int] = None,
+        depth: Optional[int] = None,
+        movetime_ms: Optional[int] = None,
+        searchmoves: Optional[Sequence[str]] = None,
+    ) -> str:
+        parts = ["go"]
+        if depth is not None:
+            parts.extend(["depth", str(max(1, int(depth)))])
+        if nodes is not None:
+            parts.extend(["nodes", str(max(1, int(nodes)))])
+        if movetime_ms is not None:
+            parts.extend(["movetime", str(max(1, int(movetime_ms)))])
+        if len(parts) == 1:
+            parts.extend(["nodes", str(PC_TRAIN_ROOT_NODES)])
+        if searchmoves:
+            parts.append("searchmoves")
+            parts.extend(searchmoves)
+        return " ".join(parts)
+
+    def analyze_multipv(
+        self,
+        board: chess.Board,
+        multipv: int = K_MULTIPV,
+        nodes: Optional[int] = PC_TRAIN_ROOT_NODES,
+        depth: Optional[int] = None,
+        movetime_ms: Optional[int] = None,
+        searchmoves: Optional[Sequence[str]] = None,
+        populate_flags: bool = True,
+    ) -> list[CandidateMove]:
+        """Run full-strength (Skill Level 20) MultiPV analysis from side-to-move POV."""
+        if board.is_game_over():
+            return []
+
+        legal_ucis = {m.uci() for m in board.legal_moves}
+        if not legal_ucis:
+            return []
+
+        filtered_searchmoves: Optional[list[str]] = None
+        if searchmoves is not None:
+            filtered_searchmoves = [u for u in searchmoves if u in legal_ucis]
+            if not filtered_searchmoves:
+                return []
+            effective_multipv = min(int(multipv), len(filtered_searchmoves))
+        else:
+            effective_multipv = min(int(multipv), len(legal_ucis))
+
+        # If caller left nodes at default while specifying depth or movetime_ms, do not truncate by default nodes.
+        eff_nodes = nodes
+        if eff_nodes == PC_TRAIN_ROOT_NODES and (depth is not None or movetime_ms is not None):
+            eff_nodes = None
+
+        with self._lock:
+            self._set_skill(20)
+            self._set_multipv(effective_multipv)
+            self._send(_board_position_command(board))
+            self._send(
+                self._build_go_command(
+                    nodes=eff_nodes,
+                    depth=depth,
+                    movetime_ms=movetime_ms,
+                    searchmoves=filtered_searchmoves,
+                )
+            )
+
+            latest_by_rank: dict[int, dict[str, object]] = {}
+            bestmove_uci = ""
+            while True:
+                line = self._readline()
+                if line.startswith("info "):
+                    parsed = _parse_info_line(line)
+                    if parsed is not None:
+                        rank = int(parsed["multipv"])
+                        if 1 <= rank <= effective_multipv:
+                            latest_by_rank[rank] = parsed
+                elif line.startswith("bestmove "):
+                    parts = line.split()
+                    if len(parts) >= 2:
+                        bestmove_uci = parts[1]
+                    break
+
+        candidates: list[CandidateMove] = []
+        seen_ucis: set[str] = set()
+        for rank in sorted(latest_by_rank.keys()):
+            info = latest_by_rank[rank]
+            pv = list(info["pv"])  # type: ignore[arg-type]
+            uci = pv[0]
+            if uci not in legal_ucis or uci in seen_ucis:
+                continue
+            seen_ucis.add(uci)
+            candidates.append(
+                CandidateMove(
+                    uci=uci,
+                    multipv_rank=rank,
+                    score_cp=int(info["score_cp"]),  # type: ignore[arg-type]
+                    mate_in=info["mate_in"],  # type: ignore[arg-type]
+                    depth=int(info["depth"]),  # type: ignore[arg-type]
+                    nodes=int(info["nodes"]),  # type: ignore[arg-type]
+                    pv=pv,
+                )
+            )
+
+        # Fallback if a 1-ply forced move emitted no info line before bestmove
+        if not candidates and bestmove_uci in legal_ucis:
+            candidates.append(
+                CandidateMove(
+                    uci=bestmove_uci,
+                    multipv_rank=1,
+                    score_cp=0,
+                    pv=[bestmove_uci],
+                )
+            )
+
+        candidates.sort(key=lambda c: (-c.score_cp, c.multipv_rank))
+        best_cp = candidates[0].score_cp if candidates else 0
+
+        scratch = board.copy(stack=True) if populate_flags else None
+        for idx, cand in enumerate(candidates, start=1):
+            cand.multipv_rank = idx
+            cand.delta_self_eff = effective_cp_loss(best_cp, cand.score_cp)
+            if scratch is not None:
+                _populate_move_flags(scratch, cand)
+        return candidates
+
+    def play_with_skill(
+        self,
+        board: chess.Board,
+        skill_level: int,
+        movetime_ms: Optional[int] = None,
+        nodes: Optional[int] = None,
+        depth: Optional[int] = None,
+    ) -> tuple[str, int]:
+        """Select a legal move using Stockfish UCI ``Skill Level`` (0..20)."""
+        if not (0 <= int(skill_level) <= 20):
+            raise ValueError(f"skill_level must be in [0, 20], got {skill_level}")
+        if board.is_game_over():
+            raise ValueError("Cannot call play_with_skill on a finished board")
+
+        if movetime_ms is None and nodes is None and depth is None:
+            nodes = 12000
+
+        with self._lock:
+            self._set_skill(int(skill_level))
+            self._set_multipv(1)
+            self._send(_board_position_command(board))
+            self._send(
+                self._build_go_command(
+                    nodes=nodes,
+                    depth=depth,
+                    movetime_ms=movetime_ms,
+                )
+            )
+
+            last_score_cp = 0
+            bestmove_uci = ""
+            while True:
+                line = self._readline()
+                if line.startswith("info "):
+                    parsed = _parse_info_line(line)
+                    if parsed is not None:
+                        last_score_cp = int(parsed["score_cp"])  # type: ignore[arg-type]
+                elif line.startswith("bestmove "):
+                    parts = line.split()
+                    if len(parts) >= 2:
+                        bestmove_uci = parts[1]
+                    break
+
+        move = chess.Move.from_uci(bestmove_uci)
+        if move not in board.legal_moves:
+            raise RuntimeError(f"Stockfish returned illegal move {bestmove_uci} for FEN {board.fen()}")
+        return bestmove_uci, last_score_cp
+
+    def evaluate_poisoned_candy(
+        self,
+        board: chess.Board,
+        candidates: list[CandidateMove],
+        belief_probs: Sequence[float] = UNIFORM_PRIOR,
+        delta_max_cp: float = 50.0,
+        max_candidates: int = PC_MAX_CANDIDATES,
+        child_multipv: int = PC_TRAIN_CHILD_MULTIPV,
+        child_nodes: int = PC_TRAIN_CHILD_NODES,
+        bait_top_g: int = PC_TRAIN_BAIT_TOP_G,
+        bait_nodes: int = PC_TRAIN_BAIT_NODES,
+    ) -> list[CandidateMove]:
+        """Fast 2-stage node-budgeted Poisoned-Candy evaluator reusing engine TT (Section 2).
+
+        Stage 1 pre-ranks safe non-PV1 candidates by ``psi_static`` and caps evaluated moves at
+        ``M <= max_candidates`` (default 4). Stage 2 runs Call A (MultiPV=3) + Call B (batched
+        ``searchmoves`` for top-2 static-greedy replies) per selected candidate on the same engine.
+        """
+        if not candidates:
+            return candidates
+
+        best_cp = candidates[0].score_cp
+        scratch = board.copy(stack=True)
+
+        # Reset PC fields on all candidates first
+        for c in candidates:
+            c.delta_self_eff = effective_cp_loss(best_cp, c.score_cp)
+            c.expected_blunder = 0.0
+            c.poisoned_candy = 0.0
+            c.refutation_narrowness = 0.0
+            c.max_greedy_prob = 0.0
+            c.best_reply_prob = 0.0
+            c.has_bait = False
+
+        safe_others = [c for c in candidates[1:] if c.safe_mask]
+        if not safe_others and len(candidates) == 1:
+            return candidates
+
+        # Stage 1: PV1 + top-(M-1) safe candidates by psi_static
+        scored_others = sorted(
+            safe_others,
+            key=lambda c: _static_bait_score(scratch, c, best_cp),
+            reverse=True,
+        )
+        selected: list[CandidateMove] = [candidates[0]] + scored_others[: max(0, max_candidates - 1)]
+
+        belief = [float(p) for p in belief_probs]
+        eta_mix = sum(b * eta for b, eta in zip(belief, PC_ETA_SELF_BY_TIER))
+
+        # Stage 2: Shared-TT 2-call child evaluation per selected candidate
+        for cand in selected:
+            agent_move = chess.Move.from_uci(cand.uci)
+            agent_was_capture = scratch.is_capture(agent_move)
+            agent_to_sq = agent_move.to_square
+
+            scratch.push(agent_move)
+            try:
+                if scratch.is_game_over():
+                    continue
+
+                # Call A: Refutation Core (MultiPV=3, child_nodes)
+                core_replies = self.analyze_multipv(
+                    scratch,
+                    multipv=child_multipv,
+                    nodes=child_nodes,
+                    populate_flags=False,
+                )
+                core_ucis = {r.uci for r in core_replies}
+
+                # Select top-G static-greedy replies NOT in MultiPV_3
+                greedy_scored: list[tuple[float, chess.Move]] = []
+                for opp_move in scratch.legal_moves:
+                    u = opp_move.uci()
+                    if u in core_ucis:
+                        continue
+                    pt = phi_tempt(scratch, opp_move, agent_to_sq, agent_was_capture)
+                    greedy_scored.append((pt, opp_move))
+                greedy_scored.sort(key=lambda pair: pair[0], reverse=True)
+                bait_ucis = [m.uci() for _, m in greedy_scored[:bait_top_g]]
+
+                # Call B: Single batched UCI searchmoves query for top-G greedy replies
+                bait_replies: list[CandidateMove] = []
+                if bait_ucis:
+                    bait_replies = self.analyze_multipv(
+                        scratch,
+                        multipv=len(bait_ucis),
+                        nodes=bait_nodes,
+                        searchmoves=bait_ucis,
+                        populate_flags=False,
+                    )
+
+                # Augmented reply set O_i = MultiPV_3 U {g1, g2}
+                all_replies_map: dict[str, CandidateMove] = {}
+                for r in core_replies:
+                    all_replies_map[r.uci] = r
+                for r in bait_replies:
+                    all_replies_map.setdefault(r.uci, r)
+                replies = list(all_replies_map.values())
+                if not replies:
+                    continue
+
+                # Opponent best reply maximizes opponent POV score_cp (minimizes agent eval -score_cp)
+                replies.sort(key=lambda r: -r.score_cp)
+                best_opp_cp = replies[0].score_cp
+
+                reply_deltas: list[float] = []
+                reply_phis: list[float] = []
+                reply_cap_vals: list[float] = []
+                for r in replies:
+                    om = chess.Move.from_uci(r.uci)
+                    d_opp = effective_cp_loss(best_opp_cp, r.score_cp)
+                    phi = phi_tempt(scratch, om, agent_to_sq, agent_was_capture)
+                    cap_val = _captured_piece_value(scratch, om) if scratch.is_capture(om) else 0.0
+                    reply_deltas.append(d_opp)
+                    reply_phis.append(phi)
+                    reply_cap_vals.append(cap_val)
+
+                # Refutation narrowness nu(s'_i)
+                delta_second = reply_deltas[1] if len(reply_deltas) >= 2 else 0.0
+                nu = _sigmoid((delta_second - 80.0) / 40.0) * (1.0 - _sigmoid(reply_phis[0] - 1.0))
+
+                # Quantal Response P_hum(o | s'_i, k) across all 4 tiers
+                eb = 0.0
+                agg_probs = [0.0] * len(replies)
+                for k in range(4):
+                    lam = PC_LAMBDA_BY_TIER[k]
+                    beta = PC_BETA_TEMPT_BY_TIER[k]
+                    logits = [-lam * d + beta * p for d, p in zip(reply_deltas, reply_phis)]
+                    max_l = max(logits)
+                    exps = [math.exp(l - max_l) for l in logits]
+                    z = sum(exps) or 1.0
+                    tier_probs = [e / z for e in exps]
+                    bk = belief[k]
+                    for j, prob in enumerate(tier_probs):
+                        agg_probs[j] += bk * prob
+                        eb += bk * prob * reply_deltas[j]
+
+                pc_score = eb * (1.0 + PC_NARROW_WEIGHT * nu) - eta_mix * cand.delta_self_eff
+
+                greedy_probs = [
+                    agg_probs[j]
+                    for j, r in enumerate(replies)
+                    if r.uci in bait_ucis or reply_cap_vals[j] >= PC_BAIT_MIN_CAP_VAL
+                ]
+                has_bait = (cand.delta_self_eff <= delta_max_cp) and any(
+                    reply_cap_vals[j] >= PC_BAIT_MIN_CAP_VAL
+                    and reply_deltas[j] >= PC_BAIT_MIN_OPP_BLUNDER_CP
+                    for j in range(len(replies))
+                )
+
+                cand.expected_blunder = eb
+                cand.poisoned_candy = pc_score
+                cand.refutation_narrowness = nu
+                cand.best_reply_prob = agg_probs[0]
+                cand.max_greedy_prob = max(greedy_probs) if greedy_probs else 0.0
+                cand.has_bait = has_bait
+            finally:
+                scratch.pop()
+
+        return candidates
+
+    def close(self) -> None:
+        """Idempotently terminate the Stockfish subprocess and release pipes."""
+        with self._lock:
+            if self._closed:
+                return
+            self._closed = True
+            proc = self._proc
+            if proc is None:
+                return
+            try:
+                if proc.poll() is None and proc.stdin is not None:
+                    try:
+                        proc.stdin.write("quit\n")
+                        proc.stdin.flush()
+                    except Exception:
+                        pass
+                    try:
+                        proc.wait(timeout=1.0)
+                    except subprocess.TimeoutExpired:
+                        proc.terminate()
+                        try:
+                            proc.wait(timeout=1.0)
+                        except subprocess.TimeoutExpired:
+                            proc.kill()
+                            proc.wait(timeout=1.0)
+            finally:
+                for stream in (proc.stdin, proc.stdout, proc.stderr):
+                    if stream is not None:
+                        try:
+                            stream.close()
+                        except Exception:
+                            pass
+
+    def __enter__(self) -> "StockfishEngine":
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb) -> None:
+        self.close()
+
+    def __del__(self) -> None:
+        try:
+            self.close()
+        except Exception:
+            pass
+
+
+def create_worker_engine(
+    path: str | Path = STOCKFISH_PATH,
+    threads: int = 1,
+    hash_mb: int = 32,
+) -> StockfishEngine:
+    """Top-level picklable factory for Windows multiprocessing spawn workers."""
+    return StockfishEngine(path=path, threads=threads, hash_mb=hash_mb)
+
+
+class StockfishPool:
+    """Thread-pooled collection of dedicated persistent Stockfish subprocesses.
+
+    Each worker holds its own OS-level ``stockfish.exe`` process (``Threads=1``), delivering
+    full multi-core parallelism on Windows without ``spawn`` pickling overhead.
+    """
+
+    def __init__(
+        self,
+        num_workers: int = 6,
+        path: str | Path = STOCKFISH_PATH,
+        threads_per_worker: int = 1,
+        hash_mb: int = 32,
+    ) -> None:
+        if num_workers < 1:
+            raise ValueError(f"num_workers must be >= 1, got {num_workers}")
+        self.num_workers = int(num_workers)
+        self.path = Path(path)
+        self._engines: list[StockfishEngine] = []
+        self._available: "queue.Queue[StockfishEngine]" = queue.Queue()
+        self._executor = ThreadPoolExecutor(
+            max_workers=self.num_workers,
+            thread_name_prefix="sf-pool",
+        )
+        self._closed = False
+        self._close_lock = threading.Lock()
+
+        try:
+            for _ in range(self.num_workers):
+                eng = StockfishEngine(
+                    path=self.path,
+                    threads=threads_per_worker,
+                    hash_mb=hash_mb,
+                )
+                self._engines.append(eng)
+                self._available.put(eng)
+        except Exception:
+            self.close()
+            raise
+
+    @property
+    def worker_pids(self) -> list[int]:
+        return [e.pid for e in self._engines if e.pid is not None]
+
+    @contextmanager
+    def acquire(self) -> Iterator[StockfishEngine]:
+        """Borrow a dedicated StockfishEngine (preserving TT reuse across sequential calls)."""
+        if self._closed:
+            raise RuntimeError("StockfishPool is closed")
+        eng = self._available.get()
+        try:
+            yield eng
+        finally:
+            self._available.put(eng)
+
+    def submit(self, fn: Callable[..., R], *args: object, **kwargs: object) -> Future[R]:
+        """Run ``fn(engine, *args, **kwargs)`` asynchronously on a pooled Stockfish worker."""
+        if self._closed:
+            raise RuntimeError("StockfishPool is closed")
+
+        def _wrapped() -> R:
+            with self.acquire() as engine:
+                return fn(engine, *args, **kwargs)
+
+        return self._executor.submit(_wrapped)
+
+    def map_tasks(self, fn: Callable[[StockfishEngine, T], R], items: Iterable[T]) -> list[R]:
+        """Execute ``fn(engine, item)`` across the pool preserving input order."""
+        futures = [self.submit(fn, item) for item in items]
+        return [f.result() for f in futures]
+
+    def map_analyze(
+        self,
+        boards: Sequence[chess.Board],
+        multipv: int = K_MULTIPV,
+        nodes: Optional[int] = PC_TRAIN_ROOT_NODES,
+        depth: Optional[int] = None,
+        movetime_ms: Optional[int] = None,
+    ) -> list[list[CandidateMove]]:
+        """Analyze a batch of boards in parallel across pooled Stockfish subprocesses."""
+        return self.map_tasks(
+            lambda eng, b: eng.analyze_multipv(
+                b,
+                multipv=multipv,
+                nodes=nodes,
+                depth=depth,
+                movetime_ms=movetime_ms,
+            ),
+            boards,
+        )
+
+    def map_play_with_skill(
+        self,
+        tasks: Sequence[tuple[chess.Board, int]],
+        movetime_ms: Optional[int] = None,
+        nodes: Optional[int] = 12000,
+        depth: Optional[int] = None,
+    ) -> list[tuple[str, int]]:
+        """Run ``play_with_skill`` across ``(board, skill_level)`` pairs in parallel."""
+        return self.map_tasks(
+            lambda eng, item: eng.play_with_skill(
+                item[0],
+                item[1],
+                movetime_ms=movetime_ms,
+                nodes=nodes,
+                depth=depth,
+            ),
+            tasks,
+        )
+
+    def close(self) -> None:
+        """Shutdown worker threads and terminate all pooled Stockfish subprocesses."""
+        with self._close_lock:
+            if self._closed:
+                return
+            self._closed = True
+        self._executor.shutdown(wait=True)
+        for eng in self._engines:
+            try:
+                eng.close()
+            except Exception:
+                pass
+        self._engines.clear()
+
+    def __enter__(self) -> "StockfishPool":
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb) -> None:
+        self.close()

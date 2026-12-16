@@ -21,3 +21,4 @@
 | `researcher-math` | Strong | `gemini-4-neon-xhigh` | Wave 0B | Reaped | 1 / 0 | 2026-12-16 12:15:44 |
 | `contrarian-math` | Strong | `gemini-4-neon-xhigh` | Wave 0B | Reaped | 0 / 0 | 2026-12-16 12:15:44 |
 | `auditor-data` | Fast | `gemini-4-hydrogen-low` | Gate 0 | Reaped | 0 / 0 | 2026-12-16 12:15:44 |
+| `architect` | Strong | `gemini-4-neon-xhigh` | Phase 1 | Reaped | 0 / 0 (1 ext +6) | 2026-12-16 12:31:29 |

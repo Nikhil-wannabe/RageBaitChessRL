@@ -42,3 +42,10 @@ Repo: `c:\Users\nkris\Downloads\RageBaitChessRL` | Shell: Windows PowerShell 5.1
 4. **Phase 1–4 Guardrail (No Silent Park)**: Workers MUST emit `[done]` or `[blocked]` with raw receipts before ending a turn; zero silent parking that forces monitor nudges.
 5. **Phase 1–4 Guardrail (v2.0 Math & Compute Invariants)**: Phases 1–4 MUST enforce `RL_PSYCH_MATH.md` v2.0 `P0-1..P0-7` (Loss-From-Winning `-1200` < Draw `-1000`, decoupled Actor + Symlog Critic, MAD/IQR robust advantage clipping, node-budgeted Stockfish pools, clock-informativeness Bayesian gate, decoupled emergency clock).
 
+### Process Retro #2 (Gate 1 — CUDA, Stockfish & Contracts)
+1. **Extension / Efficiency**: `@architect` required 1 clean tool-call extension (+6 calls, 0 retries/strikes) solely for the 2.6GB `torch-2.14.1+cu126` CUDA wheel download; zero wasted retries.
+2. **Integrity Verified**: Zero mocks or hallucinations (`torch==2.14.1+cu126` on RTX 4050 6GB verified, Stockfish 19 `uciok`/MultiPV-8/Skill 0..20 verified, `5/5` pytest PASS, `50.7 ms/ply` single / `13.0 ms/ply` 6-worker Poisoned-Candy benchmark, 0 leftover `stockfish.exe` processes).
+3. **Phase 2 Guardrail (Canonical Contracts & Pool)**: Phase 2 workers MUST import strictly from `src/config.py`, `src/types.py`, and `src/uci_pool.py` (exports in `#34`) and follow `StockfishPool`'s Windows thread-pool pattern over persistent `Threads=1` Stockfish subprocesses.
+4. **Phase 2 Guardrail (Separation of Duties)**: `prog-rl-policy` has ZERO write access to `scripts/gaokao.py`, `scripts/wac50.json`, or any auditor/verifier scripts; independent critics and auditors gate Phase 2.
+5. **Phase 2 Guardrail (FIDE Legality Replay)**: Every opening/probe/trap UCI line in `src/probe_book.py` (and every simulated/evaluated game) MUST pass `chess.Board().push_uci()` verification with zero `IllegalMoveError`.
+
