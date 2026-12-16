@@ -13,11 +13,13 @@
 [TrapsSprung "0"]
 [IllegalMoves "0"]
 [StockfishSkill "10"]
-[AgentWeights "models\ragebait_policy_cycle_1.pt"]
+[AgentWeights "models\ragebait_policy_cycle_2.pt"]
 
-1. Nf3 d5 2. g3 Nf6 3. Bg2 c5 4. O-O Nc6 5. c4 d4 6. d3 e5 7. Re1 Be7 8. e3 O-O
-9. h3 h6 10. b3 Bd6 11. a3 Be6 12. exd4 exd4 13. Ra2 Qd7 14. h4 Bf5 15. Rb2 a5
-16. Qe2 Bg6 17. Qd1 Qf5 18. Nfd2 Qxd3 19. g4 Bh7 20. h5 Nxg4 21. Qxg4 Rfe8 22.
-Rf1 Bf5 23. Qh4 Re6 24. f4 a4 25. bxa4 Na5 26. Rb5 g5 27. hxg6 Rxg6 28. Qh5 Re8
-29. Kh1 Rxg2 30. Kxg2 Bh3+ 31. Kh1 Bxf1 32. Qg4+ Kh8 33. Nf3 Rg8 34. Ng5 Rxg5
-35. Qc8+ Kg7 36. Qh8+ Kxh8 37. Rb2 Qf3+ 38. Kh2 Qh5# 0-1
+1. c4 e5 2. Nc3 Nf6 3. d3 d5 4. Nxd5 Nxd5 5. cxd5 Qxd5 6. e3 Be7 7. Nf3 c5 8.
+Be2 Nc6 9. Qc2 O-O 10. O-O Rd8 11. a3 Qd6 12. Nd2 Qg6 13. Ne4 Bh3 14. Ng3 Bg4
+15. f3 Be6 16. Bd2 Rac8 17. Rac1 b6 18. Qd1 a5 19. Ne4 f5 20. Ng3 c4 21. dxc4
+Bc5 22. f4 exf4 23. Rxf4 Qg5 24. Kh1 Bxe3 25. Bxe3 Rxd1+ 26. Rxd1 Qf6 27. b4
+Qe5 28. Rf3 axb4 29. axb4 g6 30. b5 Na5 31. c5 bxc5 32. h3 Nc4 33. Bf4 Qb2 34.
+Kh2 Re8 35. Bxc4 Bxc4 36. Rd7 Bf7 37. Rc7 Qxb5 38. Ra3 Qb4 39. Raa7 Qxf4 40.
+Rcb7 Re3 41. Ra8+ Kg7 42. Kh1 Qxg3 43. Ra1 Re1+ 44. Rxe1 Qxe1+ 45. Kh2 c4 46.
+Rb5 c3 47. Rb6 Qe4 48. Re6 Qxe6 49. g4 Qe1 50. gxf5 Qf2+ 51. Kh1 Bd5# 0-1

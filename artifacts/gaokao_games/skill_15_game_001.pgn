@@ -4,24 +4,28 @@
 [Round "?"]
 [White "stockfish_skill:Club"]
 [Black "RageBaitAgent"]
-[Result "1/2-1/2"]
-[Termination "Threefold Repetition"]
-[MaxAgentEvalCp "32.0"]
+[Result "0-1"]
+[Termination "Checkmate"]
+[MaxAgentEvalCp "10990.0"]
 [ThrownWin "False"]
 [SeriousMode "True"]
 [BlundersInduced "0"]
 [TrapsSprung "0"]
 [IllegalMoves "0"]
 [StockfishSkill "15"]
-[AgentWeights "models\ragebait_policy_cycle_1.pt"]
+[AgentWeights "models\ragebait_policy_cycle_2.pt"]
 
-1. Nf3 d5 2. g3 Nf6 3. Bg2 c5 4. O-O Nc6 5. d4 cxd4 6. Nxd4 e5 7. Nxc6 bxc6 8.
-c4 Rb8 9. cxd5 cxd5 10. Bg5 Be7 11. Qa4+ Qd7 12. Qxd7+ Nxd7 13. Bxe7 Kxe7 14.
-Bxd5 Rxb2 15. Nc3 Rc2 16. Rfc1 Rxc1+ 17. Rxc1 Ba6 18. f3 Rc8 19. Bb3 Nc5 20.
-Kf2 Nxb3 21. axb3 Bb7 22. Ke1 f5 23. Kd2 Rc6 24. Nd5+ Kd6 25. Ne3 Rxc1 26. Kxc1
-Ke6 27. f4 exf4 28. gxf4 Bc6 29. Kc2 a6 30. Kd2 Be8 31. b4 Bb5 32. h3 Kf6 33.
-Nd5+ Kg6 34. Nc7 Kh5 35. Ke3 Kh4 36. Ne6 g6 37. Nf8 h5 38. Nxg6+ Kxh3 39. Kf2
-Kg4 40. e3 h4 41. Ne5+ Kh3 42. Nf3 Bc4 43. Ne5 Bd5 44. Nd7 Be6 45. Nb8 Bc4 46.
-Nc6 Bb5 47. Ne7 Kg4 48. Ng6 Ba4 49. Ne5+ Kh3 50. Nf7 Bb5 51. Ng5+ Kg4 52. Nf7
-Kh3 53. Ng5+ Kg4 54. Nf3 Ba4 55. Ne5+ Kh3 56. Ng6 Bc6 57. Ne7 Be4 58. Ng6 Bb7
-59. Ne5 Be4 60. Nc4 Bc2 61. Ne5 1/2-1/2
+1. e4 e5 2. Nc3 Nf6 3. d4 exd4 4. Qxd4 Nc6 5. Qa4 Bb4 6. Bb5 O-O 7. Ne2 Bc5 8.
+Bf4 Nh5 9. Qc4 Bb6 10. g3 a6 11. Bxc6 dxc6 12. Be5 Qe7 13. Bd4 Be6 14. Qa4 c5
+15. Be3 Rfd8 16. e5 Bd7 17. Qh4 Qxh4 18. gxh4 Bf5 19. Ng3 Nxg3 20. hxg3 Bxc2
+21. g4 Ba5 22. Rc1 Be4 23. O-O Bf3 24. Bxc5 Rd2 25. b4 Bb6 26. Bxb6 cxb6 27.
+Kh2 Rad8 28. g5 Bc6 29. Kg3 R8d3+ 30. f3 Kf8 31. h5 Rb2 32. Kf4 Rh2 33. Kg3
+Rxh5 34. Kg4 Rh2 35. a3 Bd7+ 36. Kg3 Rh3+ 37. Kg2 Rh5 38. Ne4 Bh3+ 39. Kg3 Bxf1
+40. Rxf1 h6 41. a4 Ke7 42. Rc1 hxg5 43. Nd6 Ke6 44. Rc7 Kxe5 45. Ne8 Rh4 46.
+Re7+ Kd5 47. Nc7+ Kc4 48. Rxf7 Rf4 49. Re7 Kxb4 50. Kf2 Rdxf3+ 51. Ke2 Rf2+ 52.
+Ke1 Rf1+ 53. Kd2 R4f2+ 54. Kd3 Rd1+ 55. Ke3 Rc2 56. Rxg7 Rc3+ 57. Kf2 Rc2+ 58.
+Kf3 Rc3+ 59. Kg4 Kxa4 60. Rf7 Rd4+ 61. Kh5 g4 62. Ne6 Rdc4 63. Kh4 g3+ 64. Kh3
+Rc6 65. Nf4 Rh6+ 66. Kg4 g2 67. Nxg2 Rg6+ 68. Kf4 Rxg2 69. Rxb7 b5 70. Rh7 Rg1
+71. Rh6 a5 72. Re6 Rf1+ 73. Ke4 Kb4 74. Rd6 a4 75. Rb6 a3 76. Rb7 a2 77. Ra7
+a1=Q 78. Rxa1 Rxa1 79. Kf4 Ka3 80. Ke4 Rf1 81. Ke5 Ka2 82. Ke6 Rfc1 83. Kd6 b4
+84. Ke5 b3 85. Kf5 b2 86. Kg6 b1=Q+ 87. Kf7 Qf5+ 88. Ke7 Rc7+ 89. Kd8 Qc8# 0-1

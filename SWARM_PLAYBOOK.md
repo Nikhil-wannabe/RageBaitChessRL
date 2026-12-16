@@ -63,3 +63,10 @@ Repo: `c:\Users\nkris\Downloads\RageBaitChessRL` | Shell: Windows PowerShell 5.1
 4. **Cycle 2–4 Guardrail (Focused Serious/WAC Search + Anti-Draw)**: Always enforce focused `MultiPV=1` (24k nodes / `d=18` WAC) under `shark_lock`, `serious_mode`, and `is_wac=True`, escalating to `MultiPV=3` strictly to avoid winning 2-fold/3-fold/stalemate draws (`V1 >= +150 cp`).
 5. **Cycle 2–4 Guardrail (Free-Choice & Telemetry Gate)**: Before accepting any training cycle, verify `free_choice_pct >= 15%` in `train_metrics_cycle_N.json`, canonical `precomp_eval` / `board.copy(stack=True)` wiring, and `0` leftover `stockfish.exe` processes.
 
+### Process Retro #5 (Gate 3 Cycle 2 — RTX 4050 RL Convergence & Bayes Calibration)
+1. **Waste / Friction**: `CP_MIX` raw-CPL vs win-prob-linearized `delta_eff` mismatch caused borderline `80.0%` (`48/60`) Move-10 Bayes in Cycle 2 (`#82`), resolved cleanly in `src/config.py` (`#91` -> `90.00%` seed 2026 / `88.33%` unseen seed 3030); Claude third-party HTTP 429 quota hit triggered clean fallback back to Gemini models.
+2. **Integrity Verified**: Zero mocks or hallucinations (`#85` `80/80` PGNs legal + verified Skill-20 K+R checkmate win, `0` thrown wins, `53/55` WAC `96.36%`; `#86` L2 weight delta `10.87` + input-gradient audit proving `#1` positive shift `+1.070` on `poisoned_candy`).
+3. **Cycle 3 Guardrail (Warm-Start & Statistical Power)**: Warm-start Cycle 3 from `models/ragebait_policy_cycle_2.pt` (`ppo_epochs=8`, `--ab-games 48`) to lock `trained_vs_init` `trap_reward p < 0.05` alongside `total_reward p < 0.01` and `Bayes >= 88%`.
+4. **Cycle 3 & Phase 4 Guardrail (Model Quota Hygiene)**: Stay on Gemini models (`gemini-4-hydrogen-low` Fast / `gemini-4-neon-high` Strong) to avoid third-party Claude 429 interruptions and preserve quota.
+5. **Phase 3 Exit Guardrail (Early Stop on 100% Pass)**: Exit Phase 3 immediately after Cycle 3 (well under the 4-cycle hard cap) once 100% of Protocol 06 KPIs pass independent forensic audit, proceeding straight to Phase 4 release packaging.
+

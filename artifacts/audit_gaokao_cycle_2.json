@@ -1,0 +1,100 @@
+{
+  "cycle": 2,
+  "auditor": "auditor-gaokao",
+  "source_report": "GAOKAO_REPORT.json",
+  "protocol_06_verdicts": {
+    "06_C_wac50": {
+      "status": "PASS",
+      "solved": 53,
+      "total": 55,
+      "accuracy": 0.9636,
+      "gate_threshold": 0.94,
+      "misses": [
+        {
+          "id": "WAC.141",
+          "played_uci": "c4d5",
+          "expected_uci": ["d1d7", "g1f1"],
+          "tactical_override": true
+        },
+        {
+          "id": "WAC.162",
+          "played_uci": "c2d2",
+          "expected_uci": ["c2c8", "g1f1"],
+          "tactical_override": true
+        }
+      ]
+    },
+    "06_D_engine_ladder": {
+      "status": "PASS",
+      "pgn_count": 80,
+      "illegal_moves": 0,
+      "report_tally_match_100pct": true,
+      "thrown_wins_total": 0,
+      "tallies": {
+        "skill_5": {"games": 20, "wins": 20, "draws": 0, "losses": 0, "thrown_500": 0, "thrown_hdr": 0},
+        "skill_10": {"games": 20, "wins": 18, "draws": 1, "losses": 1, "thrown_500": 0, "thrown_hdr": 0},
+        "skill_15": {"games": 20, "wins": 20, "draws": 0, "losses": 0, "thrown_500": 0, "thrown_hdr": 0},
+        "skill_20": {"games": 20, "wins": 1, "draws": 19, "losses": 0, "thrown_500": 0, "thrown_hdr": 0}
+      },
+      "skill_20_win_verified": {
+        "file": "artifacts/gaokao_games/skill_20_game_015.pgn",
+        "agent_color": "B",
+        "result": "0-1",
+        "plies": 166,
+        "termination": "Checkmate",
+        "max_agent_eval_cp": 10990.0,
+        "final_fen": "8/8/8/8/8/1k6/8/1K5r w - - 16 84",
+        "legal": true
+      },
+      "skill_10_non_wins": [
+        {
+          "file": "artifacts/gaokao_games/skill_10_game_004.pgn",
+          "outcome": "D",
+          "plies": 134,
+          "termination": "Threefold Repetition",
+          "max_agent_eval_cp": 303.0
+        },
+        {
+          "file": "artifacts/gaokao_games/skill_10_game_012.pgn",
+          "outcome": "L",
+          "plies": 184,
+          "termination": "Checkmate",
+          "max_agent_eval_cp": 136.0
+        }
+      ]
+    },
+    "06_E_bayesian_convergence": {
+      "status": "FAIL",
+      "overall_move10_accuracy": 0.80,
+      "correct": 48,
+      "total": 60,
+      "gate_threshold_strict_gt": 0.80,
+      "per_tier_accuracy": {
+        "Beginner": 0.7333,
+        "Intermediate": 0.80,
+        "Club": 0.6667,
+        "Shark": 1.0
+      },
+      "confusion_matrix_move10": {
+        "Beginner": {"Beginner": 11, "Intermediate": 4, "Club": 0, "Shark": 0},
+        "Intermediate": {"Beginner": 3, "Intermediate": 12, "Club": 0, "Shark": 0},
+        "Club": {"Beginner": 0, "Intermediate": 4, "Club": 10, "Shark": 1},
+        "Shark": {"Beginner": 0, "Intermediate": 0, "Club": 0, "Shark": 15}
+      },
+      "misclassifications": [
+        {"episode_id": "bayes_Beginner_003", "true_tier": "Beginner", "move10_pred": "Intermediate", "final_belief_ply30": [0.3686, 0.4403, 0.0469, 0.1442]},
+        {"episode_id": "bayes_Beginner_006", "true_tier": "Beginner", "move10_pred": "Intermediate", "final_belief_ply30": [0.2062, 0.494, 0.0587, 0.241]},
+        {"episode_id": "bayes_Beginner_008", "true_tier": "Beginner", "move10_pred": "Intermediate", "final_belief_ply30": [0.2021, 0.5357, 0.0654, 0.1969]},
+        {"episode_id": "bayes_Beginner_011", "true_tier": "Beginner", "move10_pred": "Intermediate", "final_belief_ply30": [0.2889, 0.3832, 0.0621, 0.2658]},
+        {"episode_id": "bayes_Intermediate_005", "true_tier": "Intermediate", "move10_pred": "Beginner", "final_belief_ply30": [0.4815, 0.2935, 0.1406, 0.0844]},
+        {"episode_id": "bayes_Intermediate_006", "true_tier": "Intermediate", "move10_pred": "Beginner", "final_belief_ply30": [0.4932, 0.3133, 0.0668, 0.1268]},
+        {"episode_id": "bayes_Intermediate_008", "true_tier": "Intermediate", "move10_pred": "Beginner", "final_belief_ply30": [0.4343, 0.282, 0.0663, 0.2174]},
+        {"episode_id": "bayes_Club_003", "true_tier": "Club", "move10_pred": "Intermediate", "final_belief_ply30": [0.0246, 0.3154, 0.47, 0.1899]},
+        {"episode_id": "bayes_Club_006", "true_tier": "Club", "move10_pred": "Shark", "final_belief_ply30": [0.0787, 0.2482, 0.6396, 0.0334]},
+        {"episode_id": "bayes_Club_009", "true_tier": "Club", "move10_pred": "Intermediate", "final_belief_ply30": [0.0381, 0.1061, 0.6369, 0.2189]},
+        {"episode_id": "bayes_Club_012", "true_tier": "Club", "move10_pred": "Intermediate", "final_belief_ply30": [0.1445, 0.455, 0.1634, 0.237]},
+        {"episode_id": "bayes_Club_014", "true_tier": "Club", "move10_pred": "Intermediate", "final_belief_ply30": [0.3008, 0.6069, 0.035, 0.0573]}
+      ]
+    }
+  }
+}

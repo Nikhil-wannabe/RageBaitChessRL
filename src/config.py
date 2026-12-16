@@ -155,19 +155,20 @@ BOOK_EXIT_CENSOR_MOVE: int = 10
 BAYES_EVAL_INFO_MIN: float = 0.50
 
 # Complexity-conditioned 3-component hyperexponential CP-loss mixture (Section 1.2B)
-# Calibrated to competitive (|best_cp| <= 480 cp) Elo bands:
-#   Beginner (~128 cp) | Intermediate (~56 cp) | Club (~18 cp) | Shark/SF20 (~3.2 cp)
+# Calibrated in win-prob-linearized delta_eff space (bayesian_profiler.py:250):
+#   Beginner (~111 cp) | Intermediate (~61 cp) | Club (~21 cp) | Shark/SF20 (~2.7 cp)
+#   Outlier-safe b2 tails prevent single QRE blunders from flipping Club/Intermediate.
 CP_MIX_PI_BASE: tuple[tuple[float, float, float], ...] = (
-    (0.14, 0.26, 0.60),  # Beginner (600 Elo)
-    (0.16, 0.66, 0.18),  # Intermediate (1100 Elo)
-    (0.48, 0.46, 0.06),  # Club (1700 Elo)
-    (0.86, 0.13, 0.01),  # Shark / Stockfish Skill 20
+    (0.17, 0.09, 0.74),  # Beginner (600 Elo)
+    (0.03, 0.90, 0.07),  # Intermediate (1100 Elo)
+    (0.32, 0.63, 0.05),  # Club (1700 Elo)
+    (0.90, 0.09, 0.01),  # Shark / Stockfish Skill 20
 )
 CP_MIX_BETA: tuple[tuple[float, float, float], ...] = (
-    (4.0, 50.0, 190.0),  # E[Delta_eff] = 127.6 cp
-    (3.5, 44.0, 145.0),  # E[Delta_eff] =  55.7 cp
-    (2.5, 22.0, 110.0),  # E[Delta_eff] =  17.9 cp
-    (1.6, 10.0, 55.0),   # E[Delta_eff] =   3.2 cp
+    (2.0, 39.0, 145.0),  # E[Delta_eff] = 111.2 cp
+    (2.5, 53.0, 185.0),  # E[Delta_eff] =  60.7 cp
+    (1.0, 22.0, 130.0),  # E[Delta_eff] =  20.7 cp
+    (1.5, 8.0, 65.0),    # E[Delta_eff] =   2.7 cp
 )
 CP_MIX_KAPPA: tuple[float, ...] = (0.55, 0.35, 0.15, 0.03)
 GAMMA_MIN: float = 0.5
@@ -387,7 +388,7 @@ class PPOConfig:
     batch_size: int = 256
     critic_batch_size: int = 512
     critic_prefit_epochs: int = 4
-    ppo_epochs: int = 6
+    ppo_epochs: int = 8
     clip_eps: float = 0.20
     gamma: float = GAMMA_RL
     gae_lambda: float = GAE_LAMBDA

@@ -1,0 +1,189 @@
+{
+  "audit_cycle": 2,
+  "auditor": "auditor-rl",
+  "verdicts": {
+    "protocol_06_a_cuda_and_weights": "PASS",
+    "protocol_06_b_ab_and_training": "PASS_WITH_TUNING_FOR_CYCLE_3",
+    "protocol_06_b_bayesian_move10_gate": "FAIL_BORDERLINE_80_0_PCT",
+    "reward_hacking_detected": false,
+    "overall_gate_recommendation": "APPROVE_CYCLE_2_CHECKPOINT_AND_APPLY_TINY_CP_MIX_AND_WARMSTART_CYCLE_3"
+  },
+  "protocol_06_a_receipts": {
+    "torch_version": "2.14.1+cu126",
+    "cuda_available": true,
+    "device_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "init_checkpoint": {
+      "path": "models/init.pt",
+      "size_bytes": 1557661,
+      "sha256": "3d5b464a8b4cfcde35a9ff56c7234930448b46d3b707728e124ddfde501f5e80",
+      "matches_post_78_and_metrics": true
+    },
+    "cycle_2_checkpoint": {
+      "path": "models/ragebait_policy_cycle_2.pt",
+      "size_bytes": 1563881,
+      "sha256": "8f905db8eaad0c9ba0eb22770bf59d3380caec4e8aee74b3a2b8429e6543bdbf",
+      "matches_post_78_and_metrics": true,
+      "metadata": {
+        "cycle": 2,
+        "games": 512,
+        "seed": 202,
+        "curriculum": "balanced",
+        "init_weights": "models\\init.pt",
+        "mean_reward": 59.10096476719637,
+        "win_rate": 0.908203125,
+        "thrown_win_rate": 0.001953125,
+        "prev_cycle": 0
+      }
+    },
+    "cuda_verification": {
+      "actor_0_is_cuda": true,
+      "critic_0_is_cuda": true,
+      "actor_2_is_cuda": true,
+      "critic_2_is_cuda": true,
+      "audit_forward_peak_vram_bytes": 31444992,
+      "audit_forward_peak_vram_mb": 29.9883,
+      "train_metrics_peak_vram_bytes": 143233536,
+      "train_metrics_peak_vram_mb": 136.6,
+      "stockfish_zombie_processes_post_audit": 0
+    },
+    "weight_deltas_cycle_2_vs_init": {
+      "actor": {
+        "params": 297857,
+        "tensors_total": 38,
+        "tensors_changed": 38,
+        "l2_norm_theta_0": 41.620992,
+        "l2_norm_theta_2": 41.936874,
+        "l2_delta": 4.540786,
+        "relative_l2_delta": 0.109098,
+        "max_abs_delta": 0.060057,
+        "random_batch_logit_std_0": 0.156928,
+        "random_batch_logit_std_2": 0.457424,
+        "random_batch_logit_mean_abs_diff": 0.351376,
+        "random_batch_argmax_match_rate": 0.251953,
+        "top_changed_layers": [
+          {"name": "encoder.layers.0.self_attn.in_proj_weight", "l2": 2.752609, "max_abs": 0.060057},
+          {"name": "encoder.layers.1.self_attn.in_proj_weight", "l2": 2.310754, "max_abs": 0.047335},
+          {"name": "encoder.layers.0.linear1.weight", "l2": 1.216958, "max_abs": 0.038171},
+          {"name": "cand_encoder.3.weight", "l2": 1.062689, "max_abs": 0.044398},
+          {"name": "encoder.layers.1.linear1.weight", "l2": 1.02658, "max_abs": 0.029405}
+        ]
+      },
+      "critic": {
+        "params": 87010,
+        "tensors_total": 24,
+        "tensors_changed": 24,
+        "l2_norm_theta_0": 26.681087,
+        "l2_norm_theta_2": 28.831206,
+        "l2_delta": 9.875837,
+        "relative_l2_delta": 0.370144,
+        "max_abs_delta": 0.292011,
+        "random_batch_v0_mean": -0.018144,
+        "random_batch_v2_mean": 1.296527,
+        "random_batch_mean_abs_diff": 1.621646
+      },
+      "combined": {
+        "l2_delta": 10.869724,
+        "relative_l2_delta": 0.219863
+      }
+    }
+  },
+  "protocol_06_b_audit": {
+    "train_metrics_cycle_2_audit": {
+      "games": 512,
+      "transitions": 19952,
+      "free_choice_transitions": 7554,
+      "free_choice_pct": 37.86,
+      "actor_updates": 180,
+      "free_adv_median": 14.2982,
+      "free_adv_mad": 10.9165,
+      "w_d_l": [465, 45, 2],
+      "win_rate": 0.9082,
+      "thrown_wins": 1,
+      "thrown_win_rate": 0.002,
+      "blunder_induction_rate": 0.6074,
+      "mean_reward": 59.101,
+      "mean_trap_reward": 6.2936,
+      "mean_drama_reward": 0.7077,
+      "mean_bm_reward": 1.4473,
+      "ppo_epochs_run": 6,
+      "ppo_policy_loss": -0.028781,
+      "ppo_value_loss": 0.311601,
+      "ppo_entropy": 1.507064,
+      "ppo_approx_kl": 0.007757,
+      "reward_hacking_assessment": "ZERO reward hacking. Style rewards are healthy and far below caps (trap 6.29/35, drama 0.71/8, bm 1.45/8). Losses dropped 27->2, draws rose 21->45 because Skill 20 & Shark now draw cleanly instead of losing 20-0. The single 1/512 (0.20%) training thrown win under stochastic exploration (deterministic=False) is benign tail variance; deterministic Gaokao had 0/80 ladder throws and 0/36 A/B throws."
+    },
+    "mechanistic_feature_gradient_audit": {
+      "method": "Input gradient of (logit_0 - mean_logit) w.r.t. 56 candidate features on 64x8x56 neutral batch (act2 vs act0)",
+      "key_learned_shifts": [
+        {"feat_idx": 39, "name": "tanh(poisoned_candy / 200)", "init": 0.1167, "c2": 1.1863, "delta": 1.0696, "interpretation": "Strong learned preference for Poisoned-Candy trap score (#1 largest shift)"},
+        {"feat_idx": 42, "name": "best_reply_prob", "init": 0.0261, "c2": -0.7224, "delta": -0.7485, "interpretation": "Strongly penalizes easy-to-refute moves (prefers narrow refutations)"},
+        {"feat_idx": 50, "name": "early_non_castle_king_move", "init": 0.1399, "c2": -0.6011, "delta": -0.741, "interpretation": "Eliminates self-harming early king walks"},
+        {"feat_idx": 35, "name": "delta_self_eff / delta_max", "init": -0.07, "c2": -0.5002, "delta": -0.4302, "interpretation": "Avoids wasteful self-eval drops within safety band"},
+        {"feat_idx": 55, "name": "bm_eligible", "init": -0.0695, "c2": 0.3321, "delta": 0.4016, "interpretation": "Actively seeks safe endgame BM motifs"},
+        {"feat_idx": 47, "name": "sound_sac", "init": -0.0414, "c2": 0.3597, "delta": 0.401, "interpretation": "Prefers sound tactical sacrifices"},
+        {"feat_idx": 43, "name": "has_bait", "init": -0.11, "c2": -0.5558, "delta": -0.4459, "interpretation": "Slight negative weight on raw has_bait flag when decoupled from poisoned_candy (opportunity for Cycle 3 warm-start)"}
+      ]
+    },
+    "ab_proof_verification": {
+      "held_out_games": 36,
+      "seed_range": [92026, 92621],
+      "trained_vs_init": {
+        "total_reward_diff": 17.428,
+        "total_reward_ci95": [4.6662, 31.4471],
+        "total_reward_p": 0.008699,
+        "total_reward_w_t_l": [21, 1, 14],
+        "trap_reward_diff": 2.569,
+        "trap_reward_ci95": [-0.6317, 6.0388],
+        "trap_reward_p": 0.073993,
+        "trap_reward_w_t_l": [19, 6, 11],
+        "blunder_induction_pct": [97.22, 91.67],
+        "mean_plies": [47.89, 54.39],
+        "thrown_win_rate": [0.0, 0.0]
+      },
+      "trained_vs_pv1": {
+        "trap_reward_diff": 13.4963,
+        "trap_reward_p": 0.0001,
+        "trap_reward_w_t_l": [35, 1, 0],
+        "total_reward_diff": 23.61,
+        "total_reward_p": 0.0001,
+        "total_reward_w_t_l": [26, 0, 10]
+      },
+      "why_trap_p_was_0_074": [
+        "Cycle 2 started COLD from models/init.pt (prev_cycle=0) and used only 22% of its KL budget (approx_kl=0.007757 vs target_kl=0.035) at high entropy (1.507, ~4.51 effective actions).",
+        "Cold critic left free_adv_median=+14.2982, causing PPO's first iteration to capture the highest-variance return gains first (faster kills -6.5 plies, less self-loss, +17.43 total_reward p=0.0087) before fully specializing on trap_reward.",
+        "init.pt already gets 91.67% blunder_induction and 10.93 mean_trap_reward (sd=10.51) under TRAP_MIN_OPP_BLUNDER_CP=30.0, creating high paired variance (SE ~1.7 over n=36 -> z=1.51 -> p=0.074)."
+      ]
+    },
+    "bayesian_move10_diagnosis": {
+      "observed_accuracy": 0.8,
+      "correct_of_60": 48,
+      "confusion_matrix_from_audit_gaokao": {
+        "Beginner": {"Beginner": 11, "Intermediate": 4, "Club": 0, "Shark": 0},
+        "Intermediate": {"Beginner": 3, "Intermediate": 12, "Club": 0, "Shark": 0},
+        "Club": {"Beginner": 0, "Intermediate": 4, "Club": 10, "Shark": 1},
+        "Shark": {"Beginner": 0, "Intermediate": 0, "Club": 0, "Shark": 15}
+      },
+      "exact_mathematical_root_cause": {
+        "citations": ["src/config.py:CP_MIX_PI_BASE,CP_MIX_BETA", "src/human_sim.py:40-48", "src/bayesian_profiler.py:335-353"],
+        "club_vs_intermediate_overlap": "HumanSim Club mistake band is (7.0, 28.0) cp with target=15.0 cp (src/human_sim.py:44,48), YET under current CP_MIX (Club pi=(0.48,0.46,0.06), b=(2.5,22,110) vs Inter pi=(0.16,0.66,0.18), b=(3.5,44,145)), Intermediate ALREADY has higher density than Club starting at d=15 cp (0.01242 vs 0.01153), +20% higher at d=20 cp (0.01075 vs 0.00894), and +34% higher at d=25 cp (0.00958 vs 0.00715)! Every normal Club 15-28 cp inaccuracy votes for Intermediate, causing 4/15 Club->Int misses.",
+        "beginner_vs_intermediate_overlap": "HumanSim Intermediate mistake band caps at 88 cp (src/human_sim.py:43) and Beginner starts at 85 cp (src/human_sim.py:42), YET CP_MIX gives Intermediate a heavy blunder tail (pi2=0.18, b2=145.0). Consequently Beg/Int density ratio is only 1.18:1 at d=100 cp (LLR +0.17) and 1.53:1 at d=130 cp (LLR +0.43), causing 7/12 total misses (4 Beg->Int, 3 Int->Beg)."
+      }
+    }
+  },
+  "surgical_cycle_3_tuning_recommendations": {
+    "1_bayesian_cp_mix_calibration_target_gt_85pct": {
+      "change_scope": "src/config.py (CP_MIX_PI_BASE & CP_MIX_BETA only; zero changes to HumanSim or CUSUM Shark gate)",
+      "target_boundaries": "Shark 0..3 cp, Club 5..24 cp (covering HumanSim Club's 7..28 cp band!), Intermediate 26..88 cp (matching HumanSim Int band!), Beginner >=90 cp (sharp Beg/Int LLR > +0.8 at 130 cp).",
+      "concrete_starting_proposal_to_validate_via_60g_benchmark": {
+        "CP_MIX_PI_BASE": [[0.08, 0.17, 0.75], [0.08, 0.85, 0.07], [0.45, 0.52, 0.03], [0.88, 0.11, 0.01]],
+        "CP_MIX_BETA": [[4.0, 45.0, 220.0], [3.5, 58.0, 120.0], [2.2, 26.0, 90.0], [1.5, 8.5, 45.0]],
+        "note": "Lower Intermediate pi0 (0.16->0.08) and raise Inter b1 (44->58) while widening Club b1 (22->26, pi1=0.52) so Club beats Intermediate up through ~22-25 cp, and shrink Intermediate blunder tail (pi2: 0.18->0.07, b2: 145->120) while boosting Beginner pi2 (0.60->0.75, b2: 190->220) to sharply separate Beg vs Int around 90 cp. Keep Shark >= 95-100% and verify on 60g Bayes benchmark before Cycle 3."
+      }
+    },
+    "2_ppo_warmstart_cycle_3_target_trap_p_lt_0_05": {
+      "warm_start": "Initialize Cycle 3 from models/ragebait_policy_cycle_2.pt (--init-weights models/ragebait_policy_cycle_2.pt --out-weights models/ragebait_policy_cycle_3.pt --cycle 3) so rollouts start from the 94.09-reward / 13.50-trap policy and warm-started critic (eliminating the cold-start free_adv_median=+14.3 bias).",
+      "ppo_schedule": "Keep target_kl=0.035; increase actor_ppo_epochs 6 -> 8 (or actor_lr 5e-4 -> 6e-4) and let entropy_coef anneal lower (cycle=3 naturally anneals from 0.02 toward 0.005 -> ~0.010, sharpening deterministic argmax selection on high-PC / high-bait traps instead of flat 1.51 entropy).",
+      "optional_ab_power": "Keep paired held-out evaluation clean (optionally increase --ab-games 36 -> 48 for ~15% tighter SE if runtime allows; ~18s extra), and evaluate Cycle 3 against BOTH models/init.pt AND stockfish_pv1."
+    }
+  }
+}

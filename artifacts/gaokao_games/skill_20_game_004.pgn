@@ -4,29 +4,22 @@
 [Round "?"]
 [White "RageBaitAgent"]
 [Black "stockfish_skill:Shark"]
-[Result "0-1"]
-[Termination "Checkmate"]
-[MaxAgentEvalCp "53.0"]
+[Result "1/2-1/2"]
+[Termination "Threefold Repetition"]
+[MaxAgentEvalCp "117.0"]
 [ThrownWin "False"]
 [SeriousMode "True"]
 [BlundersInduced "0"]
 [TrapsSprung "0"]
 [IllegalMoves "0"]
 [StockfishSkill "20"]
-[AgentWeights "models\ragebait_policy_cycle_1.pt"]
+[AgentWeights "models\ragebait_policy_cycle_2.pt"]
 
-1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Ne7 5. Nf3 Nbc6 6. a3 Nf5 7. h4 cxd4 8. g4 Nh6
-9. Rg1 dxc3 10. Nxc3 Bd7 11. Bd3 Rc8 12. Bf4 Ng8 13. h5 Na5 14. Kf1 Nc4 15. Bc1
-Qa5 16. Rb1 Ne7 17. Kg2 h6 18. Bf4 a6 19. Ne2 Nc6 20. Kh3 Qc5 21. Qe1 Qa5 22.
-Qd1 Qb6 23. Bxc4 dxc4 24. Nc3 Ne7 25. b4 Bc6 26. Nd4 Rd8 27. Be3 Qc7 28. b5
-axb5 29. a4 bxa4 30. Qc2 Qxe5 31. Rbd1 f5 32. Qe2 f4 33. Bxf4 Qxe2 34. Ncxe2
-Bd7 35. Nc3 Nd5 36. Nxd5 exd5 37. Be5 Kf7 38. Rb1 Bc8 39. Rg3 Re8 40. f4 Bc5
-41. Nb5 Rd8 42. Kh2 b6 43. Nc3 d4 44. Nxa4 c3 45. Nxc5 bxc5 46. g5 hxg5 47.
-Rxg5 Rh7 48. Kg3 c2 49. Ra1 d3 50. Bc3 d2 51. Bxd2 Rxd2 52. Rxc5 Bd7 53. Rc1
-Rd3+ 54. Kh2 Rd2+ 55. Kg3 Kf6 56. R1xc2 Rxc2 57. Rxc2 Rxh5 58. Rc4 Be6 59. Ra4
-Rh3+ 60. Kf2 Rh5 61. Ra1 Rh3 62. Rb1 Rd3 63. Rb7 Bd7 64. Rb8 g6 65. Ke2 Rd6 66.
-Rf8+ Ke7 67. Rb8 Kf6 68. Rf8+ Ke6 69. Kf3 Rb6 70. Ke4 Rb3 71. f5+ Ke7 72. Rg8
-gxf5+ 73. Kd4 Rb4+ 74. Ke3 Re4+ 75. Kd3 Ke6 76. Rb8 Ke5 77. Rf8 Rg4 78. Ke2 Rd4
-79. Kf3 Rc4 80. Ke2 Rc8 81. Rf7 Be6 82. Rh7 Bc4+ 83. Kd2 f4 84. Rh3 Be6 85. Rd3
-Bf5 86. Rb3 Rc2+ 87. Ke1 Kd4 88. Ra3 Bd3 89. Ra8 Ke3 90. Kd1 Rb2 91. Re8+ Be4
-92. Rc8 f3 93. Rc3+ Bd3 94. Rxd3+ Kxd3 95. Ke1 Rg2 96. Kf1 Ke3 97. Ke1 Rg1# 0-1
+1. e4 e6 2. d4 d5 3. Nc3 Nf6 4. e5 Nfd7 5. f4 c5 6. Nf3 Nc6 7. Be3 Be7 8. Qd2
+a6 9. dxc5 Bxc5 10. O-O-O Qa5 11. Kb1 Bb4 12. Bd3 Nb6 13. a3 Bxc3 14. Qxc3 Qxc3
+15. Bxb6 Qa5 16. Bxa5 Nxa5 17. g4 Bd7 18. h4 h6 19. h5 Ke7 20. b3 Nc6 21. g5
+Na7 22. g6 Rhf8 23. gxf7 Rxf7 24. Nh4 Bb5 25. f5 Bxd3 26. Rxd3 Nc6 27. Ng6+ Kd7
+28. Rf1 Ke8 29. a4 Rxf5 30. Rxf5 exf5 31. Rxd5 Ne7 32. Rd6 Nxg6 33. Rxg6 Kf8
+34. Kc1 Re8 35. e6 Rd8 36. e7+ Kxe7 37. Rxg7+ Ke6 38. Rg6+ Ke5 39. Rxh6 f4 40.
+Rh7 f3 41. Rf7 Ke4 42. h6 Ke3 43. Re7+ Kf4 44. Rf7+ Kg3 45. h7 f2 46. Rg7+ Kf3
+47. Rf7+ Kg2 48. Rg7+ Kf3 49. Rf7+ Kg2 50. Rg7+ 1/2-1/2

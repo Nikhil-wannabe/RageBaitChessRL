@@ -6,7 +6,7 @@
 - **Hard Ceilings**: Max 15 tool calls/worker without `@supervisor` extension; zero prose fluff; instant reaping after gate passes.
 
 ## RL Training Cycle Counter
-- **Cycles Used**: `1 / 4` (HARD CAP: 4 RL Training Cycles in Phase 3)
+- **Cycles Used**: `2 / 4` (HARD CAP: 4 RL Training Cycles in Phase 3)
 
 ## Agent Spawn & Cost Ledger
 
@@ -33,3 +33,4 @@
 | `contrarian-math-2` | Strong | `gemini-4-neon-xhigh` | Phase 3 (Hotfix) | Reaped | 0 / 0 | 2026-12-16 13:24:38 |
 | `prog-arena-2` | Fast | `gemini-4-hydrogen-medium` | Phase 3 (Hotfix) | Reaped | 0 / 0 | 2026-12-16 13:24:38 |
 | `prog-rl-policy-2` | Strong | `gemini-4-neon-xhigh` | Phase 3 (Hotfix) | Reaped | 0 / 0 | 2026-12-16 13:24:38 |
+| `prog-rl-policy-3` | Strong | `gemini-4-neon-xhigh` | Phase 3 (Cycle 2 Polish) | Reaped | 0 / 0 | 2026-12-16 14:44:59 |
