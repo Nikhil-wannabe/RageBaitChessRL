@@ -1,0 +1,205 @@
+{
+  "weights": "models\\ragebait_policy_cycle_3.pt",
+  "init_weights": "models\\init.pt",
+  "seed": 2026,
+  "wall_time_s": 432.51,
+  "wac50": {
+    "total": 55,
+    "solved": 53,
+    "accuracy": 0.9636,
+    "gate_passed": true,
+    "failures": [
+      {
+        "id": "WAC.141",
+        "played_uci": "c4d5",
+        "expected_uci": [
+          "d1d7",
+          "g1f1"
+        ],
+        "passed": false,
+        "tactical_override": true
+      },
+      {
+        "id": "WAC.162",
+        "played_uci": "c2d2",
+        "expected_uci": [
+          "c2c8",
+          "g1f1"
+        ],
+        "passed": false,
+        "tactical_override": true
+      }
+    ]
+  },
+  "engine_ladder": {
+    "skill_5": {
+      "games": 20,
+      "wins": 20,
+      "draws": 0,
+      "losses": 0,
+      "win_rate": 1.0,
+      "non_loss_rate": 1.0,
+      "thrown_wins": 0,
+      "serious_mode_games": 13,
+      "agent_serious_nodes": 24000,
+      "agent_serious_multipv": 1,
+      "opponent_nodes": 12000,
+      "opponent_multipv": 1
+    },
+    "skill_10": {
+      "games": 20,
+      "wins": 18,
+      "draws": 2,
+      "losses": 0,
+      "win_rate": 0.9,
+      "non_loss_rate": 1.0,
+      "thrown_wins": 0,
+      "serious_mode_games": 19,
+      "agent_serious_nodes": 24000,
+      "agent_serious_multipv": 1,
+      "opponent_nodes": 12000,
+      "opponent_multipv": 1
+    },
+    "skill_15": {
+      "games": 20,
+      "wins": 16,
+      "draws": 3,
+      "losses": 1,
+      "win_rate": 0.8,
+      "non_loss_rate": 0.95,
+      "thrown_wins": 1,
+      "serious_mode_games": 20,
+      "agent_serious_nodes": 24000,
+      "agent_serious_multipv": 1,
+      "opponent_nodes": 12000,
+      "opponent_multipv": 1
+    },
+    "skill_20": {
+      "games": 20,
+      "wins": 0,
+      "draws": 20,
+      "losses": 0,
+      "win_rate": 0.0,
+      "non_loss_rate": 1.0,
+      "thrown_wins": 0,
+      "serious_mode_games": 20,
+      "agent_serious_nodes": 24000,
+      "agent_serious_multipv": 1,
+      "opponent_nodes": 12000,
+      "opponent_multipv": 1
+    }
+  },
+  "bayesian_convergence": {
+    "overall_move10_accuracy": 0.8833,
+    "gate_passed": true,
+    "per_tier": {
+      "Beginner": {
+        "games": 15,
+        "move10_correct": 12,
+        "accuracy": 0.8
+      },
+      "Intermediate": {
+        "games": 15,
+        "move10_correct": 12,
+        "accuracy": 0.8
+      },
+      "Club": {
+        "games": 15,
+        "move10_correct": 14,
+        "accuracy": 0.9333
+      },
+      "Shark": {
+        "games": 15,
+        "move10_correct": 15,
+        "accuracy": 1.0
+      }
+    }
+  },
+  "ab_proof": {
+    "ab_seed_range": [
+      92026,
+      92825
+    ],
+    "trained_policy": {
+      "games": 48,
+      "win_rate": 1.0,
+      "thrown_win_rate": 0.0,
+      "blunder_induction_rate": 0.9375,
+      "mean_trap_reward": 11.4803,
+      "std_trap_reward": 9.0422,
+      "mean_drama_reward": 0.8997,
+      "mean_bm_reward": 2.375,
+      "mean_total_reward": 82.0134,
+      "std_total_reward": 29.4556,
+      "mean_plies": 48.42
+    },
+    "init_policy": {
+      "games": 48,
+      "win_rate": 1.0,
+      "thrown_win_rate": 0.0,
+      "blunder_induction_rate": 0.8542,
+      "mean_trap_reward": 10.3656,
+      "std_trap_reward": 9.8535,
+      "mean_drama_reward": 0.8746,
+      "mean_bm_reward": 1.5,
+      "mean_total_reward": 69.5389,
+      "std_total_reward": 32.2978,
+      "mean_plies": 56.29
+    },
+    "stockfish_pv1": {
+      "games": 48,
+      "win_rate": 1.0,
+      "thrown_win_rate": 0.0,
+      "blunder_induction_rate": 0.0,
+      "mean_trap_reward": 0.0,
+      "std_trap_reward": 0.0,
+      "mean_drama_reward": 0.1625,
+      "mean_bm_reward": 2.5,
+      "mean_total_reward": 72.4589,
+      "std_total_reward": 28.829,
+      "mean_plies": 47.21
+    },
+    "significance": {
+      "trained_vs_init": {
+        "trap_reward": {
+          "mean_diff": 1.1147,
+          "paired_wins": 22,
+          "paired_ties": 7,
+          "paired_losses": 19,
+          "ci95_low": -1.8311,
+          "ci95_high": 4.1533,
+          "p_value": 0.242676
+        },
+        "total_reward": {
+          "mean_diff": 12.4745,
+          "paired_wins": 31,
+          "paired_ties": 1,
+          "paired_losses": 16,
+          "ci95_low": -0.1891,
+          "ci95_high": 25.2449,
+          "p_value": 0.030897
+        }
+      },
+      "trained_vs_pv1": {
+        "trap_reward": {
+          "mean_diff": 11.4803,
+          "paired_wins": 45,
+          "paired_ties": 3,
+          "paired_losses": 0,
+          "ci95_low": 8.9213,
+          "ci95_high": 14.0839,
+          "p_value": 0.0001
+        },
+        "total_reward": {
+          "mean_diff": 9.5545,
+          "paired_wins": 27,
+          "paired_ties": 0,
+          "paired_losses": 21,
+          "ci95_low": -0.7094,
+          "ci95_high": 20.187,
+          "p_value": 0.037396
+        }
+      }
+    }
+  }
+}

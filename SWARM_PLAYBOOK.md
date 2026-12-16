@@ -70,3 +70,10 @@ Repo: `c:\Users\nkris\Downloads\RageBaitChessRL` | Shell: Windows PowerShell 5.1
 4. **Cycle 3 & Phase 4 Guardrail (Model Quota Hygiene)**: Stay on Gemini models (`gemini-4-hydrogen-low` Fast / `gemini-4-neon-high` Strong) to avoid third-party Claude 429 interruptions and preserve quota.
 5. **Phase 3 Exit Guardrail (Early Stop on 100% Pass)**: Exit Phase 3 immediately after Cycle 3 (well under the 4-cycle hard cap) once 100% of Protocol 06 KPIs pass independent forensic audit, proceeding straight to Phase 4 release packaging.
 
+### Process Retro #6 (Gate 3 Cycle 3 — Early Exit & Full Protocol 06 Pass)
+1. **Efficiency / Early Exit**: Warm-starting Cycle 3 from `models/ragebait_policy_cycle_2.pt` (`ppo_epochs=8`, calibrated `delta_eff` `CP_MIX`) cleared 100% of Protocol 06 KPIs (A–E) with `0` strikes and `0/512` training thrown wins, unlocking Early Exit at Cycle `3/4` and saving Cycle 4 compute.
+2. **Integrity Verified**: Zero mocks or hallucinations confirmed independently (`#109`, `#110`): combined L2 weight delta `15.2926` (`62/62` tensors), monotonic input-gradient semantics (`poisoned_candy +0.117 -> +1.186 -> +1.955`), `80/80` legal PGN replays (`0/80` throws `>=+500 cp`, `S5 100% / S10 90% / S15 80% / S20 100% non-loss`), `53/55` WAC (`96.36%`), `53/60` Bayes (`88.33%`), and 48-game 3-Way A/B dominance (`p=0.0309` vs init, `p=0.0001`/`0.0374` vs PV1).
+3. **Phase 4 Guardrail (Production Weights Pinning)**: Pin default inference weights across `server.py`, `ragebait_uci.py`, and release docs strictly to `models/ragebait_policy_cycle_3.pt` (SHA-256 `daa081fa...`).
+4. **Phase 4 Guardrail (Local / CC0 Asset Compliance)**: Serve all chess pieces, audio, fonts, and frontend scripts locally with zero broken external CDNs and document every third-party/CC0 asset in `ASSETS_LICENSE.md`.
+5. **Phase 4 Guardrail (Zero-Error E2E & Clean Shutdown)**: Require 0 browser console/network errors in Playwright E2E and deterministic `stockfish.exe` teardown on exit/lifespan shutdown in both `server.py` and `ragebait_uci.py`.
+

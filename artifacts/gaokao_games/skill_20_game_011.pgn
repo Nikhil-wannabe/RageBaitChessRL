@@ -5,21 +5,27 @@
 [White "stockfish_skill:Shark"]
 [Black "RageBaitAgent"]
 [Result "1/2-1/2"]
-[Termination "Insufficient Material"]
-[MaxAgentEvalCp "4.0"]
+[Termination "Threefold Repetition"]
+[MaxAgentEvalCp "0.0"]
 [ThrownWin "False"]
 [SeriousMode "True"]
 [BlundersInduced "0"]
 [TrapsSprung "0"]
 [IllegalMoves "0"]
 [StockfishSkill "20"]
-[AgentWeights "models\ragebait_policy_cycle_2.pt"]
+[AgentWeights "models\ragebait_policy_cycle_3.pt"]
 
-1. d4 Nf6 2. c4 e6 3. Nf3 d5 4. Nc3 c5 5. Bg5 dxc4 6. d5 Be7 7. e4 exd5 8. exd5
-O-O 9. Bxc4 h6 10. Bf4 Bd6 11. Bxd6 Qxd6 12. O-O a6 13. a4 Bg4 14. h3 Bh5 15.
-g4 Qf4 16. Be2 Bg6 17. a5 Nbd7 18. Ra4 Qb8 19. Nh4 Bh7 20. Qd2 Rd8 21. Rd1 b5
-22. axb6 Nxb6 23. Rxa6 Rxa6 24. Bxa6 Nfxd5 25. Bf1 c4 26. Nf5 Bxf5 27. gxf5 Rd7
-28. Qe2 Nf6 29. Rxd7 Nbxd7 30. Qxc4 Qxb2 31. Ne4 Nxe4 32. Qxe4 Qd2 33. Bc4 Nf6
-34. Qe3 Qxe3 35. fxe3 Kf8 36. Kh2 Ne4 37. Bd3 Nc5 38. Bc4 Ke7 39. Kg3 g5 40.
-Kg4 Kf6 41. Kh5 Ne4 42. Kxh6 Nd6 43. Bd3 Nxf5+ 44. Bxf5 Kxf5 45. Kh5 f6 46. Kh6
-g4 47. hxg4+ Kxg4 48. Kg6 Kf3 49. Kxf6 Kxe3 1/2-1/2
+1. d4 Nf6 2. c4 e6 3. Nf3 d5 4. g3 dxc4 5. Bg2 Bb4+ 6. Bd2 a5 7. Qc2 Bxd2+ 8.
+Qxd2 Ne4 9. Qc2 Nd6 10. Nbd2 b5 11. a4 Nc6 12. axb5 Nb4 13. Qc1 Bb7 14. O-O Bd5
+15. Ne5 Nxb5 16. e3 Bxg2 17. Kxg2 Qd5+ 18. Kg1 Nd6 19. Nexc4 O-O 20. Ra4 h6 21.
+Qc3 Nxc4 22. Qxc4 Rfb8 23. Rc1 Qxc4 24. Nxc4 Nd3 25. Rc2 Rb5 26. Ra3 Nb4 27.
+Rc1 Kf8 28. Kg2 Nc6 29. h4 Ra7 30. b3 e5 31. Nd2 Nb4 32. Nf3 exd4 33. Nxd4 Re5
+34. Ra4 c5 35. Nb5 Ra6 36. Rd1 Rd5 37. Rxd5 Nxd5 38. Rc4 Rc6 39. Ra4 Ra6 40.
+Rc4 Rc6 41. Rc1 g6 42. h5 gxh5 43. Ra1 Rb6 44. Rxa5 Nf6 45. Nc3 Rxb3 46. Rxc5
+Kg7 47. Ne2 Rb2 48. Kf1 Rb1+ 49. Nc1 Ng4 50. Rc2 Rb5 51. Nd3 Ne5 52. Nf4 Ng6
+53. Rc6 Re5 54. Rd6 Ra5 55. Kg2 Nxf4+ 56. gxf4 Ra1 57. Rd2 Kg6 58. Rc2 h4 59.
+Kh3 Rh1+ 60. Kg2 Ra1 61. Rc4 f5 62. Rc5 Re1 63. Rc6+ Kg7 64. Ra6 Rc1 65. Ra2
+Re1 66. Ra5 Kf6 67. Ra2 Kg7 68. Ra3 Kf6 69. Kh3 Rh1+ 70. Kg2 Re1 71. Ra5 Rc1
+72. Ra6+ Kg7 73. Ra7+ Kf6 74. Kh2 Re1 75. Ra6+ Kg7 76. Ra7+ Kf6 77. Kg2 Kg6 78.
+Ra8 Kg7 79. Ra7+ Kf6 80. Ra3 Kg6 81. Ra6+ Kg7 82. Ra7+ Kf6 83. Ra3 Kg6 84. Ra6+
+Kg7 1/2-1/2

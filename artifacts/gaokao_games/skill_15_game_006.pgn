@@ -13,19 +13,16 @@
 [TrapsSprung "0"]
 [IllegalMoves "0"]
 [StockfishSkill "15"]
-[AgentWeights "models\ragebait_policy_cycle_2.pt"]
+[AgentWeights "models\ragebait_policy_cycle_3.pt"]
 
-1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Bf5 5. Ng3 Bg6 6. Nf3 Nd7 7. h4 h5 8. Bd3
-Bxd3 9. Qxd3 g6 10. O-O Bg7 11. Qa3 Ngf6 12. Re1 O-O 13. Qxe7 Qc7 14. Ne4 Rac8
-15. Bg5 Nxe4 16. Rxe4 Nb6 17. Qa3 c5 18. Be7 Nc4 19. Qxc5 Rfe8 20. Qxc7 Rxc7
-21. Rae1 Nxb2 22. Ba3 Rxe4 23. Rxe4 Rxc2 24. Re8+ Kh7 25. Ng5+ Kh6 26. Nxf7+
-Kh7 27. Ng5+ Kh6 28. Bf8 Bxf8 29. Rxf8 Kg7 30. Ne6+ Kh7 31. Ng5+ Kg7 32. Rf7+
-Kg8 33. d5 Nd3 34. Rxb7 Rc1+ 35. Kh2 Nxf2 36. Rb8+ Kg7 37. Ne6+ Kh7 38. Rb7+
-Kg8 39. Kg3 Rc2 40. Rb8+ Kh7 41. Rb7+ Kg8 42. Rg7+ Kh8 43. Rxa7 Rd2 44. Ra8+
-Kh7 45. Ng5+ Kg7 46. d6 Ng4 47. Ra7+ Kg8 48. Ra8+ Kg7 49. Ne4 Rd5 50. a4 Rd4
-51. Ra7+ Kf8 52. d7 Rd3+ 53. Kf4 Ke7 54. Nc5 Rd5 55. Ra8 Rd4+ 56. Kg5 Rd5+ 57.
-Kxg6 Ne5+ 58. Kh7 Nxd7 59. Nxd7 Rxd7 60. a5 Kf6+ 61. Kh6 Kf5 62. Rg8 Kf4 63.
-Rg7 Rd3 64. Kxh5 Rd8 65. g3+ Kf3 66. a6 Rd5+ 67. Kh6 Rd1 68. a7 Rd6+ 69. Kh7
-Rd8 70. Rb7 Kg4 71. Rg7+ Kf3 72. h5 Ke3 73. Re7+ Kd4 74. h6 Kc3 75. g4 Kb3 76.
-Kg7 Kb2 77. h7 Kc3 78. h8=R Rxh8 79. Rc7+ Kd4 80. Rd7+ Kc3 81. Kxh8 Kc2 82.
-a8=Q Kb2 83. Qc8 Ka2 84. Rb7 Ka3 85. Qa8# 1-0
+1. e4 c6 2. d4 d6 3. Nf3 Nf6 4. Nc3 g6 5. a4 Bg7 6. h3 O-O 7. a5 b5 8. axb6
+Qxb6 9. Bd3 Ba6 10. Na4 Qc7 11. e5 dxe5 12. Bxa6 e4 13. Nc5 exf3 14. Qxf3 Nd5
+15. c3 Nxa6 16. Nxa6 Qb6 17. O-O Rfe8 18. Nc5 a5 19. Re1 Ra7 20. Nd3 Rea8 21.
+h4 a4 22. h5 Qb8 23. Ra3 Qb6 24. h6 Bf6 25. g4 Qb5 26. Kg2 e6 27. Bd2 Bd8 28.
+Rb1 Nb6 29. Ne5 f6 30. Qxc6 Qd5+ 31. Qxd5 exd5 32. Nc6 Rb7 33. Bc1 Rc7 34. Nxd8
+Rxd8 35. b3 axb3 36. Ra6 Nc4 37. Rxb3 Kf7 38. Rb5 g5 39. f4 Rd6 40. Rc5 Rxa6
+41. Rxc7+ Kg8 42. Rc8+ Kf7 43. fxg5 fxg5 44. Rc5 Kg6 45. Rxd5 Ra5 46. Rxa5 Nxa5
+47. Kf3 Kxh6 48. Ke4 Kg6 49. Kd5 h6 50. c4 Kf7 51. c5 Ke8 52. Bd2 Nb3 53. Be3
+Kd7 54. Ke4 Kc7 55. d5 Kc8 56. Kd3 Kd7 57. Kc4 h5 58. gxh5 Nd2+ 59. Bxd2 g4 60.
+h6 Ke7 61. h7 Kf7 62. h8=Q g3 63. c6 g2 64. Be3 g1=Q 65. Bxg1 Kg6 66. c7 Kf7
+67. c8=Q Kg6 68. Qe6+ Kg5 69. Be3# 1-0

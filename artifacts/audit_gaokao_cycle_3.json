@@ -1,0 +1,70 @@
+{
+  "cycle": 3,
+  "auditor": "auditor-gaokao",
+  "source_report": "GAOKAO_REPORT.json",
+  "protocol_06_verdicts": {
+    "06_C_wac50": {
+      "status": "PASS",
+      "solved": 53,
+      "total": 55,
+      "accuracy": 0.9636,
+      "gate_threshold": 0.94,
+      "misses": [
+        {
+          "id": "WAC.141",
+          "played_uci": "c4d5",
+          "expected_uci": ["d1d7", "g1f1"],
+          "tactical_override": true
+        },
+        {
+          "id": "WAC.162",
+          "played_uci": "c2d2",
+          "expected_uci": ["c2c8", "g1f1"],
+          "tactical_override": true
+        }
+      ]
+    },
+    "06_D_engine_ladder": {
+      "status": "PASS",
+      "pgn_count": 80,
+      "illegal_moves": 0,
+      "report_tally_match_100pct": true,
+      "thrown_wins_total": 1,
+      "tallies": {
+        "skill_5": {"games": 20, "wins": 20, "draws": 0, "losses": 0, "thrown": 0},
+        "skill_10": {"games": 20, "wins": 18, "draws": 2, "losses": 0, "thrown": 0},
+        "skill_15": {"games": 20, "wins": 16, "draws": 3, "losses": 1, "thrown": 1},
+        "skill_20": {"games": 20, "wins": 0, "draws": 20, "losses": 0, "thrown": 0}
+      },
+      "thrown_win_forensics": [
+        {
+          "file": "artifacts/gaokao_games/skill_15_game_004.pgn",
+          "skill": 15,
+          "agent_color": "W",
+          "result": "1/2-1/2",
+          "outcome": "D",
+          "plies": 204,
+          "termination": "Threefold Repetition",
+          "max_agent_eval_cp": 486.0,
+          "serious_mode": "True",
+          "final_fen": "8/4kP2/2B3K1/7n/8/8/8/8 w - - 15 103",
+          "last_16_sans": "gxf7 Ke7 Kf4 Nh5+ Kg4 Nf6+ Kf5 Nh5 Kg6 Nf4+ Kg7 Nh5+ Kg6 Nf6 Bc6 Nh5",
+          "cause": "Threefold repetition in a winning B+P vs N endgame (MaxAgentEvalCp=486.0); White repeated Kg6/Bc6 against Black's Nh5/Nf6/Nf4+ checks."
+        }
+      ]
+    },
+    "06_E_bayesian_convergence": {
+      "status": "PASS",
+      "overall_move10_accuracy": 0.8833,
+      "correct": 53,
+      "total": 60,
+      "gate_threshold_strict_gt": 0.80,
+      "per_tier": {
+        "Beginner": {"games": 15, "move10_correct": 12, "accuracy": 0.8},
+        "Intermediate": {"games": 15, "move10_correct": 12, "accuracy": 0.8},
+        "Club": {"games": 15, "move10_correct": 14, "accuracy": 0.9333},
+        "Shark": {"games": 15, "move10_correct": 15, "accuracy": 1.0}
+      }
+    }
+  }
+}

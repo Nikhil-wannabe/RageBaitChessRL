@@ -13,7 +13,7 @@
 [TrapsSprung "0"]
 [IllegalMoves "0"]
 [StockfishSkill "20"]
-[AgentWeights "models\ragebait_policy_cycle_2.pt"]
+[AgentWeights "models\ragebait_policy_cycle_3.pt"]
 
 1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. a3 Bb7 5. Nc3 d5 6. Qc2 Be7 7. Bf4 dxc4 8. e4
 b5 9. Nxb5 Bxe4 10. Qxc4 O-O 11. Be2 Nbd7 12. Bxc7 Qc8 13. O-O Bxf3 14. gxf3

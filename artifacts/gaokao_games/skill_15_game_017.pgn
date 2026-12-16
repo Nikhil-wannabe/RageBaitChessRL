@@ -13,20 +13,16 @@
 [TrapsSprung "0"]
 [IllegalMoves "0"]
 [StockfishSkill "15"]
-[AgentWeights "models\ragebait_policy_cycle_2.pt"]
+[AgentWeights "models\ragebait_policy_cycle_3.pt"]
 
-1. e4 d6 2. d4 e5 3. dxe5 dxe5 4. Bb5+ Nd7 5. Nf3 c6 6. Bd3 b6 7. Nbd2 a5 8.
-Nc4 Qc7 9. O-O Ngf6 10. b3 b5 11. Ne3 Bc5 12. Nf5 O-O 13. Qd2 Ne8 14. N3h4 Kh8
-15. Qg5 g6 16. Ng3 a4 17. a3 axb3 18. cxb3 Kg8 19. Bb2 f6 20. Qd2 Ba7 21. Bc2
-Rf7 22. Rfc1 Nf8 23. Nf3 Bg4 24. a4 Ne6 25. Bd1 Rd8 26. Qe1 Nf4 27. Rc2 Bxf3
-28. gxf3 Nd3 29. Qf1 Nxb2 30. Be2 bxa4 31. Rxb2 Bd4 32. Qc1 a3 33. Rxa3 Bxb2
-34. Qxb2 Kh8 35. h4 Ng7 36. Ra6 Qd6 37. b4 Nh5 38. Nxh5 gxh5 39. Ra1 Rb7 40.
-Qc3 Rg7+ 41. Kh2 Qd2 42. Qxd2 Rxd2 43. Bc4 Rxf2+ 44. Kh3 Rxf3+ 45. Kh2 Re7 46.
-Ra6 Rf2+ 47. Kh3 Kg7 48. Rxc6 Rb2 49. Bd5 Ra7 50. Rc3 Kf8 51. Rg3 Ra1 52. Rf3
-Ke7 53. Rd3 Rbb1 54. Bc6 Rxb4 55. Kg3 Rd4 56. Rc3 Rb1 57. Ba8 Rbd1 58. Kf2
-R1d2+ 59. Kg3 f5 60. exf5 Rg4+ 61. Kf3 Kf6 62. Rc8 Rd3+ 63. Kf2 Rxh4 64. Rf8+
-Ke7 65. Rh8 Rh2+ 66. Kg1 Rb2 67. Bg2 Kf6 68. Kh1 Rd1+ 69. Kh2 Rdd2 70. Rg8 Rdc2
-71. Rg3 Rb8 72. Rh3 Rb5 73. Kg3 Rb4 74. Bf3 Rc3 75. Kf2 h4 76. Ke1 Rd4 77. Kf2
-Rf4 78. Kf1 e4 79. Kf2 Rb3 80. Ke1 exf3 81. Kd2 f2 82. Rxb3 f1=Q 83. Rb6+ Kxf5
-84. Rb3 Qf2+ 85. Kd1 Qf1+ 86. Kd2 Qg2+ 87. Ke3 Qe4+ 88. Kd2 Rf2+ 89. Kc3 Rc2#
-0-1
+1. e4 d6 2. d4 e5 3. dxe5 dxe5 4. Qxd8+ Kxd8 5. Be3 Nf6 6. Nf3 Bb4+ 7. Nbd2 Ng4
+8. Bg5+ f6 9. Bh4 Ke8 10. a3 Be7 11. h3 Nh6 12. O-O-O Nf7 13. Bg3 Be6 14. Ne1
+Nd7 15. Nd3 Nc5 16. f4 Rd8 17. f5 Bd7 18. Bf2 Nxd3+ 19. cxd3 b6 20. Kb1 Bb5 21.
+Nf3 Nd6 22. Re1 c5 23. Nd2 g6 24. Nc4 gxf5 25. Nxd6+ Rxd6 26. Kc2 h5 27. exf5
+Ba4+ 28. b3 Bd7 29. g3 Bxf5 30. Be2 Bg6 31. g4 e4 32. Bd1 hxg4 33. hxg4 Rxh1
+34. Rxh1 c4 35. bxc4 Rxd3 36. Be2 Rxa3 37. Rh8+ Kf7 38. Kb2 e3 39. Be1 Bd3 40.
+Bd1 Bc5 41. Bb3 a5 42. Rd8 Be4 43. Rc8 a4 44. Bc2 Bxc2 45. Kxc2 Ra1 46. Rc7+
+Ke8 47. Rc8+ Kd7 48. Bc3 Ra2+ 49. Kb1 Ra3 50. Rxc5 bxc5 51. Bxf6 e2 52. Bh4 Rh3
+53. Bf2 Rh2 54. Bg3 Rg2 55. Bh4 Rxg4 56. Bf2 Rg2 57. Bh4 e1=Q+ 58. Bxe1 Rg1 59.
+Kc2 Rxe1 60. Kd2 Re4 61. Kd3 Re6 62. Kc2 Rb6 63. Kd1 a3 64. Kd2 a2 65. Kc3
+a1=Q+ 66. Kd3 Rf6 67. Kd2 Rf2+ 68. Kd3 Qd4# 0-1

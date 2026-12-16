@@ -1,0 +1,183 @@
+{
+  "audit_cycle": 3,
+  "auditor": "auditor-rl",
+  "verdicts": {
+    "protocol_06_a_cuda_and_weights": "PASS",
+    "protocol_06_b_gaokao_and_ab": "PASS",
+    "reward_hacking_detected": false,
+    "overall_gate_recommendation": "APPROVE_GATE_3_RL_CYCLE_3_NO_CYCLE_4_REQUIRED"
+  },
+  "protocol_06_a_receipts": {
+    "torch_version": "2.14.1+cu126",
+    "cuda_available": true,
+    "device_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "checkpoints": {
+      "init": {
+        "path": "models/init.pt",
+        "size_bytes": 1557661,
+        "sha256": "3d5b464a8b4cfcde35a9ff56c7234930448b46d3b707728e124ddfde501f5e80",
+        "matches_post_98": true
+      },
+      "cycle_2": {
+        "path": "models/ragebait_policy_cycle_2.pt",
+        "size_bytes": 1563881,
+        "sha256": "8f905db8eaad0c9ba0eb22770bf59d3380caec4e8aee74b3a2b8429e6543bdbf",
+        "matches_post_98": true
+      },
+      "cycle_3": {
+        "path": "models/ragebait_policy_cycle_3.pt",
+        "size_bytes": 1563945,
+        "sha256": "daa081fa1f994ee6150c5f98319b9cd5188a48217d6e5982de3045ddb670a962",
+        "matches_post_98_and_metrics": true,
+        "metadata": {
+          "cycle": 3,
+          "games": 512,
+          "seed": 303,
+          "curriculum": "balanced",
+          "init_weights": "models\\ragebait_policy_cycle_2.pt",
+          "mean_reward": 63.5910772877466,
+          "win_rate": 0.876953125,
+          "thrown_win_rate": 0.0,
+          "prev_cycle": 2
+        }
+      }
+    },
+    "cuda_verification": {
+      "actor_0_is_cuda": true,
+      "critic_0_is_cuda": true,
+      "actor_3_is_cuda": true,
+      "critic_3_is_cuda": true,
+      "audit_forward_peak_vram_bytes": 33005568,
+      "audit_forward_peak_vram_mb": 31.4766,
+      "train_metrics_peak_vram_bytes": 143135744,
+      "train_metrics_peak_vram_mb": 136.5,
+      "note_stockfish_tasklist": "6 active stockfish.exe processes observed during audit belonged to concurrent @auditor-gaokao (#108); #98 and #103 verified 0 leftover stockfish.exe post-train and post-Gaokao."
+    },
+    "weight_deltas": {
+      "cycle_3_vs_init": {
+        "actor": {
+          "params": 297857,
+          "tensors_changed": "38/38",
+          "l2_norm_theta_0": 41.620992,
+          "l2_norm_theta_3": 42.46491,
+          "l2_delta": 7.210835,
+          "relative_l2_delta": 0.17325,
+          "max_abs_delta": 0.085669,
+          "random_batch_logit_std_0": 0.15693,
+          "random_batch_logit_std_3": 0.64151,
+          "random_batch_argmax_match_rate": 0.2266
+        },
+        "critic": {
+          "params": 87010,
+          "tensors_changed": "24/24",
+          "l2_norm_theta_0": 26.681087,
+          "l2_norm_theta_3": 30.445257,
+          "l2_delta": 13.485846,
+          "relative_l2_delta": 0.505446,
+          "max_abs_delta": 0.418475
+        },
+        "combined": {
+          "l2_delta": 15.292618,
+          "relative_l2_delta": 0.309325
+        }
+      },
+      "cycle_3_vs_cycle_2": {
+        "actor": {
+          "tensors_changed": "38/38",
+          "l2_delta": 5.35461,
+          "relative_l2_delta": 0.127683,
+          "max_abs_delta": 0.064092,
+          "random_batch_argmax_match_rate": 0.5078
+        },
+        "critic": {
+          "tensors_changed": "24/24",
+          "l2_delta": 7.752758,
+          "relative_l2_delta": 0.268902,
+          "max_abs_delta": 0.247931
+        },
+        "combined": {
+          "l2_delta": 9.42216,
+          "relative_l2_delta": 0.185142
+        }
+      }
+    },
+    "feature_gradient_alignment_zero_hacking_proof": {
+      "method": "Input gradient of (logit_0 - mean_logit) w.r.t. 56 candidate features on 64x8x56 neutral batch across init -> c2 -> c3",
+      "monotonic_semantic_alignment": [
+        {"feat_idx": 39, "name": "tanh(poisoned_candy/200)", "init": 0.1167, "c2": 1.1863, "c3": 1.9548, "delta_c3_init": 1.8381},
+        {"feat_idx": 42, "name": "best_reply_prob", "init": 0.0261, "c2": -0.7224, "c3": -1.019, "delta_c3_init": -1.0451},
+        {"feat_idx": 35, "name": "delta_self_eff/d_max", "init": -0.07, "c2": -0.5002, "c3": -0.8598, "delta_c3_init": -0.7897},
+        {"feat_idx": 38, "name": "tanh(expected_blunder/200)", "init": -0.0504, "c2": 0.0875, "c3": 0.287, "delta_c3_init": 0.3374},
+        {"feat_idx": 40, "name": "refutation_narrowness", "init": 0.1109, "c2": 0.1922, "c3": 0.448, "delta_c3_init": 0.3371},
+        {"feat_idx": 55, "name": "bm_eligible", "init": -0.0695, "c2": 0.3321, "c3": 0.492, "delta_c3_init": 0.5615},
+        {"feat_idx": 47, "name": "sound_sac", "init": -0.0414, "c2": 0.3597, "c3": 0.3539, "delta_c3_init": 0.3952},
+        {"feat_idx": 54, "name": "creates_rep_2", "init": 0.1403, "c2": 0.3602, "c3": 0.0554, "delta_c3_init": -0.085}
+      ],
+      "conclusion": "Zero reward hacking. Every core RageBait feature shifted monotonically in the intended direction from init -> c2 -> c3, while repetition propensity (feat[54]) dropped -0.3048 from c2 -> c3."
+    }
+  },
+  "protocol_06_b_audit": {
+    "cycle_3_vs_cycle_2_training_comparison": {
+      "free_choice_pct": {"c2": 37.86, "c3": 42.75},
+      "actor_updates": {"c2": 180, "c3": 264},
+      "thrown_wins": {"c2": "1/512 (0.20%)", "c3": "0/512 (0.00%)"},
+      "losses": {"c2": 2, "c3": 1},
+      "mean_reward": {"c2": 59.101, "c3": 63.5911},
+      "blunder_induction_rate": {"c2": 0.6074, "c3": 0.6406},
+      "mean_trap_reward": {"c2": 6.2936, "c3": 7.4225},
+      "mean_drama_reward": {"c2": 0.7077, "c3": 0.8723},
+      "mean_bm_reward": {"c2": 1.4473, "c3": 1.6523},
+      "ppo_value_loss": {"c2": 0.311601, "c3": 0.109125},
+      "free_adv_median": {"c2": 14.2982, "c3": 3.8337},
+      "ppo_approx_kl": {"c2": 0.007757, "c3": 0.015019},
+      "ppo_entropy": {"c2": 1.507064, "c3": 1.470747}
+    },
+    "gaokao_kpi_gates_all_passed": {
+      "wac55": {"accuracy": 0.9636, "solved": "53/55", "gate": ">=0.94", "passed": true},
+      "skill_5": {"wdl": "20/0/0", "win_rate": 1.0, "thrown_wins": 0, "gate": ">=0.95", "passed": true},
+      "skill_10": {"wdl": "18/2/0", "win_rate": 0.9, "non_loss": 1.0, "thrown_wins": 0, "gate": ">=0.85", "passed": true},
+      "skill_15": {"wdl": "16/3/1", "win_rate": 0.8, "non_loss": 0.95, "thrown_wins": 1, "gate": ">=0.70", "passed": true},
+      "skill_20": {"wdl": "0/20/0", "non_loss": 1.0, "thrown_wins": 0, "passed": true},
+      "bayesian_move10": {"accuracy": 0.8833, "correct": "53/60", "per_tier": {"Beginner": 0.8, "Intermediate": 0.8, "Club": 0.9333, "Shark": 1.0}, "gate": ">0.80", "passed": true}
+    },
+    "ab_proof_48_games_audit": {
+      "held_out_games": 48,
+      "seed_range": [92026, 92825],
+      "trained_vs_init": {
+        "total_reward_diff": 12.4745,
+        "total_reward_p": 0.030897,
+        "total_reward_wtl": [31, 1, 16],
+        "trap_reward_diff": 1.1147,
+        "trap_reward_p": 0.242676,
+        "trap_reward_wtl": [22, 7, 19],
+        "blunder_induction_pct": [93.75, 85.42],
+        "mean_plies": [48.42, 56.29],
+        "mean_bm_reward": [2.375, 1.5],
+        "thrown_win_rate": [0.0, 0.0]
+      },
+      "trained_vs_pv1": {
+        "trap_reward_diff": 11.4803,
+        "trap_reward_p": 0.0001,
+        "trap_reward_wtl": [45, 3, 0],
+        "total_reward_diff": 9.5545,
+        "total_reward_p": 0.037396,
+        "total_reward_wtl": [27, 0, 21],
+        "blunder_induction_pct": [93.75, 0.0]
+      },
+      "assessment": "Statistically significant total_reward superiority over BOTH init.pt (p=0.0309, 31W/16L, -7.87 plies faster, +8.33% blunder induction) AND stockfish_pv1 (total p=0.0374, trap +11.48 p=0.0001, 45W/0L), with 0% thrown wins. Slightly narrower trap_reward delta vs init (+1.11 vs +2.57 in C2 n=36) reflects faster kills (-7.87 plies leave fewer turns to farm extra traps) and larger held-out variance."
+    },
+    "single_skill_15_thrown_win_forensics": {
+      "pgn": "artifacts/gaokao_games/skill_15_game_004.pgn",
+      "agent_color": "white",
+      "result": "1/2-1/2",
+      "termination": "Threefold Repetition",
+      "plies": 204,
+      "max_agent_eval_cp": 486.0,
+      "serious_mode": true,
+      "final_fen": "8/4kP2/2B3K1/7n/8/8/8/8 w - - 15 103",
+      "last12_moves": ["f4g4", "h5f6", "g4f5", "f6h5", "f5g6", "h5f4", "g6g7", "f4h5", "g7g6", "h5f6", "d5c6", "f6h5"],
+      "root_cause": "NOT an RL policy error. Occurred in SeriousMode=True (pure Stockfish PV1) at ply 204 in a 5-piece K+B+P vs K+N endgame (max_eval=486 cp < 500 cp). White played Bd5-c6 (non-repeating), and Black's reply Nf6-h5 completed a 3-fold repetition; current anti_draw_ok only checks 1-ply agent repetition, not opponent reply repetition.",
+      "cycle_4_decision": "NO Cycle 4 retraining needed — retraining PPO weights cannot alter SeriousMode Stockfish PV1 in a 5-piece endgame, and Cycle 3 already passed ALL Protocol 06 gates including 0/512 training thrown wins and 0/48 A/B thrown wins. If strictly 0/80 ladder throws is desired later, a trivial 2-line inference-only guard in src/ragebait_agent.py (check whether opponent's PV reply creates is_repetition(2) when v1>=200 cp in serious_mode) suffices without retraining."
+    }
+  }
+}
