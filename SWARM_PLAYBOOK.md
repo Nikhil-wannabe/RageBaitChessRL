@@ -49,3 +49,10 @@ Repo: `c:\Users\nkris\Downloads\RageBaitChessRL` | Shell: Windows PowerShell 5.1
 4. **Phase 2 Guardrail (Separation of Duties)**: `prog-rl-policy` has ZERO write access to `scripts/gaokao.py`, `scripts/wac50.json`, or any auditor/verifier scripts; independent critics and auditors gate Phase 2.
 5. **Phase 2 Guardrail (FIDE Legality Replay)**: Every opening/probe/trap UCI line in `src/probe_book.py` (and every simulated/evaluated game) MUST pass `chess.Board().push_uci()` verification with zero `IllegalMoveError`.
 
+### Process Retro #3 (Gate 2 — Policy Brain, Arena & Gaokao Harness)
+1. **Execution / Friction**: Zero wasted retries or strikes across all 3 parallel builders (`prog-probe-banter`, `prog-rl-policy`, `prog-arena`); QC caught and fixed `src/types.py` stdlib shadowing during direct `python src/*.py` CLI invocation via `sys.path[0]` root replacement.
+2. **Integrity Verified**: Zero mocks or hallucinations (`25/25` full pytest PASS in `10.76s`; `24/24` probe lines / `150` plies legal; `55/55` WAC positions SF19 depth-16 verified; RTX 4050 CUDA `1.917 ms` fwd / `144 MB` peak VRAM; 20-game CUDA smoke run `14.22s`, `113.18 MB` VRAM, `0` thrown wins, mutated SHA-256).
+3. **Phase 3 Guardrail (Clean CLI Invocation)**: Invoke all training and evaluation entrypoints via `python -m src.train_rl` / `python scripts/gaokao.py` (with project root first on `sys.path`) so `src/types.py` never shadows Python stdlib `types`.
+4. **Phase 3 Guardrail (Zero-Zombie Stockfish Verification)**: After every RL training cycle and Gaokao run, assert `tasklist /FI "IMAGENAME eq stockfish.exe"` reports 0 leftover processes before closing a turn.
+5. **Phase 3 Guardrail (Hard 4-Cycle Cap & Forensic Audit)**: Enforce strict `<= 4` RL training cycles (`COST_LEDGER.md`), independent Protocol 06 forensic Gaokao + 3-way A/B audit after every cycle, and immediate checkpoint/tag (`gate-3-rl-cycle-N`).
+
