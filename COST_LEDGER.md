@@ -1,0 +1,23 @@
+# COST_LEDGER.md — RageBaitChessRL
+
+## Protocol 04: Cost & Token Controls
+- **Strong Reasoning ONLY**: `supervisor`, `architect`, `researcher-math`, `contrarian-math`, `prog-rl-policy`, `critic-code`, `auditor-rl`
+- **Fast/Light (`gemini-4-hydrogen-*`) MANDATORY**: All other agents
+- **Hard Ceilings**: Max 15 tool calls/worker without `@supervisor` extension; zero prose fluff; instant reaping after gate passes.
+
+## RL Training Cycle Counter
+- **Cycles Used**: `0 / 4` (HARD CAP: 4 RL Training Cycles in Phase 3)
+
+## Agent Spawn & Cost Ledger
+
+| Agent | Model Tier | Exact Model ID | Phase | Status | Retries / Strikes | Reap Timestamp |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `monitor` | Fast | `gemini-4-hydrogen-low` | Wave 0A | Active | 0 / 0 | — |
+| `supervisor` | Strong | `gemini-4-neon-xhigh` | Wave 0A | Active | 0 / 0 | — |
+| `budget-cfo` | Fast | `gemini-4-hydrogen-low` | Wave 0A | Active | 0 / 0 | — |
+| `researcher-data` | Fast | `gemini-4-hydrogen-medium` | Wave 0A | Reaped | 0 / 0 | 2026-12-16 12:15:44 |
+| `researcher-transcripts` | Fast | `gemini-4-hydrogen-medium` | Wave 0A | Reaped | 2 / 0 | 2026-12-16 12:15:44 |
+| `ops-automation` | Fast | `gemini-4-hydrogen-medium` | Wave 0A | Reaped | 0 / 0 | 2026-12-16 12:15:44 |
+| `researcher-math` | Strong | `gemini-4-neon-xhigh` | Wave 0B | Reaped | 1 / 0 | 2026-12-16 12:15:44 |
+| `contrarian-math` | Strong | `gemini-4-neon-xhigh` | Wave 0B | Reaped | 0 / 0 | 2026-12-16 12:15:44 |
+| `auditor-data` | Fast | `gemini-4-hydrogen-low` | Gate 0 | Reaped | 0 / 0 | 2026-12-16 12:15:44 |

@@ -1,0 +1,44 @@
+# SWARM_PLAYBOOK.md — RageBaitChessRL Governance
+
+Repo: `c:\Users\nkris\Downloads\RageBaitChessRL` | Shell: Windows PowerShell 5.1 (`;` not `&&`)
+
+## Mandatory Protocols (SOPs 01–09)
+
+1. **SOP-01 Zero-Trust Empirical Evidence & Anti-Mock**: All data, metrics, and pass claims must come from live runs/APIs with raw receipts (HTTP status, stdout, byte sizes, exit codes). Zero fabricated values or placeholders; Gate 0 greps `scripts/mine_*.py` for `mock|dummy|fake|synthetic|fallback`.
+2. **SOP-02 Hybrid RL (RTX 4050 6GB VRAM) & Draw-From-Winning Penalty**: Architecture, batch sizes, and buffers must stay safely within 6GB VRAM using hybrid search + RL policy. Enforce a `-1000` terminal penalty for drawing from a winning position to eliminate stalemate/repetition farming.
+3. **SOP-03 3-Strike Escalation & Separation of Duties**: Authors never self-approve gates; independent critics/auditors/verifiers gate every phase. Strikes: (1) targeted fix, (2) root-cause revision, (3) halt worker and escalate to `@supervisor`/`@coordinator` for re-architecture or model swap.
+4. **SOP-04 Cost & Token Controls**: Strong Reasoning (`gemini-4-neon-*`) ONLY for `supervisor`, `architect`, `researcher-math`, `contrarian-math`, `prog-rl-policy`, `critic-code`, `auditor-rl`; Fast/Light (`gemini-4-hydrogen-*`) mandatory for all others. Ceilings: max 15 tool calls/task unless `@supervisor` grants extension; zero prose fluff; reap workers immediately post-gate; hard cap of 4 RL Training Cycles in Phase 3.
+5. **SOP-05 100% Legal FIDE Chess & Board-Replay Gate**: Every mined game, trap/meme UCI line, RL rollout, and Gaokao game must pass move-by-move `python-chess` legality replay. Illegal-move memes (e.g., ICBM) are strictly banned.
+6. **SOP-06 Forensic ML & Chess Gaokao KPIs**: Audit every training cycle and release with reproducible forensic ML metrics (loss, entropy, grad norms, VRAM, latency) and Chess Gaokao tier benchmarks (Beginner/Intermediate/Club/Shark) archived as legal PGNs in `artifacts/gaokao_games/`.
+7. **SOP-07 On-Demand Micro-Research**: Resolve blockers, API quirks, or domain edge cases via tight, empirical micro-research with verifiable receipts before coding workarounds.
+8. **SOP-08 Meta-Process Retro**: After each Gate (0–4), `@supervisor` logs concise failure-mode fixes and workflow improvements under `## Process Retros` before unlocking the next phase.
+9. **SOP-09 Git Checkpoints & 5h Hibernation**: `@supervisor` creates verified gate commits and tags (`gate-0-research`, `gate-1-env`, `gate-2-brain`, `gate-3-rl-cycle-N`, `gate-4-release`). `@budget-cfo` maintains `SWARM_CHECKPOINT.md` and `COST_LEDGER.md` for `scripts/nudge-swarm.ps1` (305m default) resume across quota windows until `RELEASE_COMPLETE`.
+
+## Strict File Ownership Boundaries
+
+| Owner | Exclusive Paths / Scope | Forbidden |
+|---|---|---|
+| `@supervisor` | `SWARM_PLAYBOOK.md`, `.gitignore`, git init/commits/tags (`gate-0-research`..`gate-4-release`) | `COST_LEDGER.md`, `SWARM_CHECKPOINT.md`, `scripts/*`, `data/*`, `research/*`, `src/*`, `tests/*` |
+| `@budget-cfo` | `COST_LEDGER.md`, `SWARM_CHECKPOINT.md` | `SWARM_PLAYBOOK.md`, `.gitignore`, git ops, `scripts/*`, `data/*`, `research/*` |
+| `@researcher-data` | `scripts/mine_chess_data.py`, `data/elo_tilt_stats.json`, `research/EMPIRICAL_TILT_STUDY.md` | All other paths |
+| `@researcher-transcripts` | `scripts/mine_transcripts.py`, `data/transcript_corpus.json`, `research/MEME_AND_FUN_TAXONOMY.md` | All other paths |
+| `@ops-automation` | `scripts/nudge-swarm.ps1`, `scripts/nudge-swarm.log` | All other paths |
+| Phase 0B–4 Workers | Explicitly scoped files assigned in each worker brief; zero shared-file edits | Any file outside brief ownership |
+
+## Gate Tag Registry
+
+- `gate-0-research` — Empirical mining, corpus/replay verification, math synthesis
+- `gate-1-env` — Legal FIDE chess env, Stockfish/engine harness, unit tests
+- `gate-2-brain` — Hybrid policy/value brain, 6GB VRAM & legality verification
+- `gate-3-rl-cycle-N` — Audited RL training cycles (`N` = 1..4 max) + Gaokao KPIs
+- `gate-4-release` — Final verification, web/demo packaging, `RELEASE_COMPLETE`
+
+## Process Retros
+
+### Process Retro #1 (Gate 0 — Research & Math Audit)
+1. **Waste / Friction**: `researcher-transcripts` incurred 2 retries/extensions from (a) parking silently before finishing `MEME_AND_FUN_TAXONOMY.md` and (b) overwriting 12 Run-1 YouTube transcripts with empty arrays when `/api/timedtext` hit HTTP 429.
+2. **Integrity Verified**: Zero mocks or fabricated data (`auditor-data` PASS: 0 forbidden grep hits, 108 live HTTP 200s, 10/10 PGN + 7/7 meme `python-chess` legal replays, 0 PS1 AST errors); `@contrarian-math` caught 7 P0 + 4 P1 spec flaws before a line of engine code was written.
+3. **Phase 1–4 Guardrail (Merge-Preserve)**: Every data/eval/artifact script MUST load-and-merge existing persisted JSON records and never clobber valid records with empty arrays on transient API/engine errors.
+4. **Phase 1–4 Guardrail (No Silent Park)**: Workers MUST emit `[done]` or `[blocked]` with raw receipts before ending a turn; zero silent parking that forces monitor nudges.
+5. **Phase 1–4 Guardrail (v2.0 Math & Compute Invariants)**: Phases 1–4 MUST enforce `RL_PSYCH_MATH.md` v2.0 `P0-1..P0-7` (Loss-From-Winning `-1200` < Draw `-1000`, decoupled Actor + Symlog Critic, MAD/IQR robust advantage clipping, node-budgeted Stockfish pools, clock-informativeness Bayesian gate, decoupled emergency clock).
+

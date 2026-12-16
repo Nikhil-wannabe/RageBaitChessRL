@@ -1,0 +1,79 @@
+{
+  "gate": "Gate 0",
+  "verdict": "PASS",
+  "auditor": "auditor-data",
+  "timestamp_utc": "2026-12-16T06:36:00Z",
+  "checks": {
+    "1_zero_mock_grep": {
+      "status": "PASS",
+      "pattern": "mock|dummy|fake|synthetic|fallback",
+      "case_insensitive": true,
+      "matches": {
+        "scripts/mine_chess_data.py": 0,
+        "scripts/mine_transcripts.py": 0
+      },
+      "total_matches": 0
+    },
+    "2_data_and_research_cross_check": {
+      "status": "PASS",
+      "elo_tilt_stats": {
+        "path": "data/elo_tilt_stats.json",
+        "bytes": 247922,
+        "http_200_counts": {
+          "lichess": 16,
+          "chesscom": 85,
+          "total": 101
+        },
+        "errors_and_retries_logged": 4,
+        "games_sampled_by_tier": {
+          "Beginner": 118,
+          "Intermediate": 131,
+          "Club": 150,
+          "Shark": 150,
+          "total": 549
+        },
+        "sample_pgns_count": 40,
+        "matches_empirical_tilt_study_md": true
+      },
+      "transcript_corpus": {
+        "path": "data/transcript_corpus.json",
+        "bytes": 157119,
+        "http_200_counts": {
+          "reddit_arctic_shift": 7
+        },
+        "youtube_videos": 12,
+        "youtube_transcripts": 0,
+        "youtube_error_log_count": 8,
+        "reddit_threads": 100,
+        "reddit_comments": 124,
+        "banter_bank_count": 156,
+        "banter_min_required": 150,
+        "verified_meme_lines_count": 7,
+        "icbm_or_illegal_meme_hits": 0,
+        "matches_meme_and_fun_taxonomy_md": true
+      },
+      "combined_http_200_total": 108
+    },
+    "3_python_chess_replay": {
+      "status": "PASS",
+      "pgn_sample_replay": {
+        "passed": 10,
+        "total": 10,
+        "errors": 0,
+        "seed": 42
+      },
+      "verified_meme_lines_replay": {
+        "passed": 7,
+        "total": 7,
+        "errors": 0
+      }
+    },
+    "4_powershell_nudge_swarm": {
+      "status": "PASS",
+      "script": "scripts/nudge-swarm.ps1",
+      "ast_errors": 0,
+      "log": "scripts/nudge-swarm.log",
+      "dry_run_receipt_verified": true
+    }
+  }
+}

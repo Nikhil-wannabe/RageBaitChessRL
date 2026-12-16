@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+venv/
+bin/stockfish.exe
+bin/*.zip
+*.tmp
+node_modules/

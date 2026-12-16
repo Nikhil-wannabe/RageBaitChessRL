@@ -1,0 +1,11 @@
+﻿[2026-12-16T06:12:45Z | 2026-12-16 11:42:45 +05:30] [INFO] Starting nudge-swarm.ps1 (IntervalMinutes=305, WindowTitlePattern='Antigravity', MaxCycles=1, DryRun=True).
+[2026-12-16T06:12:45Z | 2026-12-16 11:42:45 +05:30] [INFO] --- Cycle 1 started ---
+[2026-12-16T06:12:45Z | 2026-12-16 11:42:45 +05:30] [INFO] Checkpoint 'c:\Users\nkris\Downloads\RageBaitChessRL\SWARM_CHECKPOINT.md' inspected: RELEASE_COMPLETE not present.
+[2026-12-16T06:12:45Z | 2026-12-16 11:42:45 +05:30] [WARN] No visible window matched pattern 'Antigravity'.
+[2026-12-16T06:12:45Z | 2026-12-16 11:42:45 +05:30] [INFO] Reached MaxCycles (1). Exiting.
+[2026-12-16T06:12:45Z | 2026-12-16 11:42:45 +05:30] [INFO] nudge-swarm.ps1 shutting down (MaxCyclesReached) after 1 cycle(s).
+[2026-12-16T06:24:01Z | 2026-12-16 11:54:01 +05:30] [INFO] Starting nudge-swarm.ps1 (IntervalMinutes=305, WindowTitlePattern='Antigravity', MaxCycles=0, DryRun=False).
+[2026-12-16T06:24:01Z | 2026-12-16 11:54:01 +05:30] [INFO] --- Cycle 1 started ---
+[2026-12-16T06:24:01Z | 2026-12-16 11:54:01 +05:30] [INFO] Checkpoint 'c:\Users\nkris\Downloads\RageBaitChessRL\SWARM_CHECKPOINT.md' inspected: RELEASE_COMPLETE not present.
+[2026-12-16T06:24:01Z | 2026-12-16 11:54:01 +05:30] [WARN] No visible window matched pattern 'Antigravity'.
+[2026-12-16T06:24:01Z | 2026-12-16 11:54:01 +05:30] [INFO] Sleeping for 305 minute(s) (18300 s). Press Ctrl+C to stop.

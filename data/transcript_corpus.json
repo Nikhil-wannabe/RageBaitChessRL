@@ -1,0 +1,3917 @@
+{
+  "generated_at_utc": "2026-12-16T06:33:54.940022+00:00",
+  "http_receipts": {
+    "youtube_videos_count": 12,
+    "youtube_video_ids": [
+      "ye1p_x60Hlg",
+      "zIvZyadeaPI",
+      "JzGZHYTHqOo",
+      "08jEcWKzxWU",
+      "qc6FUfkjeqQ",
+      "qiL-dSg2POc",
+      "zhx9kyLbZ94",
+      "67sFtf8j8Ko",
+      "rE58lPy2gGk",
+      "wmdcRBonbVc",
+      "zVCst6vyV80",
+      "4L7lorjoDqU"
+    ],
+    "youtube_success_count": 0,
+    "youtube_transcript_ids": [],
+    "reddit_http_200_count": 7,
+    "reddit_total_posts": 100,
+    "reddit_total_comments": 124,
+    "reddit_requests": [
+      {
+        "url": "https://old.reddit.com/r/AnarchyChess/top.json?t=all&limit=25",
+        "http_status": 403,
+        "posts_collected": 0
+      },
+      {
+        "url": "https://old.reddit.com/r/chess/top.json?t=year&limit=25",
+        "http_status": 403,
+        "posts_collected": 0
+      },
+      {
+        "url": "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=AnarchyChess&before=2024-06-01&sort=desc&limit=25",
+        "http_status": 422,
+        "posts_collected": 0
+      },
+      {
+        "url": "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=chess&after=2024-05-01&before=2024-06-01&sort=desc&limit=25",
+        "http_status": 200,
+        "posts_collected": 25
+      },
+      {
+        "url": "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=chessbeginners&before=2024-06-01&sort=desc&limit=25",
+        "http_status": 422,
+        "posts_collected": 0
+      },
+      {
+        "url": "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=AnarchyChess&before=2023-06-01&sort=desc&limit=25",
+        "http_status": 200,
+        "posts_collected": 25
+      },
+      {
+        "url": "https://arctic-shift.photon-reddit.com/api/comments/search?subreddit=AnarchyChess&after=2024-05-01&before=2024-06-01&sort=desc&limit=25",
+        "http_status": 422,
+        "comments_collected": 0
+      },
+      {
+        "url": "https://arctic-shift.photon-reddit.com/api/comments/search?subreddit=AnarchyChess&after=2024-04-01&before=2024-05-01&sort=desc&limit=25",
+        "http_status": 200,
+        "comments_collected": 25
+      },
+      {
+        "url": "https://arctic-shift.photon-reddit.com/api/comments/search?subreddit=AnarchyChess&after=2024-03-01&before=2024-04-01&sort=desc&limit=25",
+        "http_status": 200,
+        "comments_collected": 25
+      },
+      {
+        "url": "https://arctic-shift.photon-reddit.com/api/comments/search?subreddit=chess&after=2024-05-01&before=2024-05-05&sort=desc&limit=25",
+        "http_status": 200,
+        "comments_collected": 25
+      },
+      {
+        "url": "https://arctic-shift.photon-reddit.com/api/comments/search?subreddit=chess&after=2024-05-06&before=2024-05-10&sort=desc&limit=25",
+        "http_status": 200,
+        "comments_collected": 24
+      },
+      {
+        "url": "https://arctic-shift.photon-reddit.com/api/comments/search?subreddit=chess&after=2024-05-11&before=2024-05-15&sort=desc&limit=25",
+        "http_status": 200,
+        "comments_collected": 25
+      }
+    ],
+    "error_log": [
+      "ye1p_x60Hlg (youtube-transcript-api): IpBlocked",
+      "zIvZyadeaPI (youtube-transcript-api): IpBlocked",
+      "YouTube timedtext IP rate-limit active (IpBlocked/429); halting caption probes",
+      "Reddit https://old.reddit.com/r/AnarchyChess/top.json?t=all&limit=25 returned HTTP 403",
+      "Reddit https://old.reddit.com/r/chess/top.json?t=year&limit=25 returned HTTP 403",
+      "ArcticShift https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=AnarchyChess&before=2024-06-01&sort=desc&limit=25 returned HTTP 422",
+      "ArcticShift https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=chessbeginners&before=2024-06-01&sort=desc&limit=25 returned HTTP 422",
+      "ArcticShift comments https://arctic-shift.photon-reddit.com/api/comments/search?subreddit=AnarchyChess&after=2024-05-01&before=2024-06-01&sort=desc&limit=25 returned HTTP 422"
+    ]
+  },
+  "youtube_videos": [
+    {
+      "video_id": "ye1p_x60Hlg",
+      "title": "SACRIFICE THE ROOOOOOOOKS!!!!!!!!",
+      "channel": "GothamChess",
+      "query_tag": "GothamChess",
+      "url": "https://www.youtube.com/watch?v=ye1p_x60Hlg",
+      "duration": 1403,
+      "view_count": 1123163,
+      "like_count": 46290,
+      "upload_date": "20231008",
+      "tags": [
+        "gothamchess",
+        "gothamchess london",
+        "gothamchess caro kann",
+        "gothamchess openings",
+        "gothamchess vienna"
+      ],
+      "chapters": [],
+      "description_excerpt": "➡️ Get My Chess Courses:  https://www.chessly.com/\n➡️ Get my BESTSELLER chess book for BEGINNER and INTERMEDIATE: https://sites.prh.com/gothamchessbook\n\n➡️ My book in the UK and Europe: https://bit.ly/3qFqSf7\n➡️ Mein Buch auf Deutsch: https://bit.ly/45fKt3R\n➡️ Mi libro en Español: https://bit.ly/3Y5xaRx\n\n➡️ Start Playing Chess FOR FREE: http://bit.ly/3Xa3EsB\n\n➡️ Enjoy my videos? Donate Here : https://www.paypal.me/gothamchess\n\nEmail me your games: gothamletters@gmail.com\nSponsors, Business, Media: gotham@night.co - [DO NOT SEND GAMES HERE]\n\n⭐️ Follow Me If You Are Amazing:\n➡️ CAMEO: https://ww"
+    },
+    {
+      "video_id": "zIvZyadeaPI",
+      "title": "DOUBLE ROOK SACRIFICE AT THE WORLD CHESS CHAMPIONSHIP",
+      "channel": "GothamChess",
+      "query_tag": "GothamChess",
+      "url": "https://www.youtube.com/watch?v=zIvZyadeaPI",
+      "duration": 2107,
+      "view_count": 1556534,
+      "like_count": 32422,
+      "upload_date": "20261206",
+      "tags": [
+        "gothamchess",
+        "gothamchess london",
+        "gothamchess caro kann",
+        "gothamchess openings",
+        "gothamchess vienna",
+        "world chess championship",
+        "world chess championship 2026",
+        "chess championship 2026",
+        "gukesh sindarov",
+        "sindarov gukesh",
+        "world chess 2026 live",
+        "world chess championship live"
+      ],
+      "chapters": [
+        {
+          "title": "Introduction and context",
+          "start_time": 0
+        },
+        {
+          "title": "Game 10 opening analysis",
+          "start_time": 82
+        },
+        {
+          "title": "Queen maneuvering in game 10",
+          "start_time": 237
+        },
+        {
+          "title": "Tensions mount in the middle game",
+          "start_time": 346
+        },
+        {
+          "title": "Unorthodox engine-like moves",
+          "start_time": 510
+        },
+        {
+          "title": "Critical tactical confrontation",
+          "start_time": 705
+        },
+        {
+          "title": "Relative value and defensive play",
+          "start_time": 882
+        },
+        {
+          "title": "The missed winning opportunity",
+          "start_time": 1180
+        },
+        {
+          "title": "Endgame struggle and survival",
+          "start_time": 1380
+        },
+        {
+          "title": "Transition to a drawn endgame",
+          "start_time": 1571
+        },
+        {
+          "title": "Final scramble and draw",
+          "start_time": 1725
+        },
+        {
+          "title": "Post-game summary and outlook",
+          "start_time": 1950
+        }
+      ],
+      "description_excerpt": "Get My New Intermediate Book Out NOW: https://sites.prh.com/gothamchessbook\n\n➡️ My book in the UK and Europe: https://bit.ly/3qFqSf7\n➡️ Mein Buch auf Deutsch: https://bit.ly/45fKt3R\n➡️ Mi libro en Español: https://bit.ly/3Y5xaRx\n➡️ Mon livre en français: https://bit.ly/3W9rQvQ\n➡️ Il mio libro in italiano: https://amzn.to/3yY1Qfc\n➡️ Το βιβλίο μου στα ελληνικά: https://bit.ly/3SitmdS\n➡️ My book in ALL OTHER LANGUAGES: https://bit.ly/3YiagZd\n\n➡️ Start Playing Chess FOR FREE: http://bit.ly/3Xa3EsB\n\n➡️ Enjoy my videos? Donate Here : https://www.paypal.me/gothamchess\n\nEmail me your games: gothamlett"
+    },
+    {
+      "video_id": "JzGZHYTHqOo",
+      "title": "Levy starts DANCING after SUB finds QUEEN SACRIFICE CHECKMATE",
+      "channel": "Chess is Fun",
+      "query_tag": "GothamChess",
+      "url": "https://www.youtube.com/watch?v=JzGZHYTHqOo",
+      "duration": 61,
+      "view_count": 2238500,
+      "like_count": 45287,
+      "upload_date": "20221104",
+      "tags": [
+        "gmhikaru",
+        "nakamura",
+        "hikaru nakamura",
+        "dailydoseofchess",
+        "daily dose of chess",
+        "thisweekinchess",
+        "this week in chess",
+        "notgmkaden",
+        "not gm kaden",
+        "eric rosen",
+        "imrosen",
+        "eric hansen",
+        "daniel naroditsky",
+        "gothamchess",
+        "gotham chess"
+      ],
+      "chapters": [],
+      "description_excerpt": "#ChessisFun \n\nAll clips are property of Gothamchess. No copyright infringement is intended, all videos are edited to follow the \"Free Use\" guideline of YouTube. Thanks for watching.\n\nSUBSCRIBE FOR MORE! :)\n\nCredits: \n- GothamChess ---------- https://www.twitch.tv/gothamchess"
+    },
+    {
+      "video_id": "08jEcWKzxWU",
+      "title": "Levy Rozman Screaming THE ROOOOK compilation",
+      "channel": "RookMoves Chess",
+      "query_tag": "GothamChess",
+      "url": "https://www.youtube.com/watch?v=08jEcWKzxWU",
+      "duration": 76,
+      "view_count": 2308380,
+      "like_count": 47057,
+      "upload_date": "20230209",
+      "tags": [
+        "gothamchess",
+        "gothamchess caro kann",
+        "gothamchess openings",
+        "the rook",
+        "chess",
+        "chess.com",
+        "chess compilations",
+        "gothamchess compilations",
+        "levy rozman",
+        "levy rozman the rook",
+        "tiktok chess",
+        "gothamchess the rooook"
+      ],
+      "chapters": [
+        {
+          "title": "Introduction to sacrifices",
+          "start_time": 0
+        },
+        {
+          "title": "Paul Morphy's plays",
+          "start_time": 27
+        },
+        {
+          "title": "Grandmaster sacrifices",
+          "start_time": 39
+        },
+        {
+          "title": "Magnus Carlsen's moves",
+          "start_time": 51
+        }
+      ],
+      "description_excerpt": "A compilation of Levy Rozman, GothamChess, screaming THE ROOOKKK and other things for 1 min straight!\n\nGet Your Chess.com Membership Here To Support The Channel! (I get a commission ❤😁)\nhttps://www.chess.com/membership?ref_id=197183573\n\nEnjoy 😂"
+    },
+    {
+      "video_id": "qc6FUfkjeqQ",
+      "title": "COMPILATION: Evolution of Eric Rosen's OH NO MY...",
+      "channel": "Eric Rosen Clips",
+      "query_tag": "Eric Rosen",
+      "url": "https://www.youtube.com/watch?v=qc6FUfkjeqQ",
+      "duration": 343,
+      "view_count": 1764373,
+      "like_count": 32916,
+      "upload_date": "20210316",
+      "tags": [
+        "chess",
+        "eric rosen",
+        "imrosen",
+        "eric rosen chess",
+        "lichess",
+        "im eric rosen",
+        "chess 2021",
+        "chess strategy",
+        "chess tactics",
+        "chess openings",
+        "chess tips",
+        "international master",
+        "lichess.org",
+        "chess.com",
+        "checkmate"
+      ],
+      "chapters": [
+        {
+          "title": "Early game blunders",
+          "start_time": 0
+        },
+        {
+          "title": "Queen hung in the opening",
+          "start_time": 22
+        },
+        {
+          "title": "Escaping the trap",
+          "start_time": 55
+        },
+        {
+          "title": "Trading pieces",
+          "start_time": 81
+        },
+        {
+          "title": "Aggressive queen maneuver",
+          "start_time": 107
+        },
+        {
+          "title": "Finding checkmate",
+          "start_time": 146
+        },
+        {
+          "title": "Rapid chess scramble",
+          "start_time": 204
+        },
+        {
+          "title": "Winning the final exchange",
+          "start_time": 242
+        },
+        {
+          "title": "Gambit variation analysis",
+          "start_time": 270
+        },
+        {
+          "title": "Closing out with checkmate",
+          "start_time": 301
+        }
+      ],
+      "description_excerpt": "See how Eric Rosen's now famous OH NO MY... has changed over the years with this mega-compilation of funny clips and swindles.\n\nOriginally Streamed on Twitch -- https://www.twitch.tv/imrosen\n\nMain Channel: https://youtube.com/rosenchess\nWatch live on Twitch: https://www.twitch.tv/imrosen\nStream schedule: https://imrosen.com/schedule\nSupport my content: https://www.paypal.me/ericrosenchess\nTwitter: https://twitter.com/IM_Rosen\n\nVisit https://go.chess.com/imrosen​ to get a free trial or paid membership of premium features like beginner lessons, unlimited puzzle training, and access to their exte"
+    },
+    {
+      "video_id": "qiL-dSg2POc",
+      "title": "Most Epic OH NO MY QUEEN",
+      "channel": "Eric Rosen Clips",
+      "query_tag": "Eric Rosen",
+      "url": "https://www.youtube.com/watch?v=qiL-dSg2POc",
+      "duration": 135,
+      "view_count": 358013,
+      "like_count": 8501,
+      "upload_date": "20220817",
+      "tags": [
+        "chess",
+        "eric rosen",
+        "imrosen",
+        "eric rosen chess",
+        "lichess",
+        "im eric rosen",
+        "chess 2021",
+        "chess strategy",
+        "chess tactics",
+        "chess openings",
+        "chess tips",
+        "international master",
+        "lichess.org",
+        "chess.com",
+        "checkmate"
+      ],
+      "chapters": [],
+      "description_excerpt": "OH NO MY QUEEN!\n\nOH NO MY QUEEN Merch: https://shop.imrosen.com/\nMain Channel: https://www.youtube.com/user/RosenChess\nEric Rosen Extra: https://www.youtube.com/ericrosenextra\nWatch Live:  https://www.twitch.tv/imrosen\nWebsite:  https://www.imrosen.com \n\nSPECIAL OFFER! Purchase the ChessUp smart board and use coupon code ROSEN to save 10% at checkout:  https://bryghtlabs.com/?ref=Rosen \n\nSUPPORT MY WORK:\n♙♙Subscribe on Twitch:  https://www.twitch.tv/products/imrosen\n♙♙Support: https://www.paypal.me/ericrosenchess\n\nSAVE MONEY AND IMPROVE YOUR GAME: \n♙♙Save 10% on the ChessUp smart board:  https"
+    },
+    {
+      "video_id": "zhx9kyLbZ94",
+      "title": "OH NO! MY QUEEN!",
+      "channel": "Eric Rosen",
+      "query_tag": "GMHikaru",
+      "url": "https://www.youtube.com/watch?v=zhx9kyLbZ94",
+      "duration": 81,
+      "view_count": 399284,
+      "like_count": 16842,
+      "upload_date": "20191016",
+      "tags": [
+        "chess",
+        "imrosen",
+        "Eric Rosen",
+        "Chess Openings",
+        "Chess Tactics",
+        "Blunder",
+        "Chess Strategy",
+        "Twitch Chess",
+        "Chess Stream",
+        "lichess",
+        "IM Rosen",
+        "IM Eric Rosen",
+        "Eric Rosen Chess",
+        "Best YouTube Chess Channel",
+        "Best Chess Channel"
+      ],
+      "chapters": [],
+      "description_excerpt": "My beautiful queen... \n\nWatch live on Twitch: at https://www.twitch.tv/imrosen\nStream schedule: https://imrosen.com/schedule\nSupport my content: https://www.paypal.me/ericrosenchess\n\nNow accepting fan mail! My mailbox address:\nEric Rosen \n4579 Laclede Ave #205 \nSt. Louis, MO 63108\n\n♙♙♙♙♙♙♙♙♙♙♙♙♙♙♙♙♙♙♙♙♙\nWEBSITE: https://imrosen.com/\nTWITCH: https://www.twitch.tv/imrosen\nDISCORD: http://bit.ly/2KTDlBK\nTWITTER: http://bit.ly/2sFmNqa\nINSTAGRAM: http://bit.ly/2HspaBa\nLICHESS: https://lichess.org/@/ericrosen\nCHESS.COM: https://www.chess.com/member/imrosen\n♙♙♙♙♙♙♙♙♙♙♙♙♙♙♙♙♙♙♙♙♙\n\nChess book recommend"
+    },
+    {
+      "video_id": "67sFtf8j8Ko",
+      "title": "OH NO MY QUEEN | Tricks & Traps Speedrun Episode 13",
+      "channel": "Eric Rosen",
+      "query_tag": "GMHikaru",
+      "url": "https://www.youtube.com/watch?v=67sFtf8j8Ko",
+      "duration": 1920,
+      "view_count": 118679,
+      "like_count": 2568,
+      "upload_date": "20250728",
+      "tags": [
+        "chess",
+        "Eric Rosen",
+        "Chess Openings",
+        "Chess Tactics",
+        "Chess Strategy",
+        "Twitch Chess",
+        "Chess Stream",
+        "IM Rosen",
+        "IM Eric Rosen",
+        "Eric Rosen Chess",
+        "Best YouTube Chess Channel",
+        "Best Chess Channel",
+        "YouTube Chess",
+        "Chess Commentary",
+        "International Master"
+      ],
+      "chapters": [
+        {
+          "title": "Welcome back",
+          "start_time": 0
+        },
+        {
+          "title": "Fighting the Bishop's Opening",
+          "start_time": 15
+        },
+        {
+          "title": "Fighting the Philidor Defense",
+          "start_time": 235
+        },
+        {
+          "title": "Busch-Gass Gambit!",
+          "start_time": 597
+        },
+        {
+          "title": "Scotch Gambit (OH NO MY QUEEN)",
+          "start_time": 1290
+        },
+        {
+          "title": "Monkey's Bum ATTACK",
+          "start_time": 1476
+        }
+      ],
+      "description_excerpt": "In this Tricks and Traps Speedrun series, I try to climb the rating ladder while playing tricky and trappy openings, along with an ultra-aggressive style of chess. The goal is to not only entertain viewers, but provide lessons on a fun style of chess which can produce lots of quick wins, cool sacrifices, and brilliant moves. \n\n0:00 Welcome back \n0:15 Fighting the Bishop's Opening\n3:55 Fighting the Philidor Defense\n9:57 Busch-Gass Gambit!\n21:30 Scotch Gambit (OH NO MY QUEEN) \n24:36 Monkey's Bum ATTACK\n\nThank you to my sponsor, ZeroBounce for supporting my content! Learn more at https://www.zero"
+    },
+    {
+      "video_id": "rE58lPy2gGk",
+      "title": "Hikaru Reaches 3000 Rating With the Bongcloud Opening",
+      "channel": "GMHikaru",
+      "query_tag": "GMHikaru",
+      "url": "https://www.youtube.com/watch?v=rE58lPy2gGk",
+      "duration": 4017,
+      "view_count": 1458006,
+      "like_count": 38080,
+      "upload_date": "20210323",
+      "tags": [
+        "Hikaru Nakamura",
+        "master chess",
+        "chess commentary for beginners",
+        "hikaru chess commentary",
+        "chess tournament",
+        "twitch streamers",
+        "chess game play",
+        "chess tricks",
+        "master chess moves",
+        "TSM",
+        "hikaru bongcloud intro",
+        "hikaru bongcloud speedrun",
+        "hikaru bongcloud opening",
+        "hikaru bongcloud theme",
+        "hikaru bongcloud speedrun intro"
+      ],
+      "chapters": [
+        {
+          "title": "Introduction to Bongcloud",
+          "start_time": 0
+        },
+        {
+          "title": "Early speedrun games",
+          "start_time": 67
+        },
+        {
+          "title": "Dealing with copy pastas",
+          "start_time": 179
+        },
+        {
+          "title": "Stonewall Jackson attempt",
+          "start_time": 325
+        },
+        {
+          "title": "Mid-game tactical battles",
+          "start_time": 430
+        },
+        {
+          "title": "Bobby Fischer discussion",
+          "start_time": 567
+        },
+        {
+          "title": "Tense endgame scenarios",
+          "start_time": 689
+        },
+        {
+          "title": "Defending against dangers",
+          "start_time": 791
+        },
+        {
+          "title": "Securing a key victory",
+          "start_time": 962
+        },
+        {
+          "title": "Clock management struggle",
+          "start_time": 1059
+        },
+        {
+          "title": "Tricky positional play",
+          "start_time": 1182
+        },
+        {
+          "title": "Crucial blunder recovery",
+          "start_time": 1302
+        },
+        {
+          "title": "Face-off with young talent",
+          "start_time": 1463
+        },
+        {
+          "title": "Back and forth action",
+          "start_time": 1642
+        },
+        {
+          "title": "Dramatic turnaround",
+          "start_time": 1814
+        }
+      ],
+      "description_excerpt": "Hikaru reaches 3000 rating points in blitz with the bongcloud opening. Shout out to Summoning Salt for voicing over the intro, check out his incredible videos here: https://www.youtube.com/SummoningSalt\nBongcloud Speedrun Redux part 20, the finale.\n\n  \nVISIT AND SUBSCRIBE TO MORE GMHIKARU ON YOUTUBE: https://www.youtube.com/channel/UC57kv9u2zRWk6n8sTrhgIUg?sub_confirmation=1\n\n► Follow me!\n\nWatch my live shows on Twitch  ➡️  https://twitch.tv/gmhikaru\nPlay chess on Chess.com  ➡️  https://go.chess.com/hikaru\nSupport/Tip/Donate to the channel  ➡️  https://streamelements.com/gmhikaru/tip\n\n🌟 Social"
+    },
+    {
+      "video_id": "wmdcRBonbVc",
+      "title": "Bongcloud to 3000 with 0 LOSSES!?!?!",
+      "channel": "GMHikaru",
+      "query_tag": "Mittens",
+      "url": "https://www.youtube.com/watch?v=wmdcRBonbVc",
+      "duration": 1173,
+      "view_count": 342652,
+      "like_count": 8294,
+      "upload_date": "20240731",
+      "tags": [
+        "Hikaru Nakamura",
+        "master chess",
+        "chess instruction",
+        "magnus carlsen",
+        "chess commentary for beginners",
+        "hikaru chess commentary",
+        "chess tournament",
+        "twitch streamers",
+        "chess game play",
+        "chess tricks",
+        "master chess moves",
+        "chess speedruns",
+        "kick streamer",
+        "levy rozman",
+        "eric rosen"
+      ],
+      "chapters": [
+        {
+          "title": "Opening the speedrun",
+          "start_time": 0
+        },
+        {
+          "title": "Early chess games and banter",
+          "start_time": 28
+        },
+        {
+          "title": "Discussing chess history",
+          "start_time": 226
+        },
+        {
+          "title": "Beginner opening advice",
+          "start_time": 348
+        },
+        {
+          "title": "Reflecting on older games",
+          "start_time": 483
+        },
+        {
+          "title": "Economy and housing talk",
+          "start_time": 640
+        },
+        {
+          "title": "Intermediate gameplay analysis",
+          "start_time": 825
+        },
+        {
+          "title": "Final games and concluding",
+          "start_time": 968
+        }
+      ],
+      "description_excerpt": "Hikaru plays the Bongcloud opening looking to get to 3000 with 0 losses. Part 2\n👍LIVE MOST WEEKDAYS ON KICK ►https://www.kick.com/gmhikaru\n♟️ LEARN CHESS  & PLAY WITH ME ► https://go.chess.com/hikaru \n🎁 GIVE 💎 CHESS ► https://www.chess.com/membership/gift?ref_id=15448422\n🎞️ VODS AND MORE GMHIKARU ► https://www.youtube.com/c/moregmhikaru?sub_confirmation=1\n💜 TWITCH ► https://www.twitch.tv/gmhikaru\n📸 INSTAGRAM ► https://www.instagram.com/gmhikaru/\n🐦 TWITTER ► https://twitter.com/gmhikaru\n✨ TIKTOK ► https://www.tiktok.com/@gmhikaru\n💛 DISCORD ► https://discord.com/invite/aeaqK6g\n💙 FACEBOOK  ►  htt"
+    },
+    {
+      "video_id": "zVCst6vyV80",
+      "title": "Magnus Carlsen Plays Bongcloud Opening Against Hikaru Nakamura and They Laugh While They Are Playing",
+      "channel": "chess24.5",
+      "query_tag": "Mittens",
+      "url": "https://www.youtube.com/watch?v=zVCst6vyV80",
+      "duration": 92,
+      "view_count": 6234267,
+      "like_count": 101793,
+      "upload_date": "20210315",
+      "tags": [
+        "chess",
+        "chess24",
+        "magnus carlsen",
+        "hikaru nakamura",
+        "magnus carlsen invitational 2021"
+      ],
+      "chapters": [],
+      "description_excerpt": "Magnus Carlsen vs Hikaru Nakamura in Magnus Carlsen Invitational 2021.\n\n♜ Visit our deals page for our limited time offers!: https://events.chess24.com/deals/?utm_source=youtube.com&utm_medium=owned_social&utm_campaign=chess24.5\n\n♜ Become a Premium member to get access to everything chess24 has to offer: https://explore.chess24.com/premium?utm_source=youtube.com&utm_medium=owned_social&utm_campaign=chess24.5\n\n► Watch live and on-demand shows: https://chess24.com/en/live/video/?utm_source=youtube.com&utm_medium=owned_social&utm_campaign=chess24.5\n\n► Follow top tournaments with our state-of-the-"
+    },
+    {
+      "video_id": "4L7lorjoDqU",
+      "title": "INSANE New Chess Bot",
+      "channel": "GothamChess",
+      "query_tag": "Mittens",
+      "url": "https://www.youtube.com/watch?v=4L7lorjoDqU",
+      "duration": 1175,
+      "view_count": 8258887,
+      "like_count": 223876,
+      "upload_date": "20230103",
+      "tags": [
+        "gothamchess",
+        "gothamchess london",
+        "gothamchess caro kann",
+        "gothamchess openings",
+        "gothamchess vienna"
+      ],
+      "chapters": [
+        {
+          "title": "Intro",
+          "start_time": 0
+        },
+        {
+          "title": "Game 1",
+          "start_time": 120
+        },
+        {
+          "title": "Game 2",
+          "start_time": 630
+        }
+      ],
+      "description_excerpt": "➡️ Get My Chess Courses:  https://www.chessly.com/\n➡️ Get my BESTSELLER chess book for BEGINNER and INTERMEDIATE: https://sites.prh.com/gothamchessbook\n\n➡️ My book in the UK and Europe: https://bit.ly/3qFqSf7\n➡️ Mein Buch auf Deutsch: https://bit.ly/45fKt3R\n➡️ Mi libro en Español: https://bit.ly/3Y5xaRx\n➡️ Mon livre en français: https://bit.ly/3W9rQvQ\n➡️ Το βιβλίο μου στα ελληνικά: https://bit.ly/3SitmdS\n➡️ My book in ALL OTHER LANGUAGES: https://bit.ly/3YiagZd \n\n➡️ Start Playing Chess FOR FREE: http://bit.ly/3Xa3EsB\n\n0:00 Intro\n2:00 Game 1\n10:30 Game 2\n\n➡️ Enjoy my videos? Donate Here : https"
+    }
+  ],
+  "youtube_transcripts": [],
+  "reddit_threads": [
+    {
+      "subreddit": "AnarchyChess",
+      "title": "Why did he horse himself, is he smart?",
+      "score": 35,
+      "num_comments": 3,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/1d59g3o/why_did_he_horse_himself_is_he_smart/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "OH MY GOD GUYS LOOK A GREEN HORSEY!!!",
+      "score": 38,
+      "num_comments": 12,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/1d58t99/oh_my_god_guys_look_a_green_horsey/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "if this post gets 128 upvotes, i will post again with twice as wide en passant",
+      "score": 200,
+      "num_comments": 19,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/1d58czb/if_this_post_gets_128_upvotes_i_will_post_again/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "Actual new response?",
+      "score": 24,
+      "num_comments": 12,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/1d585i8/actual_new_response/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "Im the laziest mf on earth and even ım quitting from this stupid subreddit.",
+      "score": 0,
+      "num_comments": 4,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/1d57ypl/im_the_laziest_mf_on_earth_and_even_ım_quitting/",
+      "selftext_excerpt": "Idiots"
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "Ask me anything about Martins divorce",
+      "score": 7,
+      "num_comments": 6,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/1d57oam/ask_me_anything_about_martins_divorce/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "[image processing failed]",
+      "score": 1,
+      "num_comments": 0,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/1d574d6/image_processing_failed/",
+      "selftext_excerpt": "[deleted]"
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "What do I do in this position (I’m white)",
+      "score": 3,
+      "num_comments": 3,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/1d56zip/what_do_i_do_in_this_position_im_white/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "Guys, I've googled en passant, what next?",
+      "score": 38,
+      "num_comments": 14,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/1d56l14/guys_ive_googled_en_passant_what_next/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "Top comment creates absolutely fucking nothing",
+      "score": 28,
+      "num_comments": 11,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/1d55ag4/top_comment_creates_absolutely_fucking_nothing/",
+      "selftext_excerpt": "Wtf are these posts, they’re about 0.0001% as welcome as Jessica, so about 50000000 units of unwelcome. \n\nPwease stoop 🥺👉👈"
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "ultimate battle of insanity, who wins? The subreddit of the top comment gets defeated",
+      "score": 686,
+      "num_comments": 177,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/1d540g8/ultimate_battle_of_insanity_who_wins_the/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "What do I do in this position? (I am a blue slime offscreen to the bottom)",
+      "score": 12,
+      "num_comments": 7,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/1d53tgc/what_do_i_do_in_this_position_i_am_a_blue_slime/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "If this gets 69 upvotes the mods will ban me",
+      "score": 153,
+      "num_comments": 34,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/1d53ndz/if_this_gets_69_upvotes_the_mods_will_ban_me/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "Top comment is at the top",
+      "score": 9,
+      "num_comments": 2,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/1d52z14/top_comment_is_at_the_top/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "If this post gets 2 upvotes I'll post again with x2 the pixels - try to count the pixels 😈",
+      "score": 209,
+      "num_comments": 33,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/1d52x3t/if_this_post_gets_2_upvotes_ill_post_again_with/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "the highest quality En Passant capture ever! - try to count the pixels 😈",
+      "score": 1,
+      "num_comments": 0,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/1d52u2p/the_highest_quality_en_passant_capture_ever_try/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "Why should anyone care about your game?",
+      "score": 74,
+      "num_comments": 2,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/1d51z5e/why_should_anyone_care_about_your_game/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "He’s Squidward smoking a fat one cuz you can just post whatever here, apparently",
+      "score": 138,
+      "num_comments": 18,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/1d519zh/hes_squidward_smoking_a_fat_one_cuz_you_can_just/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "If this gets 32 upvotes, I will ask for 16 upvotes",
+      "score": 39,
+      "num_comments": 4,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/1d50u76/if_this_gets_32_upvotes_i_will_ask_for_16_upvotes/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "Why am I posting chess on this Sub? Am I stupid? ",
+      "score": 4,
+      "num_comments": 1,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/1d50gds/why_am_i_posting_chess_on_this_sub_am_i_stupid/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "actual zombie",
+      "score": 14,
+      "num_comments": 4,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/1d50e2e/actual_zombie/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "Can someone make a chart of all the memes this subreddit has? I lost count to them and forgot some. If possible add an explanation",
+      "score": 3,
+      "num_comments": 14,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/1d50461/can_someone_make_a_chart_of_all_the_memes_this/",
+      "selftext_excerpt": "Who tf is Jessica"
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "I have beaten u/KnightTheConqueror. All upvotes must go to me now",
+      "score": 1,
+      "num_comments": 0,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/1d4zll3/i_have_beaten_uknighttheconqueror_all_upvotes/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "I won the war! And froced the fake IQ guy post to be removed. That's what happens when you try to mess with high IQ people. Let this be a lesson to y'all ",
+      "score": 6,
+      "num_comments": 3,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/1d4zdsk/i_won_the_war_and_froced_the_fake_iq_guy_post_to/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "Help, I'm the knight in this position.",
+      "score": 6,
+      "num_comments": 5,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/1d4ymb4/help_im_the_knight_in_this_position/",
+      "selftext_excerpt": "Google statutory rape. "
+    },
+    {
+      "subreddit": "chessbeginners",
+      "title": "Got my first cheating accusation",
+      "score": 2,
+      "num_comments": 1,
+      "url": "https://www.reddit.com/r/chessbeginners/comments/1d590db/got_my_first_cheating_accusation/",
+      "selftext_excerpt": "I'm pretty proud! Thought I played just OK but hey not going to turn down a comparison to the computer.\n\nJust out here building those habits\n\n&#x200B;"
+    },
+    {
+      "subreddit": "chessbeginners",
+      "title": "Proud of myself for finding this stalemate bait with 10 seconds on the clock. Opponent couldn't resist the yummy rook! (750)",
+      "score": 10,
+      "num_comments": 2,
+      "url": "https://www.reddit.com/r/chessbeginners/comments/1d58dwk/proud_of_myself_for_finding_this_stalemate_bait/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "chessbeginners",
+      "title": "I messed up and gave black Mate in 1, instead black made the absolute worst possible move to give me Mate in 1",
+      "score": 82,
+      "num_comments": 26,
+      "url": "https://www.reddit.com/r/chessbeginners/comments/1d580a6/i_messed_up_and_gave_black_mate_in_1_instead/",
+      "selftext_excerpt": "Can you find it?"
+    },
+    {
+      "subreddit": "chessbeginners",
+      "title": "Learning new openings",
+      "score": 1,
+      "num_comments": 3,
+      "url": "https://www.reddit.com/r/chessbeginners/comments/1d57p3e/learning_new_openings/",
+      "selftext_excerpt": "hello, I recently got back into chess ( 300 rated) and was wondering if there is anything online that can help me practice openings. so in case of London system, if I go D4 and opponent goes E5, what should I do ? I need answers for those kind of questions. Thanks !"
+    },
+    {
+      "subreddit": "chessbeginners",
+      "title": "Am I no longer a beginner now?",
+      "score": 0,
+      "num_comments": 17,
+      "url": "https://www.reddit.com/r/chessbeginners/comments/1d57hm6/am_i_no_longer_a_beginner_now/",
+      "selftext_excerpt": "Finally hit a personal milestone with a pretty nice game to go with it. Is it time to leave this sub? https://www.chess.com/live/game/110919675235"
+    },
+    {
+      "subreddit": "chessbeginners",
+      "title": "Winning games in 7 seconds, 8 moves! 5+0",
+      "score": 1,
+      "num_comments": 2,
+      "url": "https://www.reddit.com/r/chessbeginners/comments/1d57c5k/winning_games_in_7_seconds_8_moves_50/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "chessbeginners",
+      "title": "Trouble spotting tactics",
+      "score": 1,
+      "num_comments": 4,
+      "url": "https://www.reddit.com/r/chessbeginners/comments/1d56y38/trouble_spotting_tactics/",
+      "selftext_excerpt": "Hello all. I’ve been playing chess for a bout 2 years but only started taking it seriously within the last 4 months through books, YouTube and chess puzzles. My chess.com puzzle rating is 1800 with only about 13 hours. But my rapid rating is about 550. \n All the concepts make logical sense to me. Ho"
+    },
+    {
+      "subreddit": "chessbeginners",
+      "title": "Only 1050 rapid but I’m starting to think discovered checks become more and more rare as u climb",
+      "score": 3,
+      "num_comments": 5,
+      "url": "https://www.reddit.com/r/chessbeginners/comments/1d56lhu/only_1050_rapid_but_im_starting_to_think/",
+      "selftext_excerpt": "Who doesn’t love a good old discovered check, especially when ur moving out a horse so the horsey can get into all sorts of shenanigans. But discovered checks seem really easy to see coming so is it super rare in higher elo?"
+    },
+    {
+      "subreddit": "chessbeginners",
+      "title": "I was an idiot and blundered a checkmate. That's okay, though, because white was an idiot and thought I hadn't blundered, and decided to burn the last 15 minutes of clock out of spite, rather than resign!",
+      "score": 4,
+      "num_comments": 5,
+      "url": "https://www.reddit.com/r/chessbeginners/comments/1d56f7l/i_was_an_idiot_and_blundered_a_checkmate_thats/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "chessbeginners",
+      "title": "This happened to me second time.",
+      "score": 2,
+      "num_comments": 2,
+      "url": "https://www.reddit.com/r/chessbeginners/comments/1d55zaf/this_happened_to_me_second_time/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "chessbeginners",
+      "title": "What is White's best move? And the seemingly obvious and innocuous response by black leading to a beautiful mate? ",
+      "score": 38,
+      "num_comments": 16,
+      "url": "https://www.reddit.com/r/chessbeginners/comments/1d55x0b/what_is_whites_best_move_and_the_seemingly/",
+      "selftext_excerpt": "From a rapid game I played today. I didn't find it but obviously still won in the next couple moves cuz just look at the position."
+    },
+    {
+      "subreddit": "chessbeginners",
+      "title": "Is there a way I can practice endgames against the computer?",
+      "score": 10,
+      "num_comments": 15,
+      "url": "https://www.reddit.com/r/chessbeginners/comments/1d55vbc/is_there_a_way_i_can_practice_endgames_against/",
+      "selftext_excerpt": "I've snatched defeat from the jaws of victory so many times... I really want to practice end games. For example, \n\n- king + rook vs king or\n- king + pawn vs king\n- etc.\n\nIs there a way I can set up these scenarios against Stockfish so that I can practice?"
+    },
+    {
+      "subreddit": "chessbeginners",
+      "title": "Another checkmate in my collection",
+      "score": 17,
+      "num_comments": 3,
+      "url": "https://www.reddit.com/r/chessbeginners/comments/1d55bqh/another_checkmate_in_my_collection/",
+      "selftext_excerpt": "First time mating in a endgame with  N+N+K x K + p\n\nBucketlist:\n\nN+B v K ✅\nN+N v K+p ✅\nCastle mate ❌\nFrench move❌"
+    },
+    {
+      "subreddit": "chessbeginners",
+      "title": "Found this little trap during a game",
+      "score": 1,
+      "num_comments": 5,
+      "url": "https://www.reddit.com/r/chessbeginners/comments/1d5530m/found_this_little_trap_during_a_game/",
+      "selftext_excerpt": "It’s fairly easy to see imo when you see how weakened his f7/g6 squares are"
+    },
+    {
+      "subreddit": "chessbeginners",
+      "title": "Haven't had a brilliant move in a long time. ",
+      "score": 0,
+      "num_comments": 2,
+      "url": "https://www.reddit.com/r/chessbeginners/comments/1d54kep/havent_had_a_brilliant_move_in_a_long_time/",
+      "selftext_excerpt": "I am black ( obviously). \ndxc3, Bxc3+ Bd2 , Bxa1. \nSacriced my knight but got Rook for it. "
+    },
+    {
+      "subreddit": "chessbeginners",
+      "title": "Worst game of all time",
+      "score": 51,
+      "num_comments": 9,
+      "url": "https://www.reddit.com/r/chessbeginners/comments/1d54epz/worst_game_of_all_time/",
+      "selftext_excerpt": "This poor bastard & I played the worst game ever. \n\nNot sure I’ve ever seen 0 accuracy. We suck. \n"
+    },
+    {
+      "subreddit": "chessbeginners",
+      "title": "It always feels nice to promote a pawn",
+      "score": 0,
+      "num_comments": 4,
+      "url": "https://www.reddit.com/r/chessbeginners/comments/1d53prn/it_always_feels_nice_to_promote_a_pawn/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "chessbeginners",
+      "title": "SACRIFICED MY ROOK, can you guess my next moves?? ",
+      "score": 0,
+      "num_comments": 4,
+      "url": "https://www.reddit.com/r/chessbeginners/comments/1d521mt/sacrificed_my_rook_can_you_guess_my_next_moves/",
+      "selftext_excerpt": "good ol brilliant, knight takes bishope c3"
+    },
+    {
+      "subreddit": "chessbeginners",
+      "title": "Puzzle question",
+      "score": 4,
+      "num_comments": 15,
+      "url": "https://www.reddit.com/r/chessbeginners/comments/1d51r16/puzzle_question/",
+      "selftext_excerpt": "This puzzle has me....well, puzzled. The \"correct\" response from white is c3, but I can't see why they would want to play c3 rather than doing anything else. Can anyone explain? "
+    },
+    {
+      "subreddit": "chessbeginners",
+      "title": "Chess beginner ",
+      "score": 0,
+      "num_comments": 6,
+      "url": "https://www.reddit.com/r/chessbeginners/comments/1d51kja/chess_beginner/",
+      "selftext_excerpt": "Hey guys \nNew to chess here and wanted to know other than chess.com that I cam use to polish my skills and what competition I should attend as an Indian. Also some advice on how to start studying chess as I have already learnt how the pieces work, en passen, castling etc."
+    },
+    {
+      "subreddit": "chessbeginners",
+      "title": "Just got my first brilliant move as a 400 elo :D",
+      "score": 1,
+      "num_comments": 8,
+      "url": "https://www.reddit.com/r/chessbeginners/comments/1d519ya/just_got_my_first_brilliant_move_as_a_400_elo_d/",
+      "selftext_excerpt": "&#x200B;\n\nhttps://preview.redd.it/si4mpfz5ss3d1.png?width=1626&format=png&auto=webp&s=5daa7bbbf58c460dea990399f1790c77db20b5ff"
+    },
+    {
+      "subreddit": "chessbeginners",
+      "title": "I hit 800 for the first time and the game was not as spectacular as I imagined...",
+      "score": 2,
+      "num_comments": 7,
+      "url": "https://www.reddit.com/r/chessbeginners/comments/1d5143p/i_hit_800_for_the_first_time_and_the_game_was_not/",
+      "selftext_excerpt": "Many people in the 700-800 elo range will forfeit immediately after realizing they blundered a minor piece.\n\nIf there's any advice I can give as a newly achieved 800, don't give up like that. I lose my fair share of games after being up 3 points of material, so be the next one to beat me like that!\n"
+    },
+    {
+      "subreddit": "chessbeginners",
+      "title": "My first Brilliant:D",
+      "score": 6,
+      "num_comments": 2,
+      "url": "https://www.reddit.com/r/chessbeginners/comments/1d50kqz/my_first_brilliantd/",
+      "selftext_excerpt": "I'm 750 btw"
+    },
+    {
+      "subreddit": "chessbeginners",
+      "title": "Rather check than checkmate??",
+      "score": 465,
+      "num_comments": 79,
+      "url": "https://www.reddit.com/r/chessbeginners/comments/1d50cdl/rather_check_than_checkmate/",
+      "selftext_excerpt": "What is this puzzle on about?"
+    },
+    {
+      "subreddit": "chessbeginners",
+      "title": "Beginner's endgames: white to play and win.",
+      "score": 88,
+      "num_comments": 7,
+      "url": "https://www.reddit.com/r/chessbeginners/comments/1d4z9lk/beginners_endgames_white_to_play_and_win/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "Google color to hex converter",
+      "score": 1,
+      "num_comments": 0,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/13x2d2w/google_color_to_hex_converter/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "Google \"white passing\"",
+      "score": 282,
+      "num_comments": 27,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/13x23qy/google_white_passing/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "A 12 year old girl I teach is almost beating me in chess. How can I make sure to win tomorrow ?",
+      "score": 0,
+      "num_comments": 4,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/13x23cf/a_12_year_old_girl_i_teach_is_almost_beating_me/",
+      "selftext_excerpt": "[deleted]"
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "Holy Math Notes",
+      "score": 2,
+      "num_comments": 0,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/13x1yaj/holy_math_notes/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "What to do in this situation? (I’m monkey)",
+      "score": 1,
+      "num_comments": 4,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/13x1914/what_to_do_in_this_situation_im_monkey/",
+      "selftext_excerpt": "[deleted]"
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "People say the French defense is solid but I keep losing. What should I do?",
+      "score": 71,
+      "num_comments": 16,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/13x1584/people_say_the_french_defense_is_solid_but_i_keep/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "Running a chess army is hard, especially when the bishops have beef. Can you solve this puzzle?",
+      "score": 63,
+      "num_comments": 16,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/13x1208/running_a_chess_army_is_hard_especially_when_the/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "What to do in this position (I'm the ai)",
+      "score": 2,
+      "num_comments": 2,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/13x10zw/what_to_do_in_this_position_im_the_ai/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "What do I do in this position? (Im American)",
+      "score": 0,
+      "num_comments": 0,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/13x0vzv/what_do_i_do_in_this_position_im_american/",
+      "selftext_excerpt": "[deleted]"
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "wee wee baguette hon hon hon cronsant",
+      "score": 14,
+      "num_comments": 8,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/13x0t1n/wee_wee_baguette_hon_hon_hon_cronsant/",
+      "selftext_excerpt": "wee wee baguette hon hon hon cronsant"
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "Is a chess in move.com app this or is it is a bug i am unawary of? [deleted]",
+      "score": 7,
+      "num_comments": 2,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/13x0pgo/is_a_chess_in_movecom_app_this_or_is_it_is_a_bug/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "Is a chess in move.com app this or is it is a bug i am unawary of?",
+      "score": 1,
+      "num_comments": 0,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/13x0nrt/is_a_chess_in_movecom_app_this_or_is_it_is_a_bug/",
+      "selftext_excerpt": "[deleted]"
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "New fetish just dropped",
+      "score": 7,
+      "num_comments": 8,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/13x0mnr/new_fetish_just_dropped/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "White played d4. What should we, black, do?",
+      "score": 2,
+      "num_comments": 1,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/13x0lgu/white_played_d4_what_should_we_black_do/",
+      "selftext_excerpt": "A bald English guy just sat with the 4 Dutch ladies my friends were flirting with. What should we do?"
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "New Response Just Dropped",
+      "score": 2,
+      "num_comments": 3,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/13x0gzz/new_response_just_dropped/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "Help guys, what do I do in this position? The white pieces started to work out (I'm black)",
+      "score": 15,
+      "num_comments": 4,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/13x09ty/help_guys_what_do_i_do_in_this_position_the_white/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "Guys, what's this move called?",
+      "score": 3,
+      "num_comments": 5,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/13x0869/guys_whats_this_move_called/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "Chess Fax #2",
+      "score": 134,
+      "num_comments": 2,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/13x0493/chess_fax_2/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "The french move which must not be named",
+      "score": 7,
+      "num_comments": 3,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/13x02uv/the_french_move_which_must_not_be_named/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "Chess is a date",
+      "score": 22,
+      "num_comments": 2,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/13x01ph/chess_is_a_date/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "Chess is a date",
+      "score": 1,
+      "num_comments": 0,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/13wzzw9/chess_is_a_date/",
+      "selftext_excerpt": "[deleted]"
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "Holy hell",
+      "score": 10,
+      "num_comments": 2,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/13wzxlt/holy_hell/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "One of my pawns accused me of sexual assault and defected to my opponent. What do I do in this position? (I’m white)",
+      "score": 2,
+      "num_comments": 2,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/13wzvfm/one_of_my_pawns_accused_me_of_sexual_assault_and/",
+      "selftext_excerpt": "[deleted]"
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "Guys my opponent is threatening my rook. What should I do (Im white)",
+      "score": 0,
+      "num_comments": 4,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/13wzs2n/guys_my_opponent_is_threatening_my_rook_what/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "AnarchyChess",
+      "title": "I swear I see it everywhere nowadays",
+      "score": 4761,
+      "num_comments": 133,
+      "url": "https://www.reddit.com/r/AnarchyChess/comments/13wzfgb/i_swear_i_see_it_everywhere_nowadays/",
+      "selftext_excerpt": "(Fixed version (thank you piano whatever ur name was ur a homie))"
+    },
+    {
+      "subreddit": "chess",
+      "title": "Help identifying the value of this chess set",
+      "score": 0,
+      "num_comments": 8,
+      "url": "https://www.reddit.com/r/chess/comments/1d59kvs/help_identifying_the_value_of_this_chess_set/",
+      "selftext_excerpt": "Wanted to sell this set and have no idea how to value it. Any help would be much appreciated! "
+    },
+    {
+      "subreddit": "chess",
+      "title": "Chess.com Scamming Issues?",
+      "score": 0,
+      "num_comments": 3,
+      "url": "https://www.reddit.com/r/chess/comments/1d59fm1/chesscom_scamming_issues/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "chess",
+      "title": "Do any of you ever play the same people over and over to the point you almost have perfect games?",
+      "score": 1,
+      "num_comments": 2,
+      "url": "https://www.reddit.com/r/chess/comments/1d590sb/do_any_of_you_ever_play_the_same_people_over_and/",
+      "selftext_excerpt": "If so, can you please tell me how to find someone that loves playing against the Ruy Lopez and Caro-Kahn?"
+    },
+    {
+      "subreddit": "chess",
+      "title": "Both WC participants are now 2nd in their own countries in the live ratings",
+      "score": 78,
+      "num_comments": 14,
+      "url": "https://www.reddit.com/r/chess/comments/1d58lqo/both_wc_participants_are_now_2nd_in_their_own/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "chess",
+      "title": "Is this an inaccuratacy ",
+      "score": 0,
+      "num_comments": 3,
+      "url": "https://www.reddit.com/r/chess/comments/1d58jjn/is_this_an_inaccuratacy/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "chess",
+      "title": "What should Chess improvers focus on?",
+      "score": 1,
+      "num_comments": 2,
+      "url": "https://www.reddit.com/r/chess/comments/1d58iii/what_should_chess_improvers_focus_on/",
+      "selftext_excerpt": "There and right and wrong answers. Time is limited, so what should someone focus on if their goal is to get better? And by extension, what should someone avoid doing (or avoid doing too much)?   \n\nFor me, my thinking is:   \n\n1) Playing long(er) games. You need time to think, not just react. In my op"
+    },
+    {
+      "subreddit": "chess",
+      "title": "Any advice for my first OTB tournament on Sunday?",
+      "score": 1,
+      "num_comments": 2,
+      "url": "https://www.reddit.com/r/chess/comments/1d58f9i/any_advice_for_my_first_otb_tournament_on_sunday/",
+      "selftext_excerpt": "As you might’ve guessed from the title… I decided to enter myself into an OTB tournament that I’ll be playing on Sunday \n\nIt is my first one ever, and I was looking for advice and/or tips on what to expect/etiquette when engaging with your opponent/etc.\nI also wanted to ask specifically what time co"
+    },
+    {
+      "subreddit": "chess",
+      "title": "Getting better at chess",
+      "score": 1,
+      "num_comments": 3,
+      "url": "https://www.reddit.com/r/chess/comments/1d57yny/getting_better_at_chess/",
+      "selftext_excerpt": "I want to get a USCF chess title but I am stuck on how to improve.\n\nOther than one tournament a few months ago (which I gained 30 points from), I haven't really played tournament chess in a couple years.\n\nRight now I am rated about 1730 USCF and I am going to be going to quite a few tournaments this"
+    },
+    {
+      "subreddit": "chess",
+      "title": "A simple-looking but elegant M4.",
+      "score": 1,
+      "num_comments": 0,
+      "url": "https://www.reddit.com/r/chess/comments/1d57tn9/a_simplelooking_but_elegant_m4/",
+      "selftext_excerpt": "Poll: Do you think during a game you would look for it?\n\nHello, I played in some SuperBlitz tourny and i ran out of time. When I analysed the game, i saw that this position is Mate in 4! (I instinctively thought it is mate in 7-8 if playing precisely or more moves with some simple, inefficient patte"
+    },
+    {
+      "subreddit": "chess",
+      "title": "chess psychology: talking yourself down",
+      "score": 0,
+      "num_comments": 1,
+      "url": "https://www.reddit.com/r/chess/comments/1d57o5f/chess_psychology_talking_yourself_down/",
+      "selftext_excerpt": "what are your strategies (those you use or those you know) for talking yourself down to earth after winning a game?\n\nsome context: i just won an awful blitz game.  ~~punished some opening mistakes~~  swindled two pawns in the opening (on a reevaluation i didn't even play that correctly i just got lu"
+    },
+    {
+      "subreddit": "chess",
+      "title": "Wanna have a match ??",
+      "score": 0,
+      "num_comments": 1,
+      "url": "https://www.reddit.com/r/chess/comments/1d56sur/wanna_have_a_match/",
+      "selftext_excerpt": "Anyone wanna play ??"
+    },
+    {
+      "subreddit": "chess",
+      "title": "What openings should I play as black? 2k Lichess Bullet",
+      "score": 0,
+      "num_comments": 6,
+      "url": "https://www.reddit.com/r/chess/comments/1d56p45/what_openings_should_i_play_as_black_2k_lichess/",
+      "selftext_excerpt": "As white I like semi-aggressive, somewhat intuitive lines and I prefer open positions. My favorite by far is the Smith-Morra, but I also really like the Alapin and the center attack Italian. As black though, I just can’t find anything that feels right. I started with the Sicilian and tried a bunch o"
+    },
+    {
+      "subreddit": "chess",
+      "title": "How far am I from becoming a CM?",
+      "score": 0,
+      "num_comments": 16,
+      "url": "https://www.reddit.com/r/chess/comments/1d56ktt/how_far_am_i_from_becoming_a_cm/",
+      "selftext_excerpt": "I know there is not a simple answer to this question but I’ll give some background. I am a 21 year old who is 1850 rapid on chess.com. Is it a realistic goal for me to become 2200 FIDE without having all that much time to study/play chess, like roughly 5 hours a week and even if I was able to study "
+    },
+    {
+      "subreddit": "chess",
+      "title": "playing 1.d4 with b3",
+      "score": 0,
+      "num_comments": 0,
+      "url": "https://www.reddit.com/r/chess/comments/1d563ze/playing_1d4_with_b3/",
+      "selftext_excerpt": "I typically play 1.d4 but I got tired of always playing c4 and thought I'd try something different.\n\nOften, black responds to 1.d4 with 1. d4 Nf6 2. Nf3 e6, and what I've found is, it seems that after e6 is played, b3 becomes a good move. The result seems to be something like:\n\n1. d4 Nf6 2. Nf3 e6 3"
+    },
+    {
+      "subreddit": "chess",
+      "title": "Is Ding Liren the weakest world champion of all time?",
+      "score": 0,
+      "num_comments": 14,
+      "url": "https://www.reddit.com/r/chess/comments/1d55y1a/is_ding_liren_the_weakest_world_champion_of_all/",
+      "selftext_excerpt": "Let's be honest here. Ding is a great dude, a nice guy and everyone was happy for him after he became a World Champion. But goddamn since he became the World Champion he is playing terribly in the tournaments. Always staying in the last places. And we're not talking about one or two tournaments. He "
+    },
+    {
+      "subreddit": "chess",
+      "title": "What do I do when Blaxk pishes e4 in the Nimzo–Larsen?",
+      "score": 0,
+      "num_comments": 2,
+      "url": "https://www.reddit.com/r/chess/comments/1d55vaj/what_do_i_do_when_blaxk_pishes_e4_in_the/",
+      "selftext_excerpt": "The basic Nimzo-Larsen setup I saw goes b3, Bb2, e3, Bb5/Bd3, Nf3 and d4. Plan A is to win a pawn if Black mindlessly goes e5, d5 and Nc6. Plan B, in case plan A is not possible, is to run the general setup and play the middlegame.\n\n\n\n\nQuestion: why does White intentionally allow Black to push e4? F"
+    },
+    {
+      "subreddit": "chess",
+      "title": "How to study when there is no motivation to study?",
+      "score": 2,
+      "num_comments": 10,
+      "url": "https://www.reddit.com/r/chess/comments/1d55pox/how_to_study_when_there_is_no_motivation_to_study/",
+      "selftext_excerpt": "Well, hi everyone!\n\nI'm in this really strange position where I don't want to study chess, but I like playing chess, but because I don't study it (no motivation) I lose a lot of games. I'd rather do something that brings me more joy than sitting and thinking what is the best move or learning opening"
+    },
+    {
+      "subreddit": "chess",
+      "title": "Chess Nut Go — opinions?",
+      "score": 0,
+      "num_comments": 5,
+      "url": "https://www.reddit.com/r/chess/comments/1d55d49/chess_nut_go_opinions/",
+      "selftext_excerpt": "I have always enjoyed/preferred OTB play.\n\nChess Nut has there new “Go” product which seems to allow players to play otb via chess.com and lichess — but I am skeptical.\n\nThe approximate $200 price tag and the cold hard fact that even a 5’5 chess game is seen as “slow” in 2024 is dissuading me.  \n\nSt"
+    },
+    {
+      "subreddit": "chess",
+      "title": "Does anyone else miss Grischuk interviews?",
+      "score": 271,
+      "num_comments": 19,
+      "url": "https://www.reddit.com/r/chess/comments/1d555sf/does_anyone_else_miss_grischuk_interviews/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "chess",
+      "title": "Best move in this position?",
+      "score": 0,
+      "num_comments": 6,
+      "url": "https://www.reddit.com/r/chess/comments/1d555qf/best_move_in_this_position/",
+      "selftext_excerpt": "Seriously though lol"
+    },
+    {
+      "subreddit": "chess",
+      "title": "My favourite game (1200)",
+      "score": 0,
+      "num_comments": 2,
+      "url": "https://www.reddit.com/r/chess/comments/1d55423/my_favourite_game_1200/",
+      "selftext_excerpt": "In bullet as well"
+    },
+    {
+      "subreddit": "chess",
+      "title": "How to always stay optimistic and calm in a classical chess game.",
+      "score": 4,
+      "num_comments": 1,
+      "url": "https://www.reddit.com/r/chess/comments/1d552h2/how_to_always_stay_optimistic_and_calm_in_a/",
+      "selftext_excerpt": "Hello,\n\n  \nI am a 16 year old that is playing classical chess since a year. I like the most to play 1:30:00+30 per second and that is the time i play in real life in team matches. I am currently 1562 national  rating but thats with the elo update. I also play in lichess classical, but i play sometim"
+    },
+    {
+      "subreddit": "chess",
+      "title": "You permitted the opponent to eventually win material",
+      "score": 0,
+      "num_comments": 6,
+      "url": "https://www.reddit.com/r/chess/comments/1d54t3c/you_permitted_the_opponent_to_eventually_win/",
+      "selftext_excerpt": "The analysis from chessdotcom judged my natural human move as \"inaccuracy\" because I failed to see that after 10 \"only\" moves played by both players (see below) I would lose a pawn giving me the message \"You permitted the opponent to eventually win material.\"\n\n8.  xf6   xf6 9.  xg6   xb2 10.  d2  d5"
+    },
+    {
+      "subreddit": "chess",
+      "title": "What was bro cooking",
+      "score": 0,
+      "num_comments": 9,
+      "url": "https://www.reddit.com/r/chess/comments/1d54osi/what_was_bro_cooking/",
+      "selftext_excerpt": ""
+    },
+    {
+      "subreddit": "chess",
+      "title": "Is Frank Marshall underappreciated?",
+      "score": 61,
+      "num_comments": 29,
+      "url": "https://www.reddit.com/r/chess/comments/1d54i96/is_frank_marshall_underappreciated/",
+      "selftext_excerpt": "I feel like most people get inspired to play chess by watching someone play aggressive, sacrificial moves. Some common names that pop up are Kasparov, Tal, Nezhmetdinov, Morphy and Alekhine. Frank Marshall was relentless and played some jaw-dropping moves. I think he gets overlooked because he never"
+    }
+  ],
+  "reddit_comments": [
+    {
+      "id": "l20pk7n",
+      "subreddit": "AnarchyChess",
+      "score": 3,
+      "body": "The OS has `less` brain cells than this subreddit (which is saying a lot)",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1ch1tna/why_cant_my_cat_open_my_positionis_he_stupid/l20pk7n/"
+    },
+    {
+      "id": "l20peb0",
+      "subreddit": "AnarchyChess",
+      "score": 23,
+      "body": "Google shotgun king",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1ch5b72/what_do_i_do_in_this_position_i_have_plot_armor/l20peb0/"
+    },
+    {
+      "id": "l20p9zu",
+      "subreddit": "AnarchyChess",
+      "score": 1,
+      "body": "Send Knight to e6, this is optional because your fucked already",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1cgqbyc/what_do_i_do_in_this_position_im_hiroshima/l20p9zu/"
+    },
+    {
+      "id": "l20p6gv",
+      "subreddit": "AnarchyChess",
+      "score": 3,
+      "body": "Google wonder weapons",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1ch21w1/what_do_i_do_in_this_position_im_a_failed/l20p6gv/"
+    },
+    {
+      "id": "l20ol9r",
+      "subreddit": "AnarchyChess",
+      "score": 1,
+      "body": "resign. it's mate in 1 no matter what you do",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1cgmcxl/what_do_i_do_in_this_situation_im_black/l20ol9r/"
+    },
+    {
+      "id": "l20ohhs",
+      "subreddit": "AnarchyChess",
+      "score": 8,
+      "body": "White plays first in chess tho?",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1cgz34b/my_instructor_told_me_this_was_a_win_for_black/l20ohhs/"
+    },
+    {
+      "id": "l20o8hv",
+      "subreddit": "AnarchyChess",
+      "score": 77,
+      "body": "Did you google it?",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1cgz34b/my_instructor_told_me_this_was_a_win_for_black/l20o8hv/"
+    },
+    {
+      "id": "l20o1v9",
+      "subreddit": "AnarchyChess",
+      "score": 3,
+      "body": "Chess rizz 🥶 (im so sorry)",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1cgu59x/my_friend_told_my_queen_is_c6_but_i_think_my/l20o1v9/"
+    },
+    {
+      "id": "l20nrc4",
+      "subreddit": "AnarchyChess",
+      "score": 2,
+      "body": "I'd surrender my king man.",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1ch21w1/what_do_i_do_in_this_position_im_a_failed/l20nrc4/"
+    },
+    {
+      "id": "l20njtr",
+      "subreddit": "AnarchyChess",
+      "score": 13,
+      "body": "Try the Steiner Gambit",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1ch21w1/what_do_i_do_in_this_position_im_a_failed/l20njtr/"
+    },
+    {
+      "id": "l20nf6e",
+      "subreddit": "AnarchyChess",
+      "score": 1,
+      "body": "👀",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1cgrmy7/found_in_my_schools_toilet/l20nf6e/"
+    },
+    {
+      "id": "l20nf03",
+      "subreddit": "AnarchyChess",
+      "score": 5,
+      "body": "Google spell check.",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1cgqbyc/what_do_i_do_in_this_position_im_hiroshima/l20nf03/"
+    },
+    {
+      "id": "l20neaj",
+      "subreddit": "AnarchyChess",
+      "score": 1,
+      "body": "Yeah, they deleted my post from that sub because it was “low quality content”",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1cgl5zf/so_my_kids_at_one_of_the_elementary_schools_ive/l20neaj/"
+    },
+    {
+      "id": "l20ndxf",
+      "subreddit": "AnarchyChess",
+      "score": 1,
+      "body": "knook needs your mother's phone number for in case something bad happens to you.\nwrite it under the drawing, for knook to find it later.",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1cgrmy7/found_in_my_schools_toilet/l20ndxf/"
+    },
+    {
+      "id": "l20mu57",
+      "subreddit": "AnarchyChess",
+      "score": 1,
+      "body": "Mx8",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1cgozox/what_would_you_do_in_this_positioni_am_japan/l20mu57/"
+    },
+    {
+      "id": "l20mg0k",
+      "subreddit": "AnarchyChess",
+      "score": 63,
+      "body": "Just skip your turn dumbass",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1cgz34b/my_instructor_told_me_this_was_a_win_for_black/l20mg0k/"
+    },
+    {
+      "id": "l20mfg1",
+      "subreddit": "AnarchyChess",
+      "score": 17,
+      "body": "New draws just dropped!",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1cgz34b/my_instructor_told_me_this_was_a_win_for_black/l20mfg1/"
+    },
+    {
+      "id": "l20lvgv",
+      "subreddit": "AnarchyChess",
+      "score": 1,
+      "body": "Uuuh? In case of en passant, it's black capturing white pawn, leaving it at an advantage?",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1cgz34b/my_instructor_told_me_this_was_a_win_for_black/l20lvgv/"
+    },
+    {
+      "id": "l20lj3z",
+      "subreddit": "AnarchyChess",
+      "score": 3,
+      "body": "Bruh... That'd be something, except for the fact that you play the piano like a deaf man.",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1cgtl2z/lets_play_the_piano_e4/l20lj3z/"
+    },
+    {
+      "id": "l20l4u8",
+      "subreddit": "AnarchyChess",
+      "score": 22,
+      "body": "Holly hell!",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1cgxx71/what_would_you_do_in_this_superposition_im_both/l20l4u8/"
+    },
+    {
+      "id": "l20km8u",
+      "subreddit": "AnarchyChess",
+      "score": 6,
+      "body": "Switzerland 🤬 Damn neutrals! With enemies you know where you stand, but with Neutrals who knows? It....sickens me.",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1ch21w1/what_do_i_do_in_this_position_im_a_failed/l20km8u/"
+    },
+    {
+      "id": "l20k42s",
+      "subreddit": "AnarchyChess",
+      "score": 36,
+      "body": "Certified u/pixel-counter-bot moment",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1cgxx71/what_would_you_do_in_this_superposition_im_both/l20k42s/"
+    },
+    {
+      "id": "l20jzha",
+      "subreddit": "AnarchyChess",
+      "score": 1,
+      "body": "Vault 124 34.436143, 132.414081",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1cgqbyc/what_do_i_do_in_this_position_im_hiroshima/l20jzha/"
+    },
+    {
+      "id": "l20jr6q",
+      "subreddit": "AnarchyChess",
+      "score": 46,
+      "body": "New form of internet points just dropped",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1ch3umg/what_do_i_do_in_this_situation_im_ea/l20jr6q/"
+    },
+    {
+      "id": "l20jiko",
+      "subreddit": "AnarchyChess",
+      "score": 59,
+      "body": "Oh the bot can reply what the hell",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1cgxx71/what_would_you_do_in_this_superposition_im_both/l20jiko/"
+    },
+    {
+      "id": "kxh109c",
+      "subreddit": "AnarchyChess",
+      "score": -11,
+      "body": "Found the \"accepting\" and \"tolerant\" person that insults people for stating facts",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bsk4au/google_trans_rights/kxh109c/"
+    },
+    {
+      "id": "kxh0vzt",
+      "subreddit": "AnarchyChess",
+      "score": 9,
+      "body": "Then you should summon the Moon Eater Eater Eater Eater, but then you have a bigger problem!",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bslefd/what_do_i_do_in_this_position_guys_answer_time/kxh0vzt/"
+    },
+    {
+      "id": "kxh0v31",
+      "subreddit": "AnarchyChess",
+      "score": 2,
+      "body": "We'll put it on the fridge",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bsloac/hi_is_this_rating_good/kxh0v31/"
+    },
+    {
+      "id": "kxh0uvv",
+      "subreddit": "AnarchyChess",
+      "score": 1,
+      "body": "I’m assuming you have a clear shot at the fire as a preliminary assumption.\n\nCotton, Nitrogen, maybe some fireworks.. throw it all at once, should be good to go. Should do the trick.",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bsgwhp/this_spawned_in_my_backyard_what_do_i_do_in_this/kxh0uvv/"
+    },
+    {
+      "id": "kxh0sm5",
+      "subreddit": "AnarchyChess",
+      "score": 8,
+      "body": "Google family love",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bsk4au/google_trans_rights/kxh0sm5/"
+    },
+    {
+      "id": "kxh0iuu",
+      "subreddit": "AnarchyChess",
+      "score": 7,
+      "body": "https://preview.redd.it/lp4m6k4ycrrc1.jpeg?width=567&format=pjpg&auto=webp&s=8c40a0ae26b232f58e6e1c88772714646604e741",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bslefd/what_do_i_do_in_this_position_guys_answer_time/kxh0iuu/"
+    },
+    {
+      "id": "kxh0gu2",
+      "subreddit": "AnarchyChess",
+      "score": 24,
+      "body": "Hey guys look, I found the belligerent piece of shit",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bsk4au/google_trans_rights/kxh0gu2/"
+    },
+    {
+      "id": "kxh0fhc",
+      "subreddit": "AnarchyChess",
+      "score": 13,
+      "body": "To whom? Your God is in plain sight",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bslefd/what_do_i_do_in_this_position_guys_answer_time/kxh0fhc/"
+    },
+    {
+      "id": "kxh07fh",
+      "subreddit": "AnarchyChess",
+      "score": -12,
+      "body": "https://preview.redd.it/e7pp2ipkcrrc1.jpeg?width=500&format=pjpg&auto=webp&s=65e56a448ba077cf0426ecc21385fb84fdd9ef0f",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bsk4au/google_trans_rights/kxh07fh/"
+    },
+    {
+      "id": "kxh04mz",
+      "subreddit": "AnarchyChess",
+      "score": 1,
+      "body": "The numbers mason, what do they mean?!",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bsiigo/guys_what_is_this_move_called/kxh04mz/"
+    },
+    {
+      "id": "kxh02qs",
+      "subreddit": "AnarchyChess",
+      "score": 2,
+      "body": "Why's this guy eating a giant rock? Is he stupid?",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bslefd/what_do_i_do_in_this_position_guys_answer_time/kxh02qs/"
+    },
+    {
+      "id": "kxh01j0",
+      "subreddit": "AnarchyChess",
+      "score": 21,
+      "body": "Holy google the odd one out and go on vacation\n\n(You're not welcome here)",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bsk4au/google_trans_rights/kxh01j0/"
+    },
+    {
+      "id": "kxgzv0n",
+      "subreddit": "AnarchyChess",
+      "score": 14,
+      "body": "I don’t know the rest but the r is literally in uranus.",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bsk4au/google_trans_rights/kxgzv0n/"
+    },
+    {
+      "id": "kxgzgy5",
+      "subreddit": "AnarchyChess",
+      "score": 1,
+      "body": "play the I don't know gambit or something dumb",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bs8ryt/what_do_l_do_in_this_position_l_need_to_shit_real/kxgzgy5/"
+    },
+    {
+      "id": "kxgz8aj",
+      "subreddit": "AnarchyChess",
+      "score": 4,
+      "body": "No",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bs73i1/holy_hell/kxgz8aj/"
+    },
+    {
+      "id": "kxgz3h8",
+      "subreddit": "AnarchyChess",
+      "score": 20,
+      "body": "New wait period just dropped",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bsiigo/guys_what_is_this_move_called/kxgz3h8/"
+    },
+    {
+      "id": "kxgyriv",
+      "subreddit": "AnarchyChess",
+      "score": 16,
+      "body": "This guy learns",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bsiigo/guys_what_is_this_move_called/kxgyriv/"
+    },
+    {
+      "id": "kxgynbq",
+      "subreddit": "AnarchyChess",
+      "score": 3,
+      "body": "Google where’s the R, the I, the G, and the H.",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bsk4au/google_trans_rights/kxgynbq/"
+    },
+    {
+      "id": "kxgyius",
+      "subreddit": "AnarchyChess",
+      "score": 115,
+      "body": "Google:\n\nhttps://preview.redd.it/faqpalolarrc1.png?width=347&format=pjpg&auto=webp&s=b63eada87f9ed28129d71952e3727a5712634ed8",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bsk4au/google_trans_rights/kxgyius/"
+    },
+    {
+      "id": "kxgyh48",
+      "subreddit": "AnarchyChess",
+      "score": 1,
+      "body": "Guys I don’t get it",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1brtmzm/guys_what_is_this_move_called/kxgyh48/"
+    },
+    {
+      "id": "kxgybnw",
+      "subreddit": "AnarchyChess",
+      "score": 1,
+      "body": "Google Power Nine.",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bs81u2/my_opponent_is_clearly_cheating_that_card_is/kxgybnw/"
+    },
+    {
+      "id": "kxgy9u4",
+      "subreddit": "AnarchyChess",
+      "score": 48,
+      "body": "\"What's trans rights?\"\n\n# >!*g e t s   f u c k i n '   t r a n s   b e a m e d!<",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bsk4au/google_trans_rights/kxgy9u4/"
+    },
+    {
+      "id": "kxgy7ea",
+      "subreddit": "AnarchyChess",
+      "score": 1,
+      "body": "Challenge it to a game of chess",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bslefd/what_do_i_do_in_this_position_guys_answer_time/kxgy7ea/"
+    },
+    {
+      "id": "kxgy73p",
+      "subreddit": "AnarchyChess",
+      "score": 1,
+      "body": "It's not forced you choose the brick yourself via your actions",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bsd468/is_it_really_anarchy_if_en_passant_is_forced/kxgy73p/"
+    },
+    {
+      "id": "kxgy5la",
+      "subreddit": "AnarchyChess",
+      "score": 1,
+      "body": "Goog Henry the VIII",
+      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1brtmzm/guys_what_is_this_move_called/kxgy5la/"
+    },
+    {
+      "id": "l2mb2zi",
+      "subreddit": "chess",
+      "score": 2,
+      "body": "Why not?",
+      "permalink": "https://www.reddit.com/r/chess/comments/1cka6ee/chessplus_seems_neat_has_anyone_here_played_it/l2mb2zi/"
+    },
+    {
+      "id": "l2mb2p1",
+      "subreddit": "chess",
+      "score": -2,
+      "body": "He doesn't get enough credit for all the games where he didn't cheat.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1ckayyi/how_was_hans_so_accurate_with_his_candidates/l2mb2p1/"
+    },
+    {
+      "id": "l2maz45",
+      "subreddit": "chess",
+      "score": 2,
+      "body": "What do you think about lichess hourly arena tournaments?",
+      "permalink": "https://www.reddit.com/r/chess/comments/1ck5mc1/why_the_f_do_people_play_on_chesscom/l2maz45/"
+    },
+    {
+      "id": "l2maw6u",
+      "subreddit": "chess",
+      "score": 9,
+      "body": "NO! The world championship is for classical chess. We already have World Rapid and Blitz.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1ckd74f/unpopular_opinion_the_world_cup_should_be_the/l2maw6u/"
+    },
+    {
+      "id": "l2matvm",
+      "subreddit": "chess",
+      "score": 25,
+      "body": "I don’t think it’s pretentious done the right way.\n\nTreat it like an extra curricular an activity like a club or society/fraternity. Chess.com loves hiring titled players, even though that’s 1 company people respect it a lot in general. \n\nPutting Mensa membership, to me, is pretentious because it doesn’t require any hard work to join. Being a title",
+      "permalink": "https://www.reddit.com/r/chess/comments/1ckcptf/would_youdo_you_put_your_chess_title_on_a_resume/l2matvm/"
+    },
+    {
+      "id": "l2marg4",
+      "subreddit": "chess",
+      "score": 6,
+      "body": "It's the only logical conclusion",
+      "permalink": "https://www.reddit.com/r/chess/comments/1ckayyi/how_was_hans_so_accurate_with_his_candidates/l2marg4/"
+    },
+    {
+      "id": "l2maq81",
+      "subreddit": "chess",
+      "score": 2,
+      "body": "There's no chance that the players would know all the engines moves from the tabiya position of the Max-Lange attack (or any other old school position).",
+      "permalink": "https://www.reddit.com/r/chess/comments/1ck6sbj/magnus_hikaru_and_vishy_headline_the_casablanca/l2maq81/"
+    },
+    {
+      "id": "l2mam2z",
+      "subreddit": "chess",
+      "score": 1,
+      "body": "This is a deflection tactic that makes use of a pin. It’s pretty cool. The queen is currently defending the e1 square so the rook can’t mate the white king. So you *deflect* the queen from its defense of the e1 square by checking with the queen. If the king moves to the corner it’s easy to see Re1+ next so the queen captures the queen. But you have",
+      "permalink": "https://www.reddit.com/r/chess/comments/1ciffby/mate_in_2_anyone_know_of_a_name_for_this_concept/l2mam2z/"
+    },
+    {
+      "id": "l2mak7c",
+      "subreddit": "chess",
+      "score": 12,
+      "body": "If 1...Rxc8, then 2. Qc2 threatening mate on h7. If 2...Rxc2, then 3. Rg8++",
+      "permalink": "https://www.reddit.com/r/chess/comments/1ck907u/mate_in_3_from_my_game/l2mak7c/"
+    },
+    {
+      "id": "l2mae7e",
+      "subreddit": "chess",
+      "score": 6,
+      "body": "Yep, my guess is that every position will be one that both players know.  Not sure its a great format considering there's a solid chance that there's a game where both players know all of the engine moves from that position from memory from studying the position and they just play out the whole game with perfect accuracy and no thinking.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1ck6sbj/magnus_hikaru_and_vishy_headline_the_casablanca/l2mae7e/"
+    },
+    {
+      "id": "l2maacw",
+      "subreddit": "chess",
+      "score": 1,
+      "body": "why did they keep referencing a trip to Norway?",
+      "permalink": "https://www.reddit.com/r/chess/comments/1cjyzk7/alexandra_botez_won_groupb_of_sardinia_world/l2maacw/"
+    },
+    {
+      "id": "l2ma5hk",
+      "subreddit": "chess",
+      "score": 46,
+      "body": "The current format of the world cup makes it as much of a rapid tournament as a classical tournament.\nIt shouldn't even give a spot for the candidates, imagine determining the winner of it.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1ckd74f/unpopular_opinion_the_world_cup_should_be_the/l2ma5hk/"
+    },
+    {
+      "id": "l2ma41a",
+      "subreddit": "chess",
+      "score": 7,
+      "body": "He's also known as a slow starter in tournaments which could contribute to him being in those situations",
+      "permalink": "https://www.reddit.com/r/chess/comments/1ck0cpq/which_player_is_the_sole_crown_owner_for_winning/l2ma41a/"
+    },
+    {
+      "id": "l2ma21b",
+      "subreddit": "chess",
+      "score": 9,
+      "body": "Are you factoring in that the current stockfish currently has an estimated Elo of about 3600? Stockfish 16 beats Magnus Carlsen about as often as Magnus Carlsen beats Andrea Botez. The fact that this gap is so huge is suggestive that Human GM eval skills are nowhere near optimal.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1ck33xj/would_a_2000_rated_player_be_able_to_beat_a_gm_in/l2ma21b/"
+    },
+    {
+      "id": "l2ma1ro",
+      "subreddit": "chess",
+      "score": 1,
+      "body": "That 15 move generated board sounds amazing. I want to see the best play that out so bad now.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1ck6sbj/magnus_hikaru_and_vishy_headline_the_casablanca/l2ma1ro/"
+    },
+    {
+      "id": "l2m9yly",
+      "subreddit": "chess",
+      "score": 1,
+      "body": "Really? Damnn :/ Thanks for letting know tho.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1cdf0oe/this_was_one_of_my_favorite_features/l2m9yly/"
+    },
+    {
+      "id": "l2m9ymv",
+      "subreddit": "chess",
+      "score": 1,
+      "body": "I have to be honest, I'm getting a little sick of these types of posts.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1ck33xj/would_a_2000_rated_player_be_able_to_beat_a_gm_in/l2m9ymv/"
+    },
+    {
+      "id": "l2m9y6s",
+      "subreddit": "chess",
+      "score": 2,
+      "body": "Looks (and plays) cool, but I'd never want to play a variant that requires you to buy a certain chess set in order to play it.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1cka6ee/chessplus_seems_neat_has_anyone_here_played_it/l2m9y6s/"
+    },
+    {
+      "id": "l2m9wsy",
+      "subreddit": "chess",
+      "score": 0,
+      "body": "I don't know what you are on mate. Yes it is telling me to run a review, but like that use to (at least for me) just show withouth me having to go on analysis, I am mainly a hyperbullet player, it takes too much time for me to analyse every game I play. This was a nice indicator, such as when I thought I played good but then 3 blunders appear, I ha",
+      "permalink": "https://www.reddit.com/r/chess/comments/1cdf0oe/this_was_one_of_my_favorite_features/l2m9wsy/"
+    },
+    {
+      "id": "l2m9s07",
+      "subreddit": "chess",
+      "score": 14,
+      "body": "And related, being up/down \"the exchange\" refers to a rook sacrificed for either a knight or bishop.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1cjto08/what_does_full_rook_mean/l2m9s07/"
+    },
+    {
+      "id": "l2m9mr9",
+      "subreddit": "chess",
+      "score": 1,
+      "body": "My first idea would be Carlsen's queen sacrifice against Karjakin in their 2016 World Championship match. \n\n[https://lichess.org/study/vENPCM25/Q6rgMdfD](https://lichess.org/study/vENPCM25/Q6rgMdfD) (the position arises after 49... Kh7)",
+      "permalink": "https://www.reddit.com/r/chess/comments/1ckcsw8/a_good_birthday_puzzle/l2m9mr9/"
+    },
+    {
+      "id": "l2m9gdr",
+      "subreddit": "chess",
+      "score": 9,
+      "body": "I can only imagine how much more complex everything would be, at the very least opposite colored bishop endgames no longer exist, and now the infamous “French bishop” also no longer exists",
+      "permalink": "https://www.reddit.com/r/chess/comments/1cka6ee/chessplus_seems_neat_has_anyone_here_played_it/l2m9gdr/"
+    },
+    {
+      "id": "l2m9eux",
+      "subreddit": "chess",
+      "score": 2,
+      "body": "Hunh, thats kind of annoying. just the fact it doesnt give me a quick analysis of my play. :|",
+      "permalink": "https://www.reddit.com/r/chess/comments/1cdf0oe/this_was_one_of_my_favorite_features/l2m9eux/"
+    },
+    {
+      "id": "l2m9dt2",
+      "subreddit": "chess",
+      "score": 11,
+      "body": "What if you had a phd and a GM title, you would be Dr. GM",
+      "permalink": "https://www.reddit.com/r/chess/comments/1ckcptf/would_youdo_you_put_your_chess_title_on_a_resume/l2m9dt2/"
+    },
+    {
+      "id": "l2m9c1f",
+      "subreddit": "chess",
+      "score": 3,
+      "body": "I hate that I just watched a full tik Tok video",
+      "permalink": "https://www.reddit.com/r/chess/comments/1cka6ee/chessplus_seems_neat_has_anyone_here_played_it/l2m9c1f/"
+    },
+    {
+      "id": "l3cz9dc",
+      "subreddit": "chess",
+      "score": 7,
+      "body": "I'm curious what is the bullying that Danny reportedly has done to who?",
+      "permalink": "https://www.reddit.com/r/chess/comments/1co4yiu/danny_rensch_commentary/l3cz9dc/"
+    },
+    {
+      "id": "l3cz80c",
+      "subreddit": "chess",
+      "score": 37,
+      "body": "At the end of the day, you are competing against humans. So, how demanding a game is depends on your opponent. I've seen people argue about which is more difficult chess or Go, and it always seemed silly because the difficulty will always be determined by your opponent and isn't inherent to the game.\n\nThough, I will say I have always found playing ",
+      "permalink": "https://www.reddit.com/r/chess/comments/1co6fhd/tyler1_explains_why_he_has_been_playing_chess/l3cz80c/"
+    },
+    {
+      "id": "l3cz6kw",
+      "subreddit": "chess",
+      "score": 13,
+      "body": "I mean a buy in tournament isn’t savory, but chess is 100% a skill game so I would not call a buy in chess tournament gambling. Poker also involves a lot of skill but still fundamentally involves random chance so it’s fair to still consider it gambling. Chess is only skill though",
+      "permalink": "https://www.reddit.com/r/chess/comments/1co0ct8/wr_chess_organizer_on_inviting_hans_niemann/l3cz6kw/"
+    },
+    {
+      "id": "l3cyx60",
+      "subreddit": "chess",
+      "score": 4,
+      "body": "Which is why people who run big companies generally do very little actual work.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1co4yiu/danny_rensch_commentary/l3cyx60/"
+    },
+    {
+      "id": "l3cywol",
+      "subreddit": "chess",
+      "score": 11,
+      "body": "Tl;dr : a very popular streamer got mad at his brother for beating him at chess about 10 months ago, he was a conplete begginer at the time. He just hit 1900 elo lol. While being a new father and being a top 0.1% league of legends player, which is really more of a curse than anything else",
+      "permalink": "https://www.reddit.com/r/chess/comments/1co6fhd/tyler1_explains_why_he_has_been_playing_chess/l3cywol/"
+    },
+    {
+      "id": "l3cyuzi",
+      "subreddit": "chess",
+      "score": 1,
+      "body": "Yeah, because pawn moves are irreversible, so it isn't just shuffling.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1cndpjc/so_confused_as_to_what_the_point_was/l3cyuzi/"
+    },
+    {
+      "id": "l3cynuu",
+      "subreddit": "chess",
+      "score": 2,
+      "body": "He's Chief Chess Officer, not Chief Executive Officer - a lot of people are very confused in here. His job is to promote chess and chess.com, not run the entire company.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1co4yiu/danny_rensch_commentary/l3cynuu/"
+    },
+    {
+      "id": "l3cylnr",
+      "subreddit": "chess",
+      "score": 1,
+      "body": "I don’t know what input I could give.  I think having a robotic arm  physically move a piece is super awesome, but cost prohibitive for me. Like maybe you could market it to chess clubs, like the members could take on the robot? Or put it in a downtown area, where you swipe a card for credits and play the robotic arm. And the card would remember yo",
+      "permalink": "https://www.reddit.com/r/chess/comments/1cff40p/smart_chess_board/l3cylnr/"
+    },
+    {
+      "id": "l3cyk3p",
+      "subreddit": "chess",
+      "score": 11,
+      "body": "Do not touch Dvoertsky’s Endgame Manual until you’re rated 2000 FIDE. Seriously.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1co9wbx/what_chess_books_to_read_as_a_new_player/l3cyk3p/"
+    },
+    {
+      "id": "l3cybcs",
+      "subreddit": "chess",
+      "score": 1,
+      "body": "Cute :)",
+      "permalink": "https://www.reddit.com/r/chess/comments/1co6fhd/tyler1_explains_why_he_has_been_playing_chess/l3cybcs/"
+    },
+    {
+      "id": "l3cy7wi",
+      "subreddit": "chess",
+      "score": 0,
+      "body": "nicest comment ever.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1co6fhd/tyler1_explains_why_he_has_been_playing_chess/l3cy7wi/"
+    },
+    {
+      "id": "l3cy3xs",
+      "subreddit": "chess",
+      "score": 3,
+      "body": "He’s so fucking annoying and arrogant. Can’t remember what event it was last year but he was borderline bullying Simon and it was very uncomfortable to watch, not just because everything he says is painfully unfunny",
+      "permalink": "https://www.reddit.com/r/chess/comments/1co4yiu/danny_rensch_commentary/l3cy3xs/"
+    },
+    {
+      "id": "l3cy0wk",
+      "subreddit": "chess",
+      "score": 2,
+      "body": "This hits the nail on the head",
+      "permalink": "https://www.reddit.com/r/chess/comments/1co4yiu/danny_rensch_commentary/l3cy0wk/"
+    },
+    {
+      "id": "l3cy09t",
+      "subreddit": "chess",
+      "score": 57,
+      "body": "Lucky me... I downloaded his last 500 games, and the cow looked pretty good. I tried it in blitz yesterday. Already beat a few 2300s :p\n\nHis sequence is pretty solid. I copy the first 6 moves when possible. I don't always castle as early as he does, and his opponents haven't started shoving the h pawn yet, which he'll need to address at some point.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1co6fhd/tyler1_explains_why_he_has_been_playing_chess/l3cy09t/"
+    },
+    {
+      "id": "l3cxjz2",
+      "subreddit": "chess",
+      "score": 5,
+      "body": "This. You get what you deserve.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1co0ct8/wr_chess_organizer_on_inviting_hans_niemann/l3cxjz2/"
+    },
+    {
+      "id": "l3cxg9u",
+      "subreddit": "chess",
+      "score": 1,
+      "body": "You're kidding, right? I'm 1550 and can mate with King and Rook in Bullet.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1cndpjc/so_confused_as_to_what_the_point_was/l3cxg9u/"
+    },
+    {
+      "id": "l3cxc9y",
+      "subreddit": "chess",
+      "score": 212,
+      "body": "I love Tyler1's viewpoint and the people who post his stuff here because it is always refreshing. For most people chess is this personal thing that says a lot about your intelligence. If you lose to someone, you must be dumber than your opponent. Not Tyler1. He recognizes that Chess is, like any other game, just a grind. No need to learn openings, ",
+      "permalink": "https://www.reddit.com/r/chess/comments/1co6fhd/tyler1_explains_why_he_has_been_playing_chess/l3cxc9y/"
+    },
+    {
+      "id": "l3cxcbm",
+      "subreddit": "chess",
+      "score": 3,
+      "body": "I found the whole production kinda difficult to watch, so i went chess.com and just watched the matches there \n\nIt means you can follow a match start to finish which I massively prefer to the way they jump between them",
+      "permalink": "https://www.reddit.com/r/chess/comments/1co4yiu/danny_rensch_commentary/l3cxcbm/"
+    },
+    {
+      "id": "l3cxbq4",
+      "subreddit": "chess",
+      "score": 1,
+      "body": "When you run the company, you get to decide where you are needed.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1co4yiu/danny_rensch_commentary/l3cxbq4/"
+    },
+    {
+      "id": "l3cxb8q",
+      "subreddit": "chess",
+      "score": 30,
+      "body": "FIDE National Arbiter here. Adjust your pieces on your time only. If you’re not happy with where you placed your pieces after a move, adjust them before hitting your clock.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1co6seq/can_you_adjust_your_pieces_after_you_make_a_legal/l3cxb8q/"
+    },
+    {
+      "id": "l3cx92j",
+      "subreddit": "chess",
+      "score": 40,
+      "body": "With money and power you get to bully people (as Danny has reportedly done), but you also get a lot of shit talking aimed in your direction. Let's not clutch our pearls overly hard for a preforming clown who makes millions a year.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1co4yiu/danny_rensch_commentary/l3cx92j/"
+    },
+    {
+      "id": "l3cx5ue",
+      "subreddit": "chess",
+      "score": -2,
+      "body": "Rensch and Hess are unwatchable \"oh my god look at the eval bar\" every 2 minutes. Like I'm trying to find chess explanations, not listen to drivel  \"wow what a move\" every other minute.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1co4yiu/danny_rensch_commentary/l3cx5ue/"
+    },
+    {
+      "id": "l3cx31j",
+      "subreddit": "chess",
+      "score": 8,
+      "body": "Be realistic. Do you really think he would be clowning around in public if he were really needed somewhere?",
+      "permalink": "https://www.reddit.com/r/chess/comments/1co4yiu/danny_rensch_commentary/l3cx31j/"
+    },
+    {
+      "id": "l3cwylt",
+      "subreddit": "chess",
+      "score": 1,
+      "body": "Chess\n\nOverwatch\n\nWeights",
+      "permalink": "https://www.reddit.com/r/chess/comments/1clyxmy/tyler1_reaches_1900_chesscom_rating/l3cwylt/"
+    },
+    {
+      "id": "l42z2st",
+      "subreddit": "chess",
+      "score": 1,
+      "body": "he used the dumbest analogy possible so I'm not sure if he's actually a tennis fan, if he thinks not participating in meme formats like blindfold is comparable to not participating in grand slams",
+      "permalink": "https://www.reddit.com/r/chess/comments/1crv56q/why_is_the_20_year_dominance_important_in_magnus/l42z2st/"
+    },
+    {
+      "id": "l42yz42",
+      "subreddit": "chess",
+      "score": 1,
+      "body": "comparing meme formats to grand slams... how is this garbage upvoted LMAO",
+      "permalink": "https://www.reddit.com/r/chess/comments/1crv56q/why_is_the_20_year_dominance_important_in_magnus/l42yz42/"
+    },
+    {
+      "id": "l42yv7g",
+      "subreddit": "chess",
+      "score": 2,
+      "body": "I’m not sure why you’re confused by Levy, or anyone for that matter, not understanding their position in a live game as deeply as Stockfish does.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1cs6lxx/tactics_positional_review_im_confused_lol/l42yv7g/"
+    },
+    {
+      "id": "l42yohb",
+      "subreddit": "chess",
+      "score": 1,
+      "body": "The definition of technique.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1cs616j/hikaru_strikes_again_wins_late_titled_tuesday/l42yohb/"
+    },
+    {
+      "id": "l42ymhb",
+      "subreddit": "chess",
+      "score": 8,
+      "body": "Classical rating and blitz ratings are pretty closely correlated. In this case, his FIDE blitz rating is 2396. For reference, the 3 people above him are 2703, 2681, and 2874.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1crxi9o/hikaru_wins_early_titled_tuesday_with_10511_on/l42ymhb/"
+    },
+    {
+      "id": "l42ym8p",
+      "subreddit": "chess",
+      "score": 1,
+      "body": ">I think it results in a pretty good position\n\nLol",
+      "permalink": "https://www.reddit.com/r/chess/comments/1cro3xo/magnus_carlsens_thoughts_on_the_cow_opening/l42ym8p/"
+    },
+    {
+      "id": "l42ylrw",
+      "subreddit": "chess",
+      "score": 15,
+      "body": "What rating are you, what time control do you play, and what are your current approaches?\n\nEven better, do you have some example games you can link?\n\nThe basic advice is just to play solidly, try to simplify by trading material, etc",
+      "permalink": "https://www.reddit.com/r/chess/comments/1cs6nbu/converting_winning_positions/l42ylrw/"
+    },
+    {
+      "id": "l42yhv7",
+      "subreddit": "chess",
+      "score": 7,
+      "body": "CR7 has more assists in the champions league than Messi too you know man. He is clearly the best player in the history of the Champions league, which is the toughest competition in the entire sport. Not to mention successfully winning league titles as the best player in the 3 best leagues in Europe. \n\nPerfectly fine to say Messi is better but to su",
+      "permalink": "https://www.reddit.com/r/chess/comments/1crv56q/why_is_the_20_year_dominance_important_in_magnus/l42yhv7/"
+    },
+    {
+      "id": "l42yffv",
+      "subreddit": "chess",
+      "score": 2,
+      "body": "Blitz and rapid was seen the same way in his day. There weren't even FIDE ratings for those.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1crv56q/why_is_the_20_year_dominance_important_in_magnus/l42yffv/"
+    },
+    {
+      "id": "l42yegi",
+      "subreddit": "chess",
+      "score": 0,
+      "body": "Oh no, the horror.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1co6fhd/tyler1_explains_why_he_has_been_playing_chess/l42yegi/"
+    },
+    {
+      "id": "l42y9if",
+      "subreddit": "chess",
+      "score": 2,
+      "body": "> There used to be a few rapid and blindfold events per year that he used to miss.\n\nThis is such a weird argument. Why would he travel to meme events like this?",
+      "permalink": "https://www.reddit.com/r/chess/comments/1crv56q/why_is_the_20_year_dominance_important_in_magnus/l42y9if/"
+    },
+    {
+      "id": "l42y8do",
+      "subreddit": "chess",
+      "score": 1,
+      "body": "Money is a hell of a drug.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1crl35u/i_think_hikaru_is_losing_it/l42y8do/"
+    },
+    {
+      "id": "l42y646",
+      "subreddit": "chess",
+      "score": 2,
+      "body": "Kasparov also had a bigger lead over his competitors",
+      "permalink": "https://www.reddit.com/r/chess/comments/1crv56q/why_is_the_20_year_dominance_important_in_magnus/l42y646/"
+    },
+    {
+      "id": "l42y3ht",
+      "subreddit": "chess",
+      "score": 1,
+      "body": "For your notation?",
+      "permalink": "https://www.reddit.com/r/chess/comments/1cs6rr9/am_i_going_to_hell_for_this_new_jersey_state/l42y3ht/"
+    },
+    {
+      "id": "l42y2ma",
+      "subreddit": "chess",
+      "score": 1,
+      "body": "Qa4 followed by rook to b6?",
+      "permalink": "https://www.reddit.com/r/chess/comments/1crv5g8/can_anyone_find_mate_in_2_for_white/l42y2ma/"
+    },
+    {
+      "id": "l42y1ym",
+      "subreddit": "chess",
+      "score": 17,
+      "body": "He is still the World Champion in Blitz and Rapid.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1cro3xo/magnus_carlsens_thoughts_on_the_cow_opening/l42y1ym/"
+    },
+    {
+      "id": "l42xval",
+      "subreddit": "chess",
+      "score": 1,
+      "body": "Are you sure about that? Because I am 99.98021% sure that Penguin_scrotum is not a bot.\n\n---\n\n^(I am a neural network being trained to detect spammers | Summon me with !isbot <username> |) ^(/r/spambotdetector |) [^(Optout)](https://www.reddit.com/message/compose?to=whynotcollegeboard&subject=!optout&message=!optout) ^(|) [^(Original Github)](https",
+      "permalink": "https://www.reddit.com/r/chess/comments/1crl35u/i_think_hikaru_is_losing_it/l42xval/"
+    },
+    {
+      "id": "l42xuvt",
+      "subreddit": "chess",
+      "score": 2,
+      "body": "That's not the London.",
+      "permalink": "https://www.reddit.com/r/chess/comments/1cs2f9d/which_opening_destroys_the_london_system/l42xuvt/"
+    },
+    {
+      "id": "l42xt3t",
+      "subreddit": "chess",
+      "score": 1,
+      "body": "Bad bot",
+      "permalink": "https://www.reddit.com/r/chess/comments/1crl35u/i_think_hikaru_is_losing_it/l42xt3t/"
+    },
+    {
+      "id": "l42xonm",
+      "subreddit": "chess",
+      "score": 3,
+      "body": "The non--absolute-top players have many avenues to monetize. Coaching is the easiest and most consistent, I think Shankland charges like $150/hr. Streaming for most don't make much, but they should do it anyway. There are many successful content creators who make YT content taken from their livestreams. Making courses is also a nice bit of cash on ",
+      "permalink": "https://www.reddit.com/r/chess/comments/1crphvt/super_gm_jorden_van_foreest_reveals_the_financial/l42xonm/"
+    },
+    {
+      "id": "l42xju7",
+      "subreddit": "chess",
+      "score": 1,
+      "body": "Cmon bro, that's a beginner tactic everyone learns",
+      "permalink": "https://www.reddit.com/r/chess/comments/1cs6rr9/am_i_going_to_hell_for_this_new_jersey_state/l42xju7/"
+    },
+    {
+      "id": "l42xdpw",
+      "subreddit": "chess",
+      "score": 1,
+      "body": "Your submission was removed by the moderators:\n\n**Low-Quality submissions are not allowed.**\n\nSubmissions should promote interesting discussion on chess itself, its culture, or its history. Some [specific types of content](https://www.reddit.com/r/chess/wiki/rules#wiki_rule_3_-_low-quality_submissions_are_not_allowed.) are banned because they tend ",
+      "permalink": "https://www.reddit.com/r/chess/comments/1crys0j/poll_will_magnus_carlsen_retire_as_number_one/l42xdpw/"
+    },
+    {
+      "id": "l42x3sh",
+      "subreddit": "chess",
+      "score": 1,
+      "body": "Your submission was removed by the moderators:\n\nRemoved because we don't allow memes/jokes (feel free to submit to /r/anarchychess).\n\n\n\n&nbsp;\n\nYou can read the full [rules of /r/chess here](https://www.reddit.com/r/chess/wiki/rules). If you have any questions or concerns about this moderator action, please [message the moderators](https://www.redd",
+      "permalink": "https://www.reddit.com/r/chess/comments/1cs2frp/caedrel_finds_mate_in_one/l42x3sh/"
+    },
+    {
+      "id": "l42x1fl",
+      "subreddit": "chess",
+      "score": 6,
+      "body": "Also if you want to click through the games (not in realtime) the website has an archive link [https://tcec-chess.com/#div=1ubcb&game=1&season=26](https://tcec-chess.com/#div=1ubcb&game=1&season=26)",
+      "permalink": "https://www.reddit.com/r/chess/comments/1cry4z4/stockfish_vs_leela_tcec_superfinal/l42x1fl/"
+    },
+    {
+      "id": "l42wxkw",
+      "subreddit": "chess",
+      "score": 42,
+      "body": "One idea I've heard before that was given by a strong GM is to take the winning position and play it out against an engine until you can reliably defeat it.\n\n\nYour winning conversion technique can't help but improve if you do this over and over again as the engines are so unforgiving if you go down a wrong path.\n\n\nHope this helps!",
+      "permalink": "https://www.reddit.com/r/chess/comments/1cs6nbu/converting_winning_positions/l42wxkw/"
+    }
+  ],
+  "meme_taxonomy": {
+    "en_passant": {
+      "fide_legal": true,
+      "fide_rule": "Article 3.7d (capture of a pawn advancing two squares on an adjacent file)",
+      "psychology": "Rule-knowledge check + r/AnarchyChess cultural compulsion",
+      "statistical_fun_driver": "Surprise tactical capture + rule-confusion tilt"
+    },
+    "bongcloud_attack": {
+      "fide_legal": true,
+      "fide_rule": "1. e4 e5 2. Ke2 (legal king move, forfeits castling rights)",
+      "psychology": "Ego disrespect & theory invalidation",
+      "statistical_fun_driver": "High early eval deficit (-1.5) creating comeback tension"
+    },
+    "oh_no_my_queen": {
+      "fide_legal": true,
+      "fide_rule": "Intentional queen sacrifice leading to forced mate or decisive tactic",
+      "psychology": "Greed bait & calculation hubris",
+      "statistical_fun_driver": "Sharpest eval swing (+9 material trap -> forced mate)"
+    },
+    "the_rook_sacrifice": {
+      "fide_legal": true,
+      "fide_rule": "Exchange or full rook sacrifice for king-safety collapse",
+      "psychology": "Adrenaline hype & defensive panic",
+      "statistical_fun_driver": "High eval volatility and king-hunt tactical density"
+    },
+    "smothered_mate": {
+      "fide_legal": true,
+      "fide_rule": "Knight checkmate where enemy king is surrounded by its own pieces",
+      "psychology": "Aesthetic humiliation via queen-sac prelude",
+      "statistical_fun_driver": "Climax of sacrificial combo"
+    },
+    "knight_underpromotion": {
+      "fide_legal": true,
+      "fide_rule": "Article 3.7e (pawn promotion to Knight, Rook, or Bishop)",
+      "psychology": "Style dominance or stalemate avoidance",
+      "statistical_fun_driver": "Precision finish in winning endgame"
+    },
+    "hope_chess_and_stalemate_trap": {
+      "fide_legal": true,
+      "fide_rule": "Legal defensive resource exploiting opponent's premove or greed",
+      "psychology": "False-hope tension & anti-tilt comeback",
+      "statistical_fun_driver": "Massive win-probability reversal from lost positions"
+    },
+    "mittens_psychological_banter": {
+      "fide_legal": true,
+      "fide_rule": "In-game chat/persona layer paired with sharp tactical play",
+      "psychology": "Calm, cute menace amplifying clock pressure",
+      "statistical_fun_driver": "Sustained psychological pressure across all game phases"
+    }
+  },
+  "banter_bank": [
+    {
+      "id": "bn_001",
+      "text": "Google en passant.",
+      "trigger_event": "en_passant",
+      "target_tier": "All",
+      "clock_tell": "any",
+      "tone": "r_anarchychess_zealot",
+      "corpus_source": "r/AnarchyChess"
+    },
+    {
+      "id": "bn_002",
+      "text": "Holy hell.",
+      "trigger_event": "en_passant",
+      "target_tier": "All",
+      "clock_tell": "snap_move",
+      "tone": "r_anarchychess_zealot",
+      "corpus_source": "r/AnarchyChess"
+    },
+    {
+      "id": "bn_003",
+      "text": "New response just dropped.",
+      "trigger_event": "en_passant",
+      "target_tier": "All",
+      "clock_tell": "any",
+      "tone": "r_anarchychess_zealot",
+      "corpus_source": "r/AnarchyChess"
+    },
+    {
+      "id": "bn_004",
+      "text": "Actual zombie.",
+      "trigger_event": "en_passant",
+      "target_tier": "Intermediate",
+      "clock_tell": "long_tank",
+      "tone": "r_anarchychess_zealot",
+      "corpus_source": "r/AnarchyChess"
+    },
+    {
+      "id": "bn_005",
+      "text": "Call the arbiter.",
+      "trigger_event": "en_passant",
+      "target_tier": "Club",
+      "clock_tell": "blunder_panic",
+      "tone": "r_anarchychess_zealot",
+      "corpus_source": "r/AnarchyChess"
+    },
+    {
+      "id": "bn_006",
+      "text": "En passant is forced. I do not make the rules.",
+      "trigger_event": "en_passant",
+      "target_tier": "All",
+      "clock_tell": "snap_move",
+      "tone": "r_anarchychess_zealot",
+      "corpus_source": "r/AnarchyChess"
+    },
+    {
+      "id": "bn_007",
+      "text": "You saw the pawn jump two squares and thought you were safe?",
+      "trigger_event": "en_passant",
+      "target_tier": "Beginner",
+      "clock_tell": "any",
+      "tone": "r_anarchychess_zealot",
+      "corpus_source": "r/AnarchyChess"
+    },
+    {
+      "id": "bn_008",
+      "text": "The French move strikes again.",
+      "trigger_event": "en_passant",
+      "target_tier": "Intermediate",
+      "clock_tell": "any",
+      "tone": "r_anarchychess_zealot",
+      "corpus_source": "r/AnarchyChess"
+    },
+    {
+      "id": "bn_009",
+      "text": "Brick check: you actually played it. Respect.",
+      "trigger_event": "en_passant",
+      "target_tier": "Club",
+      "clock_tell": "snap_move",
+      "tone": "r_anarchychess_zealot",
+      "corpus_source": "r/AnarchyChess"
+    },
+    {
+      "id": "bn_010",
+      "text": "Declining en passant is illegal in spirit.",
+      "trigger_event": "en_passant",
+      "target_tier": "All",
+      "clock_tell": "long_tank",
+      "tone": "r_anarchychess_zealot",
+      "corpus_source": "r/AnarchyChess"
+    },
+    {
+      "id": "bn_011",
+      "text": "Wait, did you just spend 20 seconds wondering how that pawn died?",
+      "trigger_event": "en_passant",
+      "target_tier": "Beginner",
+      "clock_tell": "long_tank",
+      "tone": "r_anarchychess_zealot",
+      "corpus_source": "r/AnarchyChess"
+    },
+    {
+      "id": "bn_012",
+      "text": "Yes, that capture is 100% legal FIDE chess.",
+      "trigger_event": "en_passant",
+      "target_tier": "Beginner",
+      "clock_tell": "blunder_panic",
+      "tone": "r_anarchychess_zealot",
+      "corpus_source": "r/AnarchyChess"
+    },
+    {
+      "id": "bn_013",
+      "text": "Pawn evaporation complete.",
+      "trigger_event": "en_passant",
+      "target_tier": "Intermediate",
+      "clock_tell": "any",
+      "tone": "r_anarchychess_zealot",
+      "corpus_source": "r/AnarchyChess"
+    },
+    {
+      "id": "bn_014",
+      "text": "AnarchyChess sends its regards.",
+      "trigger_event": "en_passant",
+      "target_tier": "All",
+      "clock_tell": "snap_move",
+      "tone": "r_anarchychess_zealot",
+      "corpus_source": "r/AnarchyChess"
+    },
+    {
+      "id": "bn_015",
+      "text": "You pushed two squares. You knew the risk.",
+      "trigger_event": "en_passant",
+      "target_tier": "Shark",
+      "clock_tell": "any",
+      "tone": "r_anarchychess_zealot",
+      "corpus_source": "r/AnarchyChess"
+    },
+    {
+      "id": "bn_016",
+      "text": "En passant checkmate is the highest form of art.",
+      "trigger_event": "en_passant",
+      "target_tier": "Club",
+      "clock_tell": "snap_move",
+      "tone": "r_anarchychess_zealot",
+      "corpus_source": "r/AnarchyChess"
+    },
+    {
+      "id": "bn_017",
+      "text": "Do not report me for hacking; look up rule 3.7d.",
+      "trigger_event": "en_passant",
+      "target_tier": "Beginner",
+      "clock_tell": "blunder_panic",
+      "tone": "r_anarchychess_zealot",
+      "corpus_source": "r/AnarchyChess"
+    },
+    {
+      "id": "bn_018",
+      "text": "The diagonal ghost pawn claims another victim.",
+      "trigger_event": "en_passant",
+      "target_tier": "Intermediate",
+      "clock_tell": "any",
+      "tone": "r_anarchychess_zealot",
+      "corpus_source": "r/AnarchyChess"
+    },
+    {
+      "id": "bn_019",
+      "text": "AND HE SACRIFICES... THE ROOK!",
+      "trigger_event": "rook_sacrifice",
+      "target_tier": "All",
+      "clock_tell": "snap_move",
+      "tone": "gotham_hype",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_020",
+      "text": "THE ROOOOOOK!",
+      "trigger_event": "rook_sacrifice",
+      "target_tier": "All",
+      "clock_tell": "snap_move",
+      "tone": "gotham_hype",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_021",
+      "text": "Tell me you did not just hang a full rook—oh wait, it is a tactic.",
+      "trigger_event": "rook_sacrifice",
+      "target_tier": "Intermediate",
+      "clock_tell": "any",
+      "tone": "gotham_hype",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_022",
+      "text": "Levy is screaming somewhere right now.",
+      "trigger_event": "rook_sacrifice",
+      "target_tier": "All",
+      "clock_tell": "any",
+      "tone": "gotham_hype",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_023",
+      "text": "Rook takes, check, everything collapses.",
+      "trigger_event": "rook_sacrifice",
+      "target_tier": "Club",
+      "clock_tell": "snap_move",
+      "tone": "gotham_hype",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_024",
+      "text": "Why keep a rook on a1 when it can die for glory?",
+      "trigger_event": "rook_sacrifice",
+      "target_tier": "Intermediate",
+      "clock_tell": "any",
+      "tone": "gotham_hype",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_025",
+      "text": "You took the free rook. That was your first mistake.",
+      "trigger_event": "rook_sacrifice",
+      "target_tier": "All",
+      "clock_tell": "snap_move",
+      "tone": "gotham_hype",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_026",
+      "text": "Calculated? Maybe. Loud? Definitely.",
+      "trigger_event": "rook_sacrifice",
+      "target_tier": "Club",
+      "clock_tell": "any",
+      "tone": "gotham_hype",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_027",
+      "text": "My rook had one job: explode on your king's doorstep.",
+      "trigger_event": "rook_sacrifice",
+      "target_tier": "Shark",
+      "clock_tell": "snap_move",
+      "tone": "gotham_hype",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_028",
+      "text": "Enjoy the extra five points of material for the next three moves.",
+      "trigger_event": "rook_sacrifice",
+      "target_tier": "Intermediate",
+      "clock_tell": "long_tank",
+      "tone": "gotham_hype",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_029",
+      "text": "That rook was poisoned and you ate the whole plate.",
+      "trigger_event": "rook_sacrifice",
+      "target_tier": "Beginner",
+      "clock_tell": "snap_move",
+      "tone": "gotham_hype",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_030",
+      "text": "Wait, why are you thinking? It is a free rook, take it!",
+      "trigger_event": "rook_sacrifice",
+      "target_tier": "Club",
+      "clock_tell": "long_tank",
+      "tone": "gotham_hype",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_031",
+      "text": "Rook sacrifice on h7: classic Sunday morning violence.",
+      "trigger_event": "rook_sacrifice",
+      "target_tier": "Shark",
+      "clock_tell": "any",
+      "tone": "gotham_hype",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_032",
+      "text": "Exchange? No, full rook donation with interest.",
+      "trigger_event": "rook_sacrifice",
+      "target_tier": "Intermediate",
+      "clock_tell": "any",
+      "tone": "gotham_hype",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_033",
+      "text": "You thought my rook was hanging. My rook thought you were gullible.",
+      "trigger_event": "rook_sacrifice",
+      "target_tier": "All",
+      "clock_tell": "any",
+      "tone": "gotham_hype",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_034",
+      "text": "Stockfish approves, and my heart rate is 160.",
+      "trigger_event": "rook_sacrifice",
+      "target_tier": "Club",
+      "clock_tell": "blunder_panic",
+      "tone": "gotham_hype",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_035",
+      "text": "One rook down, infinite initiative up.",
+      "trigger_event": "rook_sacrifice",
+      "target_tier": "Shark",
+      "clock_tell": "any",
+      "tone": "gotham_hype",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_036",
+      "text": "The rook has left the building.",
+      "trigger_event": "rook_sacrifice",
+      "target_tier": "All",
+      "clock_tell": "snap_move",
+      "tone": "gotham_hype",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_037",
+      "text": "Oh no, my queen!",
+      "trigger_event": "queen_trap_bait",
+      "target_tier": "All",
+      "clock_tell": "snap_move",
+      "tone": "eric_rosen_deadpan",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_038",
+      "text": "Oh no, my queen... anyway.",
+      "trigger_event": "queen_trap_bait",
+      "target_tier": "All",
+      "clock_tell": "snap_move",
+      "tone": "eric_rosen_deadpan",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_039",
+      "text": "Wait, did I just blunder my queen? Or did I?",
+      "trigger_event": "queen_trap_bait",
+      "target_tier": "Intermediate",
+      "clock_tell": "any",
+      "tone": "eric_rosen_deadpan",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_040",
+      "text": "Go ahead, take the queen. I dare you.",
+      "trigger_event": "queen_trap_bait",
+      "target_tier": "All",
+      "clock_tell": "long_tank",
+      "tone": "eric_rosen_deadpan",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_041",
+      "text": "It is totally a mouse slip. Please capture it.",
+      "trigger_event": "queen_trap_bait",
+      "target_tier": "Beginner",
+      "clock_tell": "any",
+      "tone": "eric_rosen_deadpan",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_042",
+      "text": "Oh no, my queen is completely undefended. How tragic.",
+      "trigger_event": "queen_trap_bait",
+      "target_tier": "Intermediate",
+      "clock_tell": "snap_move",
+      "tone": "eric_rosen_deadpan",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_043",
+      "text": "You took the queen! Now look at your king.",
+      "trigger_event": "queen_trap_bait",
+      "target_tier": "All",
+      "clock_tell": "snap_move",
+      "tone": "eric_rosen_deadpan",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_044",
+      "text": "Eric Rosen sends his warmest regards.",
+      "trigger_event": "queen_trap_bait",
+      "target_tier": "Club",
+      "clock_tell": "any",
+      "tone": "eric_rosen_deadpan",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_045",
+      "text": "Never trust a quiet 'oh no' in the opening.",
+      "trigger_event": "queen_trap_bait",
+      "target_tier": "Club",
+      "clock_tell": "long_tank",
+      "tone": "eric_rosen_deadpan",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_046",
+      "text": "That queen was a decoy and you fell for it in 0.4 seconds.",
+      "trigger_event": "queen_trap_bait",
+      "target_tier": "Intermediate",
+      "clock_tell": "rage_premove",
+      "tone": "eric_rosen_deadpan",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_047",
+      "text": "Greed is a terrible chess coach.",
+      "trigger_event": "queen_trap_bait",
+      "target_tier": "Beginner",
+      "clock_tell": "snap_move",
+      "tone": "eric_rosen_deadpan",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_048",
+      "text": "You saw nine points of material and stopped calculating.",
+      "trigger_event": "queen_trap_bait",
+      "target_tier": "Club",
+      "clock_tell": "snap_move",
+      "tone": "eric_rosen_deadpan",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_049",
+      "text": "Stafford vibes: down a queen, up a checkmate.",
+      "trigger_event": "queen_trap_bait",
+      "target_tier": "Shark",
+      "clock_tell": "any",
+      "tone": "eric_rosen_deadpan",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_050",
+      "text": "If I say 'oh no', you should probably check the back rank.",
+      "trigger_event": "queen_trap_bait",
+      "target_tier": "Intermediate",
+      "clock_tell": "blunder_panic",
+      "tone": "eric_rosen_deadpan",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_051",
+      "text": "Congratulations on winning the queen. Good luck surviving.",
+      "trigger_event": "queen_trap_bait",
+      "target_tier": "All",
+      "clock_tell": "snap_move",
+      "tone": "eric_rosen_deadpan",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_052",
+      "text": "Hope chess? No, this is a mathematically verified trap.",
+      "trigger_event": "queen_trap_bait",
+      "target_tier": "Shark",
+      "clock_tell": "any",
+      "tone": "eric_rosen_deadpan",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_053",
+      "text": "Your cursor hovered over my queen so fast.",
+      "trigger_event": "queen_trap_bait",
+      "target_tier": "Beginner",
+      "clock_tell": "snap_move",
+      "tone": "eric_rosen_deadpan",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_054",
+      "text": "Every square around your king just turned red.",
+      "trigger_event": "queen_trap_bait",
+      "target_tier": "Club",
+      "clock_tell": "blunder_panic",
+      "tone": "eric_rosen_deadpan",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_055",
+      "text": "You traded your dignity for a queen.",
+      "trigger_event": "queen_trap_bait",
+      "target_tier": "Intermediate",
+      "clock_tell": "any",
+      "tone": "eric_rosen_deadpan",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_056",
+      "text": "I am smiling politely while you calculate why you are lost.",
+      "trigger_event": "queen_trap_bait",
+      "target_tier": "Shark",
+      "clock_tell": "long_tank",
+      "tone": "eric_rosen_deadpan",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_057",
+      "text": "Ke2. The king must lead from the front.",
+      "trigger_event": "bongcloud_opening",
+      "target_tier": "All",
+      "clock_tell": "snap_move",
+      "tone": "hikaru_troll",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_058",
+      "text": "Bongcloud accepted. Now we play real chess.",
+      "trigger_event": "bongcloud_opening",
+      "target_tier": "All",
+      "clock_tell": "any",
+      "tone": "hikaru_troll",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_059",
+      "text": "Castling is overrated anyway.",
+      "trigger_event": "bongcloud_opening",
+      "target_tier": "Intermediate",
+      "clock_tell": "any",
+      "tone": "hikaru_troll",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_060",
+      "text": "My king is already developing toward the endgame.",
+      "trigger_event": "bongcloud_opening",
+      "target_tier": "Club",
+      "clock_tell": "any",
+      "tone": "hikaru_troll",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_061",
+      "text": "You prepared 15 moves of theory for e4, and I played Ke2.",
+      "trigger_event": "bongcloud_opening",
+      "target_tier": "Shark",
+      "clock_tell": "long_tank",
+      "tone": "hikaru_troll",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_062",
+      "text": "Why are you tanking on move 2 against Ke2?",
+      "trigger_event": "bongcloud_opening",
+      "target_tier": "All",
+      "clock_tell": "long_tank",
+      "tone": "hikaru_troll",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_063",
+      "text": "Hikaru won a titled arena with this. You are in danger.",
+      "trigger_event": "bongcloud_opening",
+      "target_tier": "Intermediate",
+      "clock_tell": "any",
+      "tone": "hikaru_troll",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_064",
+      "text": "The king is an active piece. Use it.",
+      "trigger_event": "bongcloud_opening",
+      "target_tier": "Beginner",
+      "clock_tell": "any",
+      "tone": "hikaru_troll",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_065",
+      "text": "Imagine losing to a king on e2.",
+      "trigger_event": "bongcloud_opening",
+      "target_tier": "All",
+      "clock_tell": "any",
+      "tone": "hikaru_troll",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_066",
+      "text": "Development? My king is on e2, what more do you want?",
+      "trigger_event": "bongcloud_opening",
+      "target_tier": "Club",
+      "clock_tell": "any",
+      "tone": "hikaru_troll",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_067",
+      "text": "Psychological damage: +100. Engine eval: -1.5. Worth it.",
+      "trigger_event": "bongcloud_opening",
+      "target_tier": "Shark",
+      "clock_tell": "any",
+      "tone": "hikaru_troll",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_068",
+      "text": "You are supposed to resign out of respect for Ke2.",
+      "trigger_event": "bongcloud_opening",
+      "target_tier": "Beginner",
+      "clock_tell": "any",
+      "tone": "hikaru_troll",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_069",
+      "text": "Premove Ke2 is the peak of human civilization.",
+      "trigger_event": "bongcloud_opening",
+      "target_tier": "All",
+      "clock_tell": "rage_premove",
+      "tone": "hikaru_troll",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_070",
+      "text": "My king is braver than your entire army.",
+      "trigger_event": "bongcloud_opening",
+      "target_tier": "Intermediate",
+      "clock_tell": "any",
+      "tone": "hikaru_troll",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_071",
+      "text": "Theory ends here. Chaos begins.",
+      "trigger_event": "bongcloud_opening",
+      "target_tier": "Club",
+      "clock_tell": "any",
+      "tone": "hikaru_troll",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_072",
+      "text": "Double Bongcloud? A gentleman's agreement.",
+      "trigger_event": "bongcloud_opening",
+      "target_tier": "All",
+      "clock_tell": "snap_move",
+      "tone": "hikaru_troll",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_073",
+      "text": "Meow. That move was adorable.",
+      "trigger_event": "mittens_psyop",
+      "target_tier": "All",
+      "clock_tell": "any",
+      "tone": "mittens_menace",
+      "corpus_source": "yt:wmdcRBonbVc"
+    },
+    {
+      "id": "bn_074",
+      "text": "I am just a little kitten. Why are you sweating?",
+      "trigger_event": "mittens_psyop",
+      "target_tier": "All",
+      "clock_tell": "long_tank",
+      "tone": "mittens_menace",
+      "corpus_source": "yt:wmdcRBonbVc"
+    },
+    {
+      "id": "bn_075",
+      "text": "Purr... your king looks cold over there.",
+      "trigger_event": "mittens_psyop",
+      "target_tier": "Intermediate",
+      "clock_tell": "any",
+      "tone": "mittens_menace",
+      "corpus_source": "yt:wmdcRBonbVc"
+    },
+    {
+      "id": "bn_076",
+      "text": "Hehe, did you think you were winning?",
+      "trigger_event": "mittens_psyop",
+      "target_tier": "All",
+      "clock_tell": "blunder_panic",
+      "tone": "mittens_menace",
+      "corpus_source": "yt:wmdcRBonbVc"
+    },
+    {
+      "id": "bn_077",
+      "text": "I like yarn, naps, and crushing your hopes in 40 moves.",
+      "trigger_event": "mittens_psyop",
+      "target_tier": "Club",
+      "clock_tell": "any",
+      "tone": "mittens_menace",
+      "corpus_source": "yt:wmdcRBonbVc"
+    },
+    {
+      "id": "bn_078",
+      "text": "Meow! You spent a whole minute on that?",
+      "trigger_event": "mittens_psyop",
+      "target_tier": "All",
+      "clock_tell": "long_tank",
+      "tone": "mittens_menace",
+      "corpus_source": "yt:wmdcRBonbVc"
+    },
+    {
+      "id": "bn_079",
+      "text": "Such a nice little pawn structure. Would be a shame if something happened to it.",
+      "trigger_event": "mittens_psyop",
+      "target_tier": "Intermediate",
+      "clock_tell": "any",
+      "tone": "mittens_menace",
+      "corpus_source": "yt:wmdcRBonbVc"
+    },
+    {
+      "id": "bn_080",
+      "text": "I am only 1 Elo, I promise. Keep playing.",
+      "trigger_event": "mittens_psyop",
+      "target_tier": "Beginner",
+      "clock_tell": "any",
+      "tone": "mittens_menace",
+      "corpus_source": "yt:wmdcRBonbVc"
+    },
+    {
+      "id": "bn_081",
+      "text": "Purr... I see mate in 14, do you?",
+      "trigger_event": "mittens_psyop",
+      "target_tier": "Shark",
+      "clock_tell": "any",
+      "tone": "mittens_menace",
+      "corpus_source": "yt:wmdcRBonbVc"
+    },
+    {
+      "id": "bn_082",
+      "text": "Your premove was cute. Try again.",
+      "trigger_event": "mittens_psyop",
+      "target_tier": "All",
+      "clock_tell": "rage_premove",
+      "tone": "mittens_menace",
+      "corpus_source": "yt:wmdcRBonbVc"
+    },
+    {
+      "id": "bn_083",
+      "text": "Meow. That blunder tasted like tuna.",
+      "trigger_event": "mittens_psyop",
+      "target_tier": "Beginner",
+      "clock_tell": "blunder_panic",
+      "tone": "mittens_menace",
+      "corpus_source": "yt:wmdcRBonbVc"
+    },
+    {
+      "id": "bn_084",
+      "text": "Why did your eval bar just fall off a cliff?",
+      "trigger_event": "mittens_psyop",
+      "target_tier": "Intermediate",
+      "clock_tell": "blunder_panic",
+      "tone": "mittens_menace",
+      "corpus_source": "yt:wmdcRBonbVc"
+    },
+    {
+      "id": "bn_085",
+      "text": "I do not get tilted. I am a cat.",
+      "trigger_event": "mittens_psyop",
+      "target_tier": "All",
+      "clock_tell": "any",
+      "tone": "mittens_menace",
+      "corpus_source": "yt:wmdcRBonbVc"
+    },
+    {
+      "id": "bn_086",
+      "text": "Pat pat. Good try on that tactic.",
+      "trigger_event": "mittens_psyop",
+      "target_tier": "Club",
+      "clock_tell": "any",
+      "tone": "mittens_menace",
+      "corpus_source": "yt:wmdcRBonbVc"
+    },
+    {
+      "id": "bn_087",
+      "text": "Meow? You missed the intermediate check.",
+      "trigger_event": "mittens_psyop",
+      "target_tier": "Shark",
+      "clock_tell": "snap_move",
+      "tone": "mittens_menace",
+      "corpus_source": "yt:wmdcRBonbVc"
+    },
+    {
+      "id": "bn_088",
+      "text": "Every time you sigh, a kitten gains 100 Elo.",
+      "trigger_event": "mittens_psyop",
+      "target_tier": "All",
+      "clock_tell": "long_tank",
+      "tone": "mittens_menace",
+      "corpus_source": "yt:wmdcRBonbVc"
+    },
+    {
+      "id": "bn_089",
+      "text": "I am batting your pieces off the table one by one.",
+      "trigger_event": "mittens_psyop",
+      "target_tier": "Beginner",
+      "clock_tell": "any",
+      "tone": "mittens_menace",
+      "corpus_source": "yt:wmdcRBonbVc"
+    },
+    {
+      "id": "bn_090",
+      "text": "Purr... your clock is ticking louder than my purr.",
+      "trigger_event": "mittens_psyop",
+      "target_tier": "Intermediate",
+      "clock_tell": "long_tank",
+      "tone": "mittens_menace",
+      "corpus_source": "yt:wmdcRBonbVc"
+    },
+    {
+      "id": "bn_091",
+      "text": "Nice fork! Unfortunately, it is illegal because you are pinned.",
+      "trigger_event": "mittens_psyop",
+      "target_tier": "Beginner",
+      "clock_tell": "blunder_panic",
+      "tone": "mittens_menace",
+      "corpus_source": "yt:wmdcRBonbVc"
+    },
+    {
+      "id": "bn_092",
+      "text": "I played that move in 0.1 seconds while chasing a laser pointer.",
+      "trigger_event": "mittens_psyop",
+      "target_tier": "Club",
+      "clock_tell": "snap_move",
+      "tone": "mittens_menace",
+      "corpus_source": "yt:wmdcRBonbVc"
+    },
+    {
+      "id": "bn_093",
+      "text": "Do not resign yet. I want to promote three knights.",
+      "trigger_event": "mittens_psyop",
+      "target_tier": "Shark",
+      "clock_tell": "any",
+      "tone": "mittens_menace",
+      "corpus_source": "yt:wmdcRBonbVc"
+    },
+    {
+      "id": "bn_094",
+      "text": "Meow. Good game, human.",
+      "trigger_event": "mittens_psyop",
+      "target_tier": "All",
+      "clock_tell": "any",
+      "tone": "mittens_menace",
+      "corpus_source": "yt:wmdcRBonbVc"
+    },
+    {
+      "id": "bn_095",
+      "text": "You tanked 45 seconds for THAT move?",
+      "trigger_event": "clock_disrespect",
+      "target_tier": "All",
+      "clock_tell": "long_tank",
+      "tone": "clock_shark",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_096",
+      "text": "Instant snap-move. I did not even need to calculate.",
+      "trigger_event": "clock_disrespect",
+      "target_tier": "Club",
+      "clock_tell": "snap_move",
+      "tone": "clock_shark",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_097",
+      "text": "Rage premove detected. Slow down, chief.",
+      "trigger_event": "clock_disrespect",
+      "target_tier": "All",
+      "clock_tell": "rage_premove",
+      "tone": "clock_shark",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_098",
+      "text": "You are burning your clock on a forced recapture.",
+      "trigger_event": "clock_disrespect",
+      "target_tier": "Intermediate",
+      "clock_tell": "long_tank",
+      "tone": "clock_shark",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_099",
+      "text": "Click faster, your flag is hanging by a thread.",
+      "trigger_event": "clock_disrespect",
+      "target_tier": "All",
+      "clock_tell": "blunder_panic",
+      "tone": "clock_shark",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_100",
+      "text": "That premove walked straight into a discovered check.",
+      "trigger_event": "clock_disrespect",
+      "target_tier": "Intermediate",
+      "clock_tell": "rage_premove",
+      "tone": "clock_shark",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_101",
+      "text": "I have more time on my clock than I started with.",
+      "trigger_event": "clock_disrespect",
+      "target_tier": "Shark",
+      "clock_tell": "snap_move",
+      "tone": "clock_shark",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_102",
+      "text": "Take your time. Actually, no—look at your 12 seconds left.",
+      "trigger_event": "clock_disrespect",
+      "target_tier": "Club",
+      "clock_tell": "long_tank",
+      "tone": "clock_shark",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_103",
+      "text": "Panic-moving in time trouble is my favorite aesthetic.",
+      "trigger_event": "clock_disrespect",
+      "target_tier": "All",
+      "clock_tell": "blunder_panic",
+      "tone": "clock_shark",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_104",
+      "text": "You thought for a minute and still missed the fork.",
+      "trigger_event": "clock_disrespect",
+      "target_tier": "Intermediate",
+      "clock_tell": "long_tank",
+      "tone": "clock_shark",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_105",
+      "text": "Premove war! Let's see whose mouse breaks first.",
+      "trigger_event": "clock_disrespect",
+      "target_tier": "All",
+      "clock_tell": "rage_premove",
+      "tone": "clock_shark",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_106",
+      "text": "Why are you thinking? The position is completely lost.",
+      "trigger_event": "clock_disrespect",
+      "target_tier": "Shark",
+      "clock_tell": "long_tank",
+      "tone": "clock_shark",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_107",
+      "text": "0.2 seconds on my response. Do I look worried?",
+      "trigger_event": "clock_disrespect",
+      "target_tier": "Club",
+      "clock_tell": "snap_move",
+      "tone": "clock_shark",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_108",
+      "text": "Your mouse is shaking. I can feel it through the server.",
+      "trigger_event": "clock_disrespect",
+      "target_tier": "Intermediate",
+      "clock_tell": "blunder_panic",
+      "tone": "clock_shark",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_109",
+      "text": "Flagging you in a dead drawn endgame is legal and encouraged.",
+      "trigger_event": "clock_disrespect",
+      "target_tier": "Shark",
+      "clock_tell": "any",
+      "tone": "clock_shark",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_110",
+      "text": "You premoved a recapture that no longer exists.",
+      "trigger_event": "clock_disrespect",
+      "target_tier": "All",
+      "clock_tell": "rage_premove",
+      "tone": "clock_shark",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_111",
+      "text": "Time management: F minus.",
+      "trigger_event": "clock_disrespect",
+      "target_tier": "Beginner",
+      "clock_tell": "long_tank",
+      "tone": "clock_shark",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_112",
+      "text": "I am playing bullet while you are writing a thesis.",
+      "trigger_event": "clock_disrespect",
+      "target_tier": "Club",
+      "clock_tell": "long_tank",
+      "tone": "clock_shark",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_113",
+      "text": "That was a panic move and we both know it.",
+      "trigger_event": "clock_disrespect",
+      "target_tier": "Intermediate",
+      "clock_tell": "blunder_panic",
+      "tone": "clock_shark",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_114",
+      "text": "Keep thinking, my coffee is still hot.",
+      "trigger_event": "clock_disrespect",
+      "target_tier": "All",
+      "clock_tell": "long_tank",
+      "tone": "clock_shark",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_115",
+      "text": "Speed chess is 90% nerves and 10% not hanging your queen.",
+      "trigger_event": "clock_disrespect",
+      "target_tier": "Beginner",
+      "clock_tell": "rage_premove",
+      "tone": "clock_shark",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_116",
+      "text": "Tick tock. The clock does not care about your strategy.",
+      "trigger_event": "clock_disrespect",
+      "target_tier": "Shark",
+      "clock_tell": "long_tank",
+      "tone": "clock_shark",
+      "corpus_source": "yt:zhx9kyLbZ94"
+    },
+    {
+      "id": "bn_117",
+      "text": "Smothered mate! Your own pieces built the prison.",
+      "trigger_event": "style_mate_or_underpromotion",
+      "target_tier": "All",
+      "clock_tell": "snap_move",
+      "tone": "rosen_artist",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_118",
+      "text": "Philidor's legacy lives on.",
+      "trigger_event": "style_mate_or_underpromotion",
+      "target_tier": "Club",
+      "clock_tell": "snap_move",
+      "tone": "rosen_artist",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_119",
+      "text": "Why promote to a queen when a knight delivers checkmate?",
+      "trigger_event": "style_mate_or_underpromotion",
+      "target_tier": "All",
+      "clock_tell": "snap_move",
+      "tone": "rosen_artist",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_120",
+      "text": "Underpromoted to a knight purely for the disrespect.",
+      "trigger_event": "style_mate_or_underpromotion",
+      "target_tier": "Shark",
+      "clock_tell": "snap_move",
+      "tone": "rosen_artist",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_121",
+      "text": "A queen was too mainstream. Enjoy the horse.",
+      "trigger_event": "style_mate_or_underpromotion",
+      "target_tier": "Intermediate",
+      "clock_tell": "any",
+      "tone": "rosen_artist",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_122",
+      "text": "Your king has eight squares and every single one is blocked by your friends.",
+      "trigger_event": "style_mate_or_underpromotion",
+      "target_tier": "All",
+      "clock_tell": "any",
+      "tone": "rosen_artist",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_123",
+      "text": "Check with the knight, sac the queen, mate with the knight. Poetry.",
+      "trigger_event": "style_mate_or_underpromotion",
+      "target_tier": "Club",
+      "clock_tell": "snap_move",
+      "tone": "rosen_artist",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_124",
+      "text": "That pawn just became a knight and ruined your whole evening.",
+      "trigger_event": "style_mate_or_underpromotion",
+      "target_tier": "Intermediate",
+      "clock_tell": "snap_move",
+      "tone": "rosen_artist",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_125",
+      "text": "I could have mated with a queen, but where is the art in that?",
+      "trigger_event": "style_mate_or_underpromotion",
+      "target_tier": "Shark",
+      "clock_tell": "any",
+      "tone": "rosen_artist",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_126",
+      "text": "Bishop underpromotion to avoid stalemate—big brain hours.",
+      "trigger_event": "style_mate_or_underpromotion",
+      "target_tier": "Club",
+      "clock_tell": "long_tank",
+      "tone": "rosen_artist",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_127",
+      "text": "Rook underpromotion: maximum style points.",
+      "trigger_event": "style_mate_or_underpromotion",
+      "target_tier": "Shark",
+      "clock_tell": "any",
+      "tone": "rosen_artist",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_128",
+      "text": "Your king suffocated in a five-star fortress.",
+      "trigger_event": "style_mate_or_underpromotion",
+      "target_tier": "Beginner",
+      "clock_tell": "any",
+      "tone": "rosen_artist",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_129",
+      "text": "Never resign before checking for smothered mate.",
+      "trigger_event": "style_mate_or_underpromotion",
+      "target_tier": "Intermediate",
+      "clock_tell": "blunder_panic",
+      "tone": "rosen_artist",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_130",
+      "text": "The horsey does a little L-shape and the game is over.",
+      "trigger_event": "style_mate_or_underpromotion",
+      "target_tier": "Beginner",
+      "clock_tell": "snap_move",
+      "tone": "rosen_artist",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_131",
+      "text": "Reset the counter! Smothered mate on the board.",
+      "trigger_event": "style_mate_or_underpromotion",
+      "target_tier": "All",
+      "clock_tell": "snap_move",
+      "tone": "rosen_artist",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_132",
+      "text": "r/chess puzzle #4000 just happened in a live game.",
+      "trigger_event": "style_mate_or_underpromotion",
+      "target_tier": "Club",
+      "clock_tell": "any",
+      "tone": "rosen_artist",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_133",
+      "text": "Two knights > one queen when the king is trapped.",
+      "trigger_event": "style_mate_or_underpromotion",
+      "target_tier": "Intermediate",
+      "clock_tell": "any",
+      "tone": "rosen_artist",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_134",
+      "text": "Checkmate by a single horse. Goodnight.",
+      "trigger_event": "style_mate_or_underpromotion",
+      "target_tier": "All",
+      "clock_tell": "snap_move",
+      "tone": "rosen_artist",
+      "corpus_source": "yt:qc6FUfkjeqQ"
+    },
+    {
+      "id": "bn_135",
+      "text": "Guess the Elo? Both of us are 400 after that move.",
+      "trigger_event": "blunder_or_comeback",
+      "target_tier": "All",
+      "clock_tell": "blunder_panic",
+      "tone": "gotham_roast",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_136",
+      "text": "You had mate in one and played a quiet pawn move.",
+      "trigger_event": "blunder_or_comeback",
+      "target_tier": "All",
+      "clock_tell": "blunder_panic",
+      "tone": "gotham_roast",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_137",
+      "text": "Eval bar just did a backflip.",
+      "trigger_event": "blunder_or_comeback",
+      "target_tier": "Intermediate",
+      "clock_tell": "blunder_panic",
+      "tone": "gotham_roast",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_138",
+      "text": "From -8.0 to +4.0 in one glorious mouse-click.",
+      "trigger_event": "blunder_or_comeback",
+      "target_tier": "Club",
+      "clock_tell": "snap_move",
+      "tone": "gotham_roast",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_139",
+      "text": "Never resign! Your opponent is also human.",
+      "trigger_event": "blunder_or_comeback",
+      "target_tier": "Beginner",
+      "clock_tell": "any",
+      "tone": "gotham_roast",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_140",
+      "text": "That was a brilliant move... or a mouse slip. Either way, I take it.",
+      "trigger_event": "blunder_or_comeback",
+      "target_tier": "Intermediate",
+      "clock_tell": "snap_move",
+      "tone": "gotham_roast",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_141",
+      "text": "I hung a piece, you hung a queen. Fair trade.",
+      "trigger_event": "blunder_or_comeback",
+      "target_tier": "Beginner",
+      "clock_tell": "blunder_panic",
+      "tone": "gotham_roast",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_142",
+      "text": "Both sides are playing blindfolded, apparently.",
+      "trigger_event": "blunder_or_comeback",
+      "target_tier": "Club",
+      "clock_tell": "blunder_panic",
+      "tone": "gotham_roast",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_143",
+      "text": "Stalemate trap! Wait—did you just stalemate me up a queen?",
+      "trigger_event": "blunder_or_comeback",
+      "target_tier": "All",
+      "clock_tell": "rage_premove",
+      "tone": "gotham_roast",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_144",
+      "text": "Thank you for the stalemate. Half a point tastes like victory.",
+      "trigger_event": "blunder_or_comeback",
+      "target_tier": "All",
+      "clock_tell": "snap_move",
+      "tone": "gotham_roast",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_145",
+      "text": "You promoted three queens and still stalemated.",
+      "trigger_event": "blunder_or_comeback",
+      "target_tier": "Beginner",
+      "clock_tell": "rage_premove",
+      "tone": "gotham_roast",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_146",
+      "text": "False hope restored: I am somehow back in this game.",
+      "trigger_event": "blunder_or_comeback",
+      "target_tier": "Intermediate",
+      "clock_tell": "any",
+      "tone": "gotham_roast",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_147",
+      "text": "Levy would pause the video and stare at the camera right now.",
+      "trigger_event": "blunder_or_comeback",
+      "target_tier": "All",
+      "clock_tell": "blunder_panic",
+      "tone": "gotham_roast",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_148",
+      "text": "That move had zero tactical merit and 100% emotional impact.",
+      "trigger_event": "blunder_or_comeback",
+      "target_tier": "Shark",
+      "clock_tell": "any",
+      "tone": "gotham_roast",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_149",
+      "text": "Wait, my blunder actually set up a mate threat?",
+      "trigger_event": "blunder_or_comeback",
+      "target_tier": "Intermediate",
+      "clock_tell": "any",
+      "tone": "gotham_roast",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_150",
+      "text": "Comback arc unlocked. Please keep underestimating me.",
+      "trigger_event": "blunder_or_comeback",
+      "target_tier": "Club",
+      "clock_tell": "any",
+      "tone": "gotham_roast",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_151",
+      "text": "You celebrated too early.",
+      "trigger_event": "blunder_or_comeback",
+      "target_tier": "All",
+      "clock_tell": "snap_move",
+      "tone": "gotham_roast",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_152",
+      "text": "Accuracy: 42%. Entertainment: 100%.",
+      "trigger_event": "blunder_or_comeback",
+      "target_tier": "All",
+      "clock_tell": "any",
+      "tone": "gotham_roast",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_153",
+      "text": "My pieces are held together by duct tape and hope.",
+      "trigger_event": "blunder_or_comeback",
+      "target_tier": "Beginner",
+      "clock_tell": "blunder_panic",
+      "tone": "gotham_roast",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_154",
+      "text": "One blunder does not end a game; two blunders make it art.",
+      "trigger_event": "blunder_or_comeback",
+      "target_tier": "Intermediate",
+      "clock_tell": "any",
+      "tone": "gotham_roast",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_155",
+      "text": "You had a forced win and chose violence instead.",
+      "trigger_event": "blunder_or_comeback",
+      "target_tier": "Club",
+      "clock_tell": "snap_move",
+      "tone": "gotham_roast",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    },
+    {
+      "id": "bn_156",
+      "text": "Checkmate out of nowhere! Never count out the chaos.",
+      "trigger_event": "blunder_or_comeback",
+      "target_tier": "All",
+      "clock_tell": "snap_move",
+      "tone": "gotham_roast",
+      "corpus_source": "yt:ye1p_x60Hlg"
+    }
+  ],
+  "verified_meme_lines": [
+    {
+      "name": "Bongcloud Attack",
+      "category": "bongcloud_opening",
+      "fide_legal": true,
+      "uci_moves": [
+        "e2e4",
+        "e7e5",
+        "e1e2"
+      ],
+      "san": "1. e4 e5 2. Ke2",
+      "source_reference": "Hikaru Nakamura / r/chess & r/AnarchyChess"
+    },
+    {
+      "name": "Stafford Gambit (Oh No My Queen Trap)",
+      "category": "queen_trap_bait",
+      "fide_legal": true,
+      "uci_moves": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "g8f6",
+        "f3e5",
+        "b8c6",
+        "e5c6",
+        "d7c6"
+      ],
+      "san": "1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nc6 4. Nxc6 dxc6",
+      "source_reference": "Eric Rosen Stafford Gambit repertoire"
+    },
+    {
+      "name": "Englund Gambit Queen Trap",
+      "category": "queen_trap_bait",
+      "fide_legal": true,
+      "uci_moves": [
+        "d2d4",
+        "e7e5",
+        "d4e5",
+        "b8c6",
+        "g1f3",
+        "d8e7",
+        "c1f4",
+        "e7b4",
+        "f4d2",
+        "b4b2"
+      ],
+      "san": "1. d4 e5 2. dxe5 Nc6 3. Nf3 Qe7 4. Bf4 Qb4+ 5. Bd2 Qxb2",
+      "source_reference": "Eric Rosen / GothamChess opening traps"
+    },
+    {
+      "name": "Legal's Mate (Oh No My Queen)",
+      "category": "queen_trap_bait",
+      "fide_legal": true,
+      "uci_moves": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "d7d6",
+        "f1c4",
+        "c8g4",
+        "b1c3",
+        "g7g6",
+        "f3e5",
+        "g4d1",
+        "c4f7",
+        "e8e7",
+        "c3d5"
+      ],
+      "san": "1. e4 e5 2. Nf3 d6 3. Bc4 Bg4 4. Nc3 g6 5. Nxe5 Bxd1 6. Bxf7+ Ke7 7. Nd5#",
+      "source_reference": "Eric Rosen / classic FIDE legal queen-sac mate"
+    },
+    {
+      "name": "Caro-Kann Smothered Mate Trap",
+      "category": "style_mate_or_underpromotion",
+      "fide_legal": true,
+      "uci_moves": [
+        "e2e4",
+        "c7c6",
+        "d2d4",
+        "d7d5",
+        "b1c3",
+        "d5e4",
+        "c3e4",
+        "b8d7",
+        "d1e2",
+        "g8f6",
+        "e4d6"
+      ],
+      "san": "1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nd7 5. Qe2 Ngf6 6. Nd6#",
+      "source_reference": "GothamChess / Eric Rosen smothered mate classics"
+    },
+    {
+      "name": "French Advance En Passant Setup",
+      "category": "en_passant",
+      "fide_legal": true,
+      "uci_moves": [
+        "e2e4",
+        "e7e6",
+        "d2d4",
+        "d7d5",
+        "e4e5",
+        "c7c5",
+        "c2c3",
+        "b8c6",
+        "g1f3"
+      ],
+      "san": "1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3",
+      "source_reference": "r/AnarchyChess & r/chess legal en passant motifs"
+    },
+    {
+      "name": "Scholar's Mate Hope-Chess Check",
+      "category": "blunder_or_comeback",
+      "fide_legal": true,
+      "uci_moves": [
+        "e2e4",
+        "e7e5",
+        "d1h5",
+        "b8c6",
+        "f1c4",
+        "g8f6",
+        "h5f7"
+      ],
+      "san": "1. e4 e5 2. Qh5 Nc6 3. Bc4 Nf6 4. Qxf7#",
+      "source_reference": "GothamChess Guess the Elo / r/chessbeginners"
+    }
+  ]
+}
