@@ -21,6 +21,7 @@ from src.config import (
     K_MULTIPV,
     MATE_SCORE_BASE,
     PIECE_VALUES,
+    TIER_ELO_MIDPOINTS,
     compute_delta_max,
     win_prob,
 )
@@ -39,7 +40,9 @@ def _safe_tanh(x: float) -> float:
 
 def _clip(x: float, lo: float, hi: float) -> float:
     if not math.isfinite(x):
-        return lo if x < 0.0 else (hi if x > 0.0 else 0.0)
+        if math.isnan(x):
+            return min(hi, max(lo, 0.0))
+        return lo if x < 0.0 else hi
     if x < lo:
         return lo
     if x > hi:
@@ -66,13 +69,19 @@ def _material_stats(board: chess.Board) -> tuple[float, float]:
 
 
 def _estimate_ply(board: chess.Board) -> int:
-    if board.move_stack:
-        return len(board.move_stack)
-    return max(0, 2 * (board.fullmove_number - 1) + (0 if board.turn == chess.WHITE else 1))
+    fen_ply = max(0, 2 * (board.fullmove_number - 1) + (0 if board.turn == chess.WHITE else 1))
+    return max(len(board.move_stack), fen_ply) if board.move_stack else fen_ply
 
 
 def _is_sound_sacrifice(board: chess.Board, cand: CandidateMove, move: chess.Move) -> bool:
     """True iff candidate offers material (undefended/cheaper attacker) while staying sound."""
+    if (
+        (not math.isfinite(cand.delta_self_eff))
+        or (not math.isfinite(cand.score_cp))
+        or (not math.isfinite(cand.moved_piece_value))
+        or (not math.isfinite(cand.captured_value))
+    ):
+        return False
     if cand.delta_self_eff > 25.0 or cand.score_cp < -30:
         return False
     if cand.has_bait:
@@ -111,12 +120,28 @@ def extract_candidate_features(
     if n_cand == 0:
         return features, valid_mask
 
-    v1 = float(candidates[0].score_cp)
-    v2 = float(candidates[1].score_cp) if n_cand >= 2 else v1
-    v4 = float(candidates[3].score_cp) if n_cand >= 4 else float(candidates[n_cand - 1].score_cp)
+    # Deduplicate by UCI while keeping caller slot alignment (T-032)
+    unique_indices: list[int] = []
+    seen_ucis: set[str] = set()
+    for i in range(n_cand):
+        u = candidates[i].uci
+        if u and u not in seen_ucis:
+            seen_ucis.add(u)
+            unique_indices.append(i)
+    if not unique_indices:
+        return features, valid_mask
+    unique_idx_set = set(unique_indices)
 
-    gap12 = max(0.0, v1 - v2)
-    gap14 = max(0.0, v1 - v4)
+    v1 = float(candidates[unique_indices[0]].score_cp)
+    v2 = float(candidates[unique_indices[1]].score_cp) if len(unique_indices) >= 2 else v1
+    v4 = (
+        float(candidates[unique_indices[3]].score_cp)
+        if len(unique_indices) >= 4
+        else float(candidates[unique_indices[-1]].score_cp)
+    )
+
+    gap12 = max(0.0, v1 - v2) if (math.isfinite(v1) and math.isfinite(v2)) else 0.0
+    gap14 = max(0.0, v1 - v4) if (math.isfinite(v1) and math.isfinite(v4)) else 0.0
     gamma_t = _clip((gap12 / 120.0) + 0.5 * (gap14 / 250.0), GAMMA_MIN, GAMMA_MAX)
 
     delta_mat, nonpawn_mat = _material_stats(board)
@@ -124,24 +149,47 @@ def extract_candidate_features(
     halfmove = float(board.halfmove_clock)
     in_check = 1.0 if board.is_check() else 0.0
 
-    probs = list(belief_state.probs) if len(belief_state.probs) == 4 else [0.25, 0.25, 0.25, 0.25]
-    d_max = float(delta_max_cp) if delta_max_cp is not None else compute_delta_max(probs, v1)
+    # Sanitize belief probs and compute entropy & expected_elo directly from sanitized probs (T-030)
+    raw_probs = list(belief_state.probs) if len(belief_state.probs) == 4 else []
+    if (
+        len(raw_probs) == 4
+        and all(isinstance(p, (int, float)) and math.isfinite(float(p)) and float(p) >= 0.0 for p in raw_probs)
+        and sum(float(p) for p in raw_probs) > 1e-12
+    ):
+        p_sum = sum(float(p) for p in raw_probs)
+        probs = [float(p) / p_sum for p in raw_probs]
+    else:
+        probs = [0.25, 0.25, 0.25, 0.25]
+    entropy_val = -sum(p * math.log(p) for p in probs if p > 1e-12)
+    expected_elo_val = sum(p * mu for p, mu in zip(probs, TIER_ELO_MIDPOINTS))
+
+    if delta_max_cp is not None and math.isfinite(float(delta_max_cp)):
+        d_max = max(0.0, float(delta_max_cp))
+    else:
+        d_max = compute_delta_max(probs, v1)
 
     if belief_state.nontrivial_deltas:
-        recent5 = belief_state.nontrivial_deltas[-5:]
-        mean_delta_5 = sum(recent5) / float(len(recent5))
+        recent5 = [float(x) for x in belief_state.nontrivial_deltas[-5:] if math.isfinite(float(x))]
+        mean_delta_5 = (sum(recent5) / float(len(recent5))) if recent5 else 0.0
     else:
         mean_delta_5 = 0.0
 
     if clock is not None:
-        base_t = max(1.0, float(clock.base_time_s))
-        opp_rem = max(0.0, float(clock.opp_rem_s))
-        agent_rem = max(0.0, float(clock.agent_rem_s))
-        z_win = float(clock.z_win)
-        cad_ratio = float(clock.cadence_ratio)
-        panic = float(clock.panic_score)
+        raw_base = float(clock.base_time_s)
+        base_t = max(1.0, raw_base) if (math.isfinite(raw_base) and raw_base > 0.0) else 300.0
+        raw_opp = float(clock.opp_rem_s)
+        opp_rem = max(0.0, raw_opp) if math.isfinite(raw_opp) else base_t
+        raw_agent = float(clock.agent_rem_s)
+        agent_rem = max(0.0, raw_agent) if math.isfinite(raw_agent) else base_t
+        raw_z = float(clock.z_win)
+        z_win = raw_z if math.isfinite(raw_z) else -5.0
+        raw_cad = float(clock.cadence_ratio)
+        cad_ratio = raw_cad if math.isfinite(raw_cad) else 1.0
+        raw_panic = float(clock.panic_score)
+        panic = raw_panic if math.isfinite(raw_panic) else 0.0
         tell_idx = CLOCK_TELL_INDEX.get(clock.clock_tell, CLOCK_TELL_INDEX["any"])
-        blunder_streak = float(clock.blunder_streak)
+        raw_streak = float(clock.blunder_streak)
+        blunder_streak = raw_streak if math.isfinite(raw_streak) else 0.0
     else:
         base_t = 300.0
         opp_rem = 300.0
@@ -156,8 +204,8 @@ def extract_candidate_features(
     ctx = np.zeros((D_GLOBAL,), dtype=np.float32)
     # 0..11: Board / Eval
     ctx[0] = win_prob(v1)
-    ctx[1] = _safe_tanh(v1 / 400.0)
-    ctx[2] = _safe_tanh(v_peak_conf / 400.0)
+    ctx[1] = _safe_tanh(v1 / 400.0) if math.isfinite(v1) else 0.0
+    ctx[2] = _safe_tanh(v_peak_conf / 400.0) if not math.isnan(v_peak_conf) else 0.0
     ctx[3] = _safe_tanh(gap12 / 150.0)
     ctx[4] = _safe_tanh(gap14 / 250.0)
     ctx[5] = gamma_t / 2.5
@@ -173,8 +221,8 @@ def extract_candidate_features(
     ctx[13] = _clip(probs[1], 0.0, 1.0)
     ctx[14] = _clip(probs[2], 0.0, 1.0)
     ctx[15] = _clip(probs[3], 0.0, 1.0)
-    ctx[16] = _clip(belief_state.entropy / _LN4, 0.0, 1.0)
-    ctx[17] = _clip((belief_state.expected_elo - 600.0) / 1700.0, 0.0, 1.0)
+    ctx[16] = _clip(entropy_val / _LN4, 0.0, 1.0)
+    ctx[17] = _clip((expected_elo_val - 600.0) / 1700.0, 0.0, 1.0)
     ctx[18] = _safe_tanh(mean_delta_5 / 150.0)
     ctx[19] = _clip(blunder_streak / 3.0, 0.0, 1.0)
 
@@ -186,11 +234,15 @@ def extract_candidate_features(
     ctx[24] = _clip(cad_ratio / 2.0, 0.0, 1.0)
     ctx[25] = _clip(panic, 0.0, 1.0)
     ctx[26 + tell_idx] = 1.0
-    ctx[31] = _clip((EPISODE_DRAMA_CAP - float(drama_accumulated)) / EPISODE_DRAMA_CAP, 0.0, 1.0)
+    drama_val = float(drama_accumulated) if math.isfinite(float(drama_accumulated)) else 0.0
+    ctx[31] = _clip((EPISODE_DRAMA_CAP - drama_val) / EPISODE_DRAMA_CAP, 0.0, 1.0)
 
     # --- Per-candidate features x_cand,i (indices 32..55, D_CAND=24) ---
     d_max_denom = max(1.0, d_max)
     for i in range(n_cand):
+        if i not in unique_idx_set:
+            valid_mask[i] = False
+            continue
         cand = candidates[i]
         valid_mask[i] = True
         features[i, :D_GLOBAL] = ctx
@@ -207,21 +259,26 @@ def extract_candidate_features(
             cheb = 3.5
             sound_sac = False
 
+        cand_score = float(cand.score_cp)
+        cand_delta_eff = float(cand.delta_self_eff) if math.isfinite(float(cand.delta_self_eff)) else 0.0
+        cand_nu = float(cand.refutation_narrowness) if math.isfinite(float(cand.refutation_narrowness)) else 0.0
         quiet_devastating = (
             (not cand.is_capture)
             and (not cand.is_check)
-            and (cand.score_cp >= 150)
-            and (cand.refutation_narrowness >= 0.35 or (i == 0 and gap12 >= 100.0))
+            and math.isfinite(cand_score)
+            and (cand_score >= 150)
+            and (cand_nu >= 0.35 or (i == unique_indices[0] and gap12 >= 100.0))
         )
-        ig_val = float(probe_igs[i]) if (probe_igs is not None and i < len(probe_igs)) else 0.0
+        raw_ig = float(probe_igs[i]) if (probe_igs is not None and i < len(probe_igs)) else 0.0
+        ig_val = raw_ig if math.isfinite(raw_ig) else 0.0
 
         # 32..37: MultiPV Eval
         features[i, 32] = float(i) / 7.0
-        features[i, 33] = 1.0 if i == 0 else 0.0
-        features[i, 34] = _safe_tanh(cand.delta_self_eff / 100.0)
-        features[i, 35] = _clip(cand.delta_self_eff / d_max_denom, 0.0, 2.0)
-        features[i, 36] = win_prob(cand.score_cp)
-        features[i, 37] = 1.0 if cand.score_cp >= MATE_SCORE_BASE else 0.0
+        features[i, 33] = 1.0 if i == unique_indices[0] else 0.0
+        features[i, 34] = _safe_tanh(cand_delta_eff / 100.0)
+        features[i, 35] = _clip(cand_delta_eff / d_max_denom, 0.0, 2.0)
+        features[i, 36] = win_prob(cand_score)
+        features[i, 37] = 1.0 if (math.isfinite(cand_score) and cand_score >= MATE_SCORE_BASE) else 0.0
 
         # 38..43: Poisoned Candy
         features[i, 38] = _safe_tanh(cand.expected_blunder / 200.0)

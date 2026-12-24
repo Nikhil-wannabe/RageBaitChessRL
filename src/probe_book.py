@@ -3,27 +3,40 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import random
 from typing import Optional, Sequence
 
 import chess
 
 from src.config import (
     ACTIVE_PROBES,
+    PROBE_REFUTE_MAX_CP,
     PROBE_RESPONSE_LIKELIHOOD,
+    PROBE_SIDELINE_MAX_CP,
     TIERS,
 )
 from src.types import BayesianState
 
+_BANNED_MEME_SUBSTRINGS: tuple[str, ...] = (
+    "icbm",
+    "knook",
+    "vaticano",
+    "siberian swipe",
+    "omnipotent",
+    "brick",
+)
+
 
 @dataclass(frozen=True)
 class ProbeLine:
-    """A single FIDE-legal opening or diagnostic probe line."""
+    """A single FIDE-legal opening or diagnostic probe line owned by ``side``."""
 
     probe_id: str
     line_name: str
     moves: tuple[str, ...]
     target_tiers: tuple[str, ...]
     banter_trigger: str
+    side: chess.Color = chess.WHITE
     max_shark_prob: float = 1.0
     requires_bongcloud_flag: bool = False
 
@@ -38,6 +51,7 @@ DEFAULT_PROBE_LINES: tuple[ProbeLine, ...] = (
         moves=("e2e4", "e7e5", "b1c3", "g8f6", "f2f4"),
         target_tiers=("Beginner", "Intermediate", "Club", "Shark"),
         banter_trigger="queen_trap_bait",
+        side=chess.WHITE,
     ),
     ProbeLine(
         probe_id="vienna_gambit_nc6",
@@ -45,6 +59,7 @@ DEFAULT_PROBE_LINES: tuple[ProbeLine, ...] = (
         moves=("e2e4", "e7e5", "b1c3", "b8c6", "f2f4"),
         target_tiers=("Beginner", "Intermediate", "Club"),
         banter_trigger="queen_trap_bait",
+        side=chess.WHITE,
     ),
     ProbeLine(
         probe_id="fried_liver",
@@ -52,6 +67,7 @@ DEFAULT_PROBE_LINES: tuple[ProbeLine, ...] = (
         moves=("e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "g8f6", "f3g5"),
         target_tiers=("Beginner", "Intermediate", "Club", "Shark"),
         banter_trigger="queen_trap_bait",
+        side=chess.WHITE,
     ),
     ProbeLine(
         probe_id="scotch_gambit",
@@ -59,6 +75,7 @@ DEFAULT_PROBE_LINES: tuple[ProbeLine, ...] = (
         moves=("e2e4", "e7e5", "g1f3", "b8c6", "d2d4", "e5d4", "f1c4"),
         target_tiers=("Beginner", "Intermediate", "Club", "Shark"),
         banter_trigger="queen_trap_bait",
+        side=chess.WHITE,
     ),
     ProbeLine(
         probe_id="smith_morra",
@@ -66,6 +83,7 @@ DEFAULT_PROBE_LINES: tuple[ProbeLine, ...] = (
         moves=("e2e4", "c7c5", "d2d4", "c5d4", "c2c3"),
         target_tiers=("Beginner", "Intermediate", "Club", "Shark"),
         banter_trigger="queen_trap_bait",
+        side=chess.WHITE,
     ),
     ProbeLine(
         probe_id="wayward_queen",
@@ -73,6 +91,7 @@ DEFAULT_PROBE_LINES: tuple[ProbeLine, ...] = (
         moves=("e2e4", "e7e5", "d1h5"),
         target_tiers=("Beginner", "Intermediate"),
         banter_trigger="mittens_psyop",
+        side=chess.WHITE,
         max_shark_prob=0.25,
     ),
     ProbeLine(
@@ -81,6 +100,7 @@ DEFAULT_PROBE_LINES: tuple[ProbeLine, ...] = (
         moves=("e2e4", "e7e5", "f1c4", "b8c6", "d1h5"),
         target_tiers=("Beginner", "Intermediate"),
         banter_trigger="mittens_psyop",
+        side=chess.WHITE,
         max_shark_prob=0.25,
     ),
     ProbeLine(
@@ -89,6 +109,7 @@ DEFAULT_PROBE_LINES: tuple[ProbeLine, ...] = (
         moves=("e2e4", "e7e5", "g1f3", "b8c6", "f1b5", "a7a6", "b5a4"),
         target_tiers=("Club", "Shark"),
         banter_trigger="mittens_psyop",
+        side=chess.WHITE,
     ),
     ProbeLine(
         probe_id="open_sicilian_mainline",
@@ -96,6 +117,7 @@ DEFAULT_PROBE_LINES: tuple[ProbeLine, ...] = (
         moves=("e2e4", "c7c5", "g1f3", "d7d6", "d2d4", "c5d4", "f3d4"),
         target_tiers=("Club", "Shark"),
         banter_trigger="mittens_psyop",
+        side=chess.WHITE,
     ),
     ProbeLine(
         probe_id="french_advance_ep_setup",
@@ -103,6 +125,7 @@ DEFAULT_PROBE_LINES: tuple[ProbeLine, ...] = (
         moves=("e2e4", "e7e6", "d2d4", "d7d5", "e4e5", "c7c5", "c2c3"),
         target_tiers=("Beginner", "Intermediate", "Club"),
         banter_trigger="en_passant",
+        side=chess.WHITE,
     ),
     ProbeLine(
         probe_id="caro_kann_smothered",
@@ -110,6 +133,7 @@ DEFAULT_PROBE_LINES: tuple[ProbeLine, ...] = (
         moves=("e2e4", "c7c6", "d2d4", "d7d5", "b1c3", "d5e4", "c3e4", "b8d7", "d1e2"),
         target_tiers=("Beginner", "Intermediate", "Club"),
         banter_trigger="style_mate_or_underpromotion",
+        side=chess.WHITE,
     ),
     ProbeLine(
         probe_id="kings_gambit",
@@ -117,6 +141,7 @@ DEFAULT_PROBE_LINES: tuple[ProbeLine, ...] = (
         moves=("e2e4", "e7e5", "f2f4", "e5f4", "g1f3"),
         target_tiers=("Beginner", "Intermediate", "Club"),
         banter_trigger="queen_trap_bait",
+        side=chess.WHITE,
     ),
     ProbeLine(
         probe_id="evans_gambit",
@@ -124,6 +149,7 @@ DEFAULT_PROBE_LINES: tuple[ProbeLine, ...] = (
         moves=("e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "f8c5", "b2b4"),
         target_tiers=("Intermediate", "Club", "Shark"),
         banter_trigger="queen_trap_bait",
+        side=chess.WHITE,
     ),
     ProbeLine(
         probe_id="queens_gambit_white",
@@ -131,6 +157,7 @@ DEFAULT_PROBE_LINES: tuple[ProbeLine, ...] = (
         moves=("d2d4", "d7d5", "c2c4", "e7e6", "b1c3", "g8f6"),
         target_tiers=("Club", "Shark"),
         banter_trigger="mittens_psyop",
+        side=chess.WHITE,
     ),
     ProbeLine(
         probe_id="bongcloud_beginner",
@@ -138,6 +165,7 @@ DEFAULT_PROBE_LINES: tuple[ProbeLine, ...] = (
         moves=("e2e4", "e7e5", "e1e2"),
         target_tiers=("Beginner",),
         banter_trigger="bongcloud_opening",
+        side=chess.WHITE,
         max_shark_prob=0.15,
         requires_bongcloud_flag=True,
     ),
@@ -148,6 +176,7 @@ DEFAULT_PROBE_LINES: tuple[ProbeLine, ...] = (
         moves=("e2e4", "e7e5", "g1f3", "g8f6", "f3e5", "b8c6", "e5c6", "d7c6"),
         target_tiers=("Beginner", "Intermediate", "Club"),
         banter_trigger="queen_trap_bait",
+        side=chess.BLACK,
     ),
     ProbeLine(
         probe_id="rousseau_gambit",
@@ -155,6 +184,7 @@ DEFAULT_PROBE_LINES: tuple[ProbeLine, ...] = (
         moves=("e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "f7f5"),
         target_tiers=("Beginner", "Intermediate"),
         banter_trigger="queen_trap_bait",
+        side=chess.BLACK,
         max_shark_prob=0.35,
     ),
     ProbeLine(
@@ -163,6 +193,7 @@ DEFAULT_PROBE_LINES: tuple[ProbeLine, ...] = (
         moves=("e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "c6d4"),
         target_tiers=("Beginner", "Intermediate"),
         banter_trigger="queen_trap_bait",
+        side=chess.BLACK,
         max_shark_prob=0.35,
     ),
     ProbeLine(
@@ -171,6 +202,7 @@ DEFAULT_PROBE_LINES: tuple[ProbeLine, ...] = (
         moves=("d2d4", "e7e5", "d4e5", "b8c6", "g1f3", "d8e7"),
         target_tiers=("Beginner", "Intermediate"),
         banter_trigger="queen_trap_bait",
+        side=chess.BLACK,
         max_shark_prob=0.25,
     ),
     ProbeLine(
@@ -179,6 +211,7 @@ DEFAULT_PROBE_LINES: tuple[ProbeLine, ...] = (
         moves=("e2e4", "c7c5", "g1f3", "d7d6", "d2d4", "c5d4", "f3d4", "g8f6", "b1c3", "a7a6"),
         target_tiers=("Club", "Shark"),
         banter_trigger="mittens_psyop",
+        side=chess.BLACK,
     ),
     ProbeLine(
         probe_id="caro_kann_classical_black",
@@ -186,6 +219,7 @@ DEFAULT_PROBE_LINES: tuple[ProbeLine, ...] = (
         moves=("e2e4", "c7c6", "d2d4", "d7d5", "b1c3", "d5e4", "c3e4", "c8f5"),
         target_tiers=("Club", "Shark"),
         banter_trigger="mittens_psyop",
+        side=chess.BLACK,
     ),
     ProbeLine(
         probe_id="qgd_black",
@@ -193,6 +227,7 @@ DEFAULT_PROBE_LINES: tuple[ProbeLine, ...] = (
         moves=("d2d4", "d7d5", "c2c4", "e7e6", "g1f3", "g8f6"),
         target_tiers=("Club", "Shark"),
         banter_trigger="mittens_psyop",
+        side=chess.BLACK,
     ),
     ProbeLine(
         probe_id="nimzo_indian_black",
@@ -200,6 +235,7 @@ DEFAULT_PROBE_LINES: tuple[ProbeLine, ...] = (
         moves=("d2d4", "g8f6", "c2c4", "e7e6", "b1c3", "f8b4"),
         target_tiers=("Club", "Shark"),
         banter_trigger="mittens_psyop",
+        side=chess.BLACK,
     ),
     ProbeLine(
         probe_id="dutch_staunton_counter",
@@ -207,16 +243,17 @@ DEFAULT_PROBE_LINES: tuple[ProbeLine, ...] = (
         moves=("d2d4", "f7f5", "e2e4", "f5e4", "b1c3", "g8f6"),
         target_tiers=("Intermediate", "Club"),
         banter_trigger="queen_trap_bait",
+        side=chess.BLACK,
     ),
 )
 
-# Trap-fall moves vs sidelines for the 5 active diagnostic probes in config.py
+# Strictly legal FIDE losing/dubious trap replies for the 5 active diagnostic probes (T-017)
 _PROBE_TRAP_REPLIES: dict[str, set[str]] = {
     "vienna_gambit": {"e5f4", "f6e4"},
-    "fried_liver": {"f8c5", "f6e4"},
-    "scotch_gambit": {"d4c3", "d7d6"},
-    "smith_morra": {"e7e5", "b8c6"},
-    "wayward_queen": {"g7g6", "f7f6"},
+    "fried_liver": {"f6e4", "h7h6"},
+    "scotch_gambit": {"d7d6", "d8e7"},
+    "smith_morra": {"e7e5", "d4d3"},
+    "wayward_queen": {"g7g6", "g8f6"},
 }
 
 
@@ -249,14 +286,21 @@ class ProbeBook:
         self._active_probe_index: dict[str, tuple[str, tuple[str, ...]]] = {}
         self._build_indices()
 
+    def _validate_line_name(self, line: ProbeLine) -> None:
+        low_id = line.probe_id.lower()
+        low_name = line.line_name.lower()
+        for banned in _BANNED_MEME_SUBSTRINGS:
+            if banned in low_id or banned in low_name:
+                raise ValueError(f"Illegal-move meme banned ({banned!r}): {line.probe_id}")
+
     def _build_indices(self) -> None:
         for line in self.lines:
-            if "icbm" in line.probe_id.lower() or "icbm" in line.line_name.lower():
-                raise ValueError(f"Illegal-move meme banned: {line.probe_id}")
+            self._validate_line_name(line)
             board = chess.Board()
             for uci in line.moves:
-                epd = board.epd()
-                self._position_index.setdefault(epd, []).append((line, uci))
+                if board.turn == line.side:
+                    epd = board.epd()
+                    self._position_index.setdefault(epd, []).append((line, uci))
                 board.push_uci(uci)
 
         for probe_id, spec in ACTIVE_PROBES.items():
@@ -268,17 +312,46 @@ class ProbeBook:
             self._active_probe_index[board.epd()] = (probe_id, refutations)
 
     def verify_all_lines(self) -> dict[str, int]:
-        """Replay every line from chess.Board() via push_uci(); raise on any violation."""
+        """Replay every line and active probe refutation/trap via push_uci(); raise on any violation."""
         total_plies = 0
         passed = 0
         for line in self.lines:
-            if "icbm" in line.probe_id.lower() or "icbm" in line.line_name.lower():
-                raise ValueError(f"Illegal-move meme banned: {line.probe_id}")
+            self._validate_line_name(line)
             board = chess.Board()
+            indexed_for_side = 0
             for uci in line.moves:
+                if board.turn == line.side:
+                    indexed_for_side += 1
                 board.push_uci(uci)
                 total_plies += 1
+            if indexed_for_side == 0:
+                raise ValueError(f"ProbeLine {line.probe_id} has zero moves for side {line.side}")
             passed += 1
+
+        # Verify all active probe prefixes, moves, refutations, and trap replies are 100% legal FIDE
+        for probe_id, spec in ACTIVE_PROBES.items():
+            board = chess.Board()
+            for uci in spec["prefix"]:  # type: ignore[union-attr]
+                board.push_uci(uci)
+            board.push_uci(str(spec["move"]))
+            refutations = tuple(str(r) for r in spec["refutations"])  # type: ignore[union-attr]
+            for ref_uci in refutations:
+                mv = chess.Move.from_uci(ref_uci)
+                if mv not in board.legal_moves:
+                    raise ValueError(
+                        f"Illegal refutation {ref_uci!r} for active probe {probe_id!r} at {board.fen()}"
+                    )
+            for trap_uci in _PROBE_TRAP_REPLIES.get(probe_id, set()):
+                mv = chess.Move.from_uci(trap_uci)
+                if mv not in board.legal_moves:
+                    raise ValueError(
+                        f"Illegal trap reply {trap_uci!r} for active probe {probe_id!r} at {board.fen()}"
+                    )
+                if trap_uci in refutations:
+                    raise ValueError(
+                        f"Trap reply {trap_uci!r} collides with refutation in probe {probe_id!r}"
+                    )
+
         return {
             "total_lines": len(self.lines),
             "total_plies": total_plies,
@@ -287,9 +360,11 @@ class ProbeBook:
         }
 
     def is_in_book(self, board: chess.Board) -> bool:
-        """Return True iff at least one legal book continuation exists from board."""
+        """Return True iff at least one legal side-owned book continuation exists from board."""
         entries = self._position_index.get(board.epd(), [])
-        for _, uci in entries:
+        for line, uci in entries:
+            if line.side != board.turn:
+                continue
             try:
                 if chess.Move.from_uci(uci) in board.legal_moves:
                     return True
@@ -303,8 +378,9 @@ class ProbeBook:
         belief: Sequence[float] | BayesianState | None = None,
         serious_mode: bool = False,
         eval_cp: Optional[float] = None,
+        rng: Optional[random.Random] = None,
     ) -> Optional[dict[str, object]]:
-        """Return a legal tier-appropriate book/probe move or None if serious/out-of-book."""
+        """Return a legal side-owned, tier-matched book/probe move or None if serious/out-of-book."""
         if serious_mode:
             return None
 
@@ -316,6 +392,10 @@ class ProbeBook:
         eligible: list[tuple[int, ProbeLine, str]] = []
 
         for line, uci in entries:
+            if line.side != board.turn:
+                continue
+            if map_tier not in line.target_tiers:
+                continue
             try:
                 move = chess.Move.from_uci(uci)
             except ValueError:
@@ -332,17 +412,21 @@ class ProbeBook:
                 if eval_cp is not None and eval_cp < -50.0:
                     continue
 
-            tier_match = 1 if map_tier in line.target_tiers else 0
-            # Prefer active diagnostic probes & exact tier matches
+            # Prefer active diagnostic probes while diversifying across eligible tier lines
             is_active_probe = 1 if line.probe_id in ACTIVE_PROBES else 0
-            score = tier_match * 2 + is_active_probe
+            score = 2 + is_active_probe
             eligible.append((score, line, uci))
 
         if not eligible:
             return None
 
-        eligible.sort(key=lambda item: item[0], reverse=True)
-        _, chosen_line, chosen_uci = eligible[0]
+        best_score = max(item[0] for item in eligible)
+        top_entries = [item for item in eligible if item[0] == best_score]
+        if len(top_entries) == 1:
+            _, chosen_line, chosen_uci = top_entries[0]
+        else:
+            chooser = rng if rng is not None else random.Random()
+            _, chosen_line, chosen_uci = chooser.choice(top_entries)
         return {
             "uci": chosen_uci,
             "line_name": chosen_line.line_name,
@@ -355,6 +439,7 @@ class ProbeBook:
         self,
         move_uci: str,
         board_before: chess.Board,
+        delta_eff: Optional[float] = None,
     ) -> Optional[tuple[float, float, float, float]]:
         """Return 4-tier empirical likelihoods for an opponent's reply to an active probe."""
         probe_info = self._active_probe_index.get(board_before.epd())
@@ -370,7 +455,11 @@ class ProbeBook:
 
         probe_id, refutations = probe_info
         if move_uci in refutations:
+            if delta_eff is not None and delta_eff > PROBE_REFUTE_MAX_CP:
+                return PROBE_RESPONSE_LIKELIHOOD["Sideline"]
             return PROBE_RESPONSE_LIKELIHOOD["Refute"]
         if move_uci in _PROBE_TRAP_REPLIES.get(probe_id, set()):
+            return PROBE_RESPONSE_LIKELIHOOD["FallIntoTrap"]
+        if delta_eff is not None and delta_eff > PROBE_SIDELINE_MAX_CP:
             return PROBE_RESPONSE_LIKELIHOOD["FallIntoTrap"]
         return PROBE_RESPONSE_LIKELIHOOD["Sideline"]

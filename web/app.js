@@ -6,8 +6,10 @@ const $ = (id) => document.getElementById(id);
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const START_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+const SESSION_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
 const PIECE_ORDER = { Q: 0, R: 1, B: 2, N: 3, P: 4 };
 const PIECE_VALUES = { Q: 9, R: 5, B: 3, N: 3, P: 1 };
+const WAKE_RETRY_DELAYS_MS = [800, 1600, 3200, 5000];
 const VALID_MOODS = new Set([
   "smug",
   "scheming",
@@ -16,6 +18,14 @@ const VALID_MOODS = new Set([
   "serious",
   "sadistic_bm",
 ]);
+const MOOD_DISPLAY_LABELS = {
+  smug: "Smug",
+  scheming: "Scheming",
+  mocking: "Mocking",
+  predator: "Predator",
+  serious: "Serious",
+  sadistic_bm: "Sadistic BM",
+};
 
 const MOOD_PROFILES = {
   smug: {
@@ -88,6 +98,7 @@ const MOOD_PROFILES = {
 
 const state = {
   sessionId: null,
+  sessionToken: null,
   humanColor: "white",
   boardOrientation: "white",
   mode: "ragebait",
@@ -102,8 +113,10 @@ const state = {
   turnStartMs: performance.now(),
   lastHeartbeatSec: -1,
 
-  // Game & telemetry state (live Fog-of-War holds telemetry until Autopsy)
+  // Game & telemetry state (Autopsy telemetry populated ONLY on game_over or Ctrl+Shift+D)
   busy: false,
+  resigning: false,
+  recoveringSession: false,
   gameOver: false,
   result: "*",
   termination: null,
@@ -115,13 +128,17 @@ const state = {
   openingName: "",
   evalCp: 0,
   evalHistory: [0],
+  blunderPlies: null,
   belief: [0.25, 0.25, 0.25, 0.25],
-  mapTier: "Intermediate",
+  mapTier: "Uncertain",
+  sharkLockTriggered: false,
+  sharkLockPly: null,
   trapsSprung: 0,
   bmPromotionsDone: 0,
   clockRegime: "normal",
   clockTell: "any",
   cadenceLog: [],
+  tellTimeline: [],
   lastBanterDebug: null,
   lastBanterKey: "",
   roastHistory: [],
@@ -132,9 +149,10 @@ const state = {
   fenHistory: [START_FEN],
   viewPly: null, // null = live position
 
-  // Drawer & UI toggles
+  // Drawer & modal state
   autopsyOpen: false,
   autopsyEvalVisible: true,
+  shareFallbackOpen: false,
 
   // Cancellation tokens & timers
   requestGen: 0,
@@ -145,6 +163,18 @@ const state = {
   cancelPromo: null,
   toastTimer: null,
 };
+
+function isValidSessionId(sid) {
+  return typeof sid === "string" && SESSION_ID_RE.test(sid);
+}
+
+function apiHeaders(extra = {}) {
+  const headers = { ...extra };
+  if (state.sessionToken) {
+    headers["X-Session-Token"] = state.sessionToken;
+  }
+  return headers;
+}
 
 function trackTimeout(fn, ms) {
   const id = window.setTimeout(() => {
@@ -224,17 +254,18 @@ function toCgDests(legalDestsObj) {
 function sanitizePlayerBanter(rawText) {
   if (typeof rawText !== "string") return "";
   return rawText
-    .replace(/\b(?:STYLE|TELL|TRIGGER)_[A-Z0-9_]+\b/g, "")
-    .replace(/^(?:TRIGGER|TELL)\s*:\s*/i, "")
+    .replace(/\b(?:STYLE|TELL|TRIGGER)[_:][A-Za-z0-9_]*/gi, "")
+    .replace(/\b(?:shark_lock|serious_mode|clock_tell|centipawns?)\b/gi, "")
+    .replace(/[{}]/g, "")
     .replace(/\s{2,}/g, " ")
     .trim();
 }
 
-function makeBanterKey(cleanText, debugObj) {
+function makeBanterKey(cleanText, debugObj, plyHint = "") {
   const lineId =
     debugObj && typeof debugObj === "object" && debugObj.line_id
       ? String(debugObj.line_id)
-      : "";
+      : String(plyHint || "");
   return `${lineId}::${cleanText}`;
 }
 
@@ -252,6 +283,14 @@ function showToast(message) {
   }, 2400);
 }
 
+function setMobileMenuOpen(open) {
+  const controls = $("topbar-controls");
+  const btn = $("mobile-menu-btn");
+  const next = Boolean(open);
+  if (controls) controls.classList.toggle("mobile-open", next);
+  if (btn) btn.setAttribute("aria-expanded", String(next));
+}
+
 function setPlotting(active) {
   const card = $("villain-card");
   const pill = $("plotting-indicator");
@@ -259,8 +298,20 @@ function setPlotting(active) {
   if (pill) pill.classList.toggle("hidden", !active);
 }
 
+function resolveFogSafeMood(rawMood) {
+  let safeMood = VALID_MOODS.has(rawMood) ? rawMood : "smug";
+  if (state.mode === "serious") {
+    return "serious";
+  }
+  // Never leak internal Bayesian shark_lock as live "serious" mood during ragebait play
+  if (!state.gameOver && safeMood === "serious") {
+    safeMood = "predator";
+  }
+  return safeMood;
+}
+
 function updateVillainMood(mood) {
-  const safeMood = VALID_MOODS.has(mood) ? mood : "smug";
+  const safeMood = resolveFogSafeMood(mood);
   state.botMood = safeMood;
   const profile = MOOD_PROFILES[safeMood] || MOOD_PROFILES.smug;
 
@@ -287,6 +338,11 @@ function updateVillainMood(mood) {
   setAttr("brow-right", "d", profile.browR);
   setAttr("villain-mouth", "d", profile.mouth);
   setAttr("mouth-accent", "d", profile.accent);
+}
+
+function syncSeriousModeUI() {
+  state.seriousMode = state.mode === "serious";
+  $("serious-pill")?.classList.toggle("hidden", !state.seriousMode);
 }
 
 function revealBanterTypewriter(cleanText, playAudio = true) {
@@ -316,10 +372,14 @@ function revealBanterTypewriter(cleanText, playAudio = true) {
   step();
 }
 
-function recordAndRevealBanter(rawText, debugObj, { dramatic = false, playAudio = true } = {}) {
+function recordAndRevealBanter(
+  rawText,
+  debugObj,
+  { dramatic = false, playAudio = true, plyHint = "" } = {}
+) {
   const clean = sanitizePlayerBanter(rawText);
   if (!clean) return false;
-  const key = makeBanterKey(clean, debugObj);
+  const key = makeBanterKey(clean, debugObj, plyHint);
   if (key === state.lastBanterKey) return false;
   state.lastBanterKey = key;
   state.roastHistory.push({ text: clean, dramatic });
@@ -442,6 +502,7 @@ function updateClocksOnly() {
 function renderPlayerStrips() {
   const bottomColor = state.boardOrientation;
   const topColor = bottomColor === "white" ? "black" : "white";
+  const isSeriousLabel = state.mode === "serious";
 
   const applyStrip = (prefix, color) => {
     const isHuman = color === state.humanColor;
@@ -456,7 +517,7 @@ function renderPlayerStrips() {
     if (label) {
       label.textContent = isHuman
         ? "You"
-        : state.seriousMode
+        : isSeriousLabel
           ? "RageBaitRL (Serious)"
           : "RageBaitRL";
     }
@@ -533,7 +594,11 @@ function renderBoardState() {
     });
   } else {
     state.viewPly = null;
-    const canMove = !state.gameOver && !state.busy && Boolean(state.sessionId);
+    const canMove =
+      !state.gameOver &&
+      !state.busy &&
+      state.cancelPromo === null &&
+      Boolean(state.sessionId);
     state.cg.set({
       fen: state.chess.fen(),
       orientation: state.boardOrientation,
@@ -636,7 +701,51 @@ function renderMoveHistory() {
   updateScrubUI();
 }
 
-/* ==================== AUTOPSY TELEMETRY & SVG CHART ==================== */
+/* ==================== AUTOPSY TELEMETRY, FOG DOM CLEANUP & SVG CHART ==================== */
+function clearAutopsyDOM() {
+  const svg = $("eval-chart");
+  if (svg) svg.replaceChildren();
+
+  const readout = $("eval-readout");
+  if (readout) readout.textContent = "—";
+  const fill = $("eval-fill");
+  if (fill) fill.style.width = "50%";
+
+  for (let i = 0; i < 4; i++) {
+    const bar = $(`bar-${i}`);
+    const lbl = $(`pct-${i}`);
+    if (bar) {
+      bar.style.width = "0%";
+      bar.classList.remove("has-pct");
+    }
+    if (lbl) lbl.textContent = "—";
+  }
+
+  const mapBadge = $("map-tier-badge");
+  if (mapBadge) mapBadge.textContent = "MAP: —";
+
+  const setBlank = (id, text = "—") => {
+    const el = $(id);
+    if (el) el.textContent = text;
+  };
+  setBlank("autopsy-outcome", "—");
+  setBlank("metric-traps", "—");
+  setBlank("metric-bm", "—");
+  setBlank("metric-opening", "—");
+  setBlank("metric-mood", "—");
+  setBlank("autopsy-clock-regime", "—");
+
+  const sharkBadge = $("autopsy-shark-badge");
+  if (sharkBadge) {
+    sharkBadge.textContent = "";
+    sharkBadge.classList.add("hidden");
+  }
+
+  $("cadence-log")?.replaceChildren();
+  $("tell-timeline")?.replaceChildren();
+  $("debug-trigger-panel")?.replaceChildren();
+}
+
 function renderEvalBar() {
   const cp = Number(state.evalCp || 0);
   let whitePct = 50;
@@ -656,20 +765,40 @@ function renderEvalBar() {
   if (readout) readout.textContent = label;
 }
 
+function roundPercentagesTo100(probs) {
+  const safe = probs.map((p) => Math.max(0, Number(p) || 0));
+  const sum = safe.reduce((acc, v) => acc + v, 0);
+  const norm = sum > 0 ? safe.map((v) => (v / sum) * 100) : [25, 25, 25, 25];
+  const floors = norm.map((v) => Math.floor(v));
+  let remainder = 100 - floors.reduce((a, b) => a + b, 0);
+  const order = norm
+    .map((v, idx) => ({ idx, frac: v - floors[idx] }))
+    .sort((a, b) => b.frac - a.frac);
+  for (let i = 0; i < order.length && remainder > 0; i++) {
+    floors[order[i].idx] += 1;
+    remainder -= 1;
+  }
+  return floors;
+}
+
 function renderBeliefBars() {
   const probs =
     Array.isArray(state.belief) && state.belief.length === 4
       ? state.belief
       : [0.25, 0.25, 0.25, 0.25];
+  const pcts = roundPercentagesTo100(probs);
   for (let i = 0; i < 4; i++) {
-    const pct = Math.max(0, Math.min(100, Math.round(Number(probs[i] || 0) * 100)));
+    const pct = Math.max(0, Math.min(100, pcts[i]));
     const bar = $(`bar-${i}`);
     const lbl = $(`pct-${i}`);
-    if (bar) bar.style.width = `${pct}%`;
+    if (bar) {
+      bar.style.width = `${pct}%`;
+      bar.classList.toggle("has-pct", pct > 0);
+    }
     if (lbl) lbl.textContent = `${pct}%`;
   }
   const mapBadge = $("map-tier-badge");
-  if (mapBadge) mapBadge.textContent = `MAP: ${state.mapTier || "Intermediate"}`;
+  if (mapBadge) mapBadge.textContent = `MAP: ${state.mapTier || "Uncertain"}`;
 }
 
 function createSvgEl(tag, attrs = {}) {
@@ -685,12 +814,12 @@ function renderEvalChart() {
   if (!svg) return;
   svg.replaceChildren();
 
-  const W = 360;
-  const H = 124;
-  const padL = 26;
-  const padR = 10;
-  const padT = 10;
-  const padB = 12;
+  const W = 380;
+  const H = 136;
+  const padL = 34;
+  const padR = 12;
+  const padT = 12;
+  const padB = 22;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
   const midY = padT + plotH / 2;
@@ -698,14 +827,15 @@ function renderEvalChart() {
   const defs = createSvgEl("defs");
   const grad = createSvgEl("linearGradient", {
     id: "evalAreaGrad",
-    x1: "0%",
-    y1: "0%",
-    x2: "0%",
-    y2: "100%",
+    gradientUnits: "userSpaceOnUse",
+    x1: "0",
+    y1: String(padT),
+    x2: "0",
+    y2: String(H - padB),
   });
-  grad.appendChild(createSvgEl("stop", { offset: "0%", "stop-color": "#f8fafc", "stop-opacity": "0.28" }));
+  grad.appendChild(createSvgEl("stop", { offset: "0%", "stop-color": "#f8fafc", "stop-opacity": "0.30" }));
   grad.appendChild(createSvgEl("stop", { offset: "50%", "stop-color": "#f59e0b", "stop-opacity": "0.06" }));
-  grad.appendChild(createSvgEl("stop", { offset: "100%", "stop-color": "#ef4444", "stop-opacity": "0.28" }));
+  grad.appendChild(createSvgEl("stop", { offset: "100%", "stop-color": "#ef4444", "stop-opacity": "0.30" }));
   defs.appendChild(grad);
   svg.appendChild(defs);
 
@@ -736,11 +866,11 @@ function renderEvalChart() {
       })
     );
     const txt = createSvgEl("text", {
-      x: padL - 4,
-      y: (y + 3).toFixed(1),
+      x: padL - 5,
+      y: (y + 3.5).toFixed(1),
       "text-anchor": "end",
-      fill: "#64748b",
-      "font-size": "8",
+      fill: "#94a3b8",
+      "font-size": "10",
       "font-family": "ui-monospace, monospace",
     });
     txt.textContent = t.label;
@@ -758,6 +888,34 @@ function renderEvalChart() {
     const y = yForCp(cp);
     return { x, y, cp: Number(cp) || 0, idx };
   });
+
+  // X-axis ply/move ticks (start, mid, end)
+  const totalPlies = Math.max(0, rawSeries.length - 1);
+  const fmtMoveTick = (ply) => (ply <= 0 ? "Start" : `M${Math.ceil(ply / 2)}`);
+  const xTickSpecs =
+    totalPlies >= 2
+      ? [
+          { x: padL, label: "Start", anchor: "start" },
+          { x: padL + plotW / 2, label: fmtMoveTick(Math.round(totalPlies / 2)), anchor: "middle" },
+          { x: W - padR, label: fmtMoveTick(totalPlies), anchor: "end" },
+        ]
+      : [
+          { x: padL, label: "Start", anchor: "start" },
+          { x: W - padR, label: totalPlies === 1 ? "M1" : "Start", anchor: "end" },
+        ];
+
+  for (const xt of xTickSpecs) {
+    const lbl = createSvgEl("text", {
+      x: xt.x.toFixed(1),
+      y: (H - 5).toFixed(1),
+      "text-anchor": xt.anchor,
+      fill: "#94a3b8",
+      "font-size": "10",
+      "font-family": "ui-monospace, monospace",
+    });
+    lbl.textContent = xt.label;
+    svg.appendChild(lbl);
+  }
 
   const areaPoints = [
     `M ${coords[0].x.toFixed(1)} ${midY.toFixed(1)}`,
@@ -780,9 +938,25 @@ function renderEvalChart() {
     })
   );
 
+  // Plot crimson blunder dots ONLY for authoritative server blunder_plies or clamped human-adverse swings
+  const hasServerBlunders = Array.isArray(state.blunderPlies);
+  const serverBlunderSet = hasServerBlunders ? new Set(state.blunderPlies) : null;
+
   for (let i = 1; i < coords.length; i++) {
-    const delta = Math.abs(coords[i].cp - coords[i - 1].cp);
-    if (delta >= 150) {
+    let isHumanBlunder = false;
+    if (hasServerBlunders) {
+      isHumanBlunder = serverBlunderSet.has(i);
+    } else if (rawSeries.length > 1) {
+      const prevC = Math.max(-1000, Math.min(1000, coords[i - 1].cp));
+      const currC = Math.max(-1000, Math.min(1000, coords[i].cp));
+      const adverseSwing =
+        state.humanColor === "white" ? prevC - currC : currC - prevC;
+      const mv = state.moveHistory[i - 1];
+      const isHumanPly = !mv || mv.side === "human";
+      isHumanBlunder = isHumanPly && adverseSwing >= 150;
+    }
+
+    if (isHumanBlunder) {
       svg.appendChild(
         createSvgEl("circle", {
           cx: coords[i].x.toFixed(1),
@@ -819,26 +993,67 @@ function renderAutopsyDetails() {
   if (trapsEl) trapsEl.textContent = String(state.trapsSprung || 0);
   if (bmEl) bmEl.textContent = String(state.bmPromotionsDone || 0);
   if (openEl) openEl.textContent = state.openingName || "Unclassified";
-  if (moodEl) moodEl.textContent = state.botMood || "smug";
+  if (moodEl) {
+    moodEl.textContent = MOOD_DISPLAY_LABELS[state.botMood] || state.botMood || "Smug";
+  }
 
   const regimeEl = $("autopsy-clock-regime");
   if (regimeEl) {
     regimeEl.textContent = `regime: ${state.clockRegime || "normal"} · tell: ${state.clockTell || "any"}`;
   }
 
+  const sharkBadge = $("autopsy-shark-badge");
+  if (sharkBadge) {
+    if (state.sharkLockTriggered) {
+      sharkBadge.textContent =
+        state.sharkLockPly != null
+          ? `Shark Lock @ ply ${state.sharkLockPly}`
+          : "Shark Lock Triggered";
+      sharkBadge.classList.remove("hidden");
+    } else {
+      sharkBadge.textContent = "";
+      sharkBadge.classList.add("hidden");
+    }
+  }
+
   const logEl = $("cadence-log");
   if (logEl) {
     logEl.replaceChildren();
-    if (state.cadenceLog.length === 0) {
+    if (!Array.isArray(state.cadenceLog) || state.cadenceLog.length === 0) {
       logEl.textContent = "No bot moves recorded yet.";
     } else {
       for (const entry of state.cadenceLog) {
         const chip = document.createElement("span");
         chip.className = "cadence-chip";
-        const tag =
-          entry.delay >= 3.0 ? "MOCK-THINK" : entry.delay > 0 && entry.delay <= 0.25 ? "SNAP" : "PACED";
-        chip.textContent = `#${entry.ply} ${entry.delay.toFixed(2)}s ${tag}`;
+        const delayVal = Number(entry.delay ?? entry.delay_s ?? 0);
+        const regimeLabel = entry.regime || entry.clock_regime || "";
+        const tag = regimeLabel
+          ? String(regimeLabel).toUpperCase()
+          : delayVal >= 3.0
+            ? "MOCK-THINK"
+            : delayVal > 0 && delayVal <= 0.25
+              ? "SNAP"
+              : "PACED";
+        chip.textContent = `#${entry.ply} ${delayVal.toFixed(2)}s ${tag}`;
         logEl.appendChild(chip);
+      }
+    }
+  }
+
+  const tellEl = $("tell-timeline");
+  if (tellEl) {
+    tellEl.replaceChildren();
+    if (!Array.isArray(state.tellTimeline) || state.tellTimeline.length === 0) {
+      tellEl.textContent = "No tells or triggers recorded yet.";
+    } else {
+      for (const item of state.tellTimeline) {
+        const chip = document.createElement("span");
+        chip.className = "cadence-chip";
+        const parts = [`#${item.ply ?? "?"}`];
+        if (item.trigger) parts.push(String(item.trigger));
+        if (item.clock_tell && item.clock_tell !== "any") parts.push(String(item.clock_tell));
+        chip.textContent = parts.join(" · ");
+        tellEl.appendChild(chip);
       }
     }
   }
@@ -875,7 +1090,36 @@ function renderAutopsyDetails() {
   }
 }
 
-function setAutopsyOpen(open) {
+async function fetchAutopsySnapshot(sid, expectedGen) {
+  if (!isValidSessionId(sid)) return false;
+  try {
+    const res = await fetch(`/api/autopsy/${encodeURIComponent(sid)}`, {
+      headers: apiHeaders(),
+    });
+    if (res.status === 404) {
+      if (expectedGen === state.requestGen && sid === state.sessionId) {
+        await recoverExpiredSession("Session expired — starting a fresh match...");
+      }
+      return false;
+    }
+    if (!res.ok) return false;
+    const data = await res.json();
+    if (expectedGen !== state.requestGen || sid !== state.sessionId) return false;
+
+    if (typeof data.pgn === "string" && data.pgn) {
+      state.pgn = data.pgn;
+    }
+    ingestTelemetryFromResponse(data, { preserveMode: true, recordCadence: false });
+    if (state.autopsyOpen) {
+      renderAutopsyDetails();
+    }
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+function setAutopsyOpen(open, { fetchLive = false } = {}) {
   state.autopsyOpen = Boolean(open);
   const drawer = $("autopsy-drawer");
   if (!drawer) return;
@@ -888,14 +1132,26 @@ function setAutopsyOpen(open) {
     if (evalBar) {
       evalBar.classList.toggle("hidden", !state.autopsyEvalVisible);
     }
+    const toggleBtn = $("toggle-eval-btn");
+    if (toggleBtn) {
+      toggleBtn.textContent = state.autopsyEvalVisible ? "Hide Eval Bar" : "Show Eval Bar";
+    }
+    if (fetchLive && state.sessionId) {
+      fetchAutopsySnapshot(state.sessionId, state.requestGen);
+    }
   } else {
     drawer.classList.add("hidden");
     drawer.hidden = true;
+    clearAutopsyDOM();
   }
 }
 
 function toggleAutopsy() {
-  setAutopsyOpen(!state.autopsyOpen);
+  if (!state.autopsyOpen) {
+    setAutopsyOpen(true, { fetchLive: !state.gameOver || !state.evalHistory.length });
+  } else {
+    setAutopsyOpen(false);
+  }
 }
 
 function updateGameOverUI() {
@@ -913,7 +1169,7 @@ function updateGameOverUI() {
   } else {
     if (banner) banner.classList.add("hidden");
     if (openBtn) openBtn.classList.add("hidden");
-    if (resignBtn) resignBtn.disabled = !state.sessionId;
+    if (resignBtn) resignBtn.disabled = !state.sessionId || state.resigning;
   }
 }
 
@@ -927,6 +1183,44 @@ function pickTopRoast() {
     ? state.roastHistory.findLast((r) => r.dramatic)
     : [...state.roastHistory].reverse().find((r) => r.dramatic);
   return (priority || state.roastHistory[state.roastHistory.length - 1]).text;
+}
+
+function synthesizeMovetextFallback() {
+  if (!Array.isArray(state.moveHistory) || state.moveHistory.length === 0) {
+    return state.result || "*";
+  }
+  const tokens = [];
+  for (let i = 0; i < state.moveHistory.length; i += 2) {
+    const moveNo = Math.floor(i / 2) + 1;
+    const w = state.moveHistory[i]?.san || state.moveHistory[i]?.uci || "";
+    const b = state.moveHistory[i + 1]?.san || state.moveHistory[i + 1]?.uci || "";
+    tokens.push(b ? `${moveNo}. ${w} ${b}` : `${moveNo}. ${w}`);
+  }
+  if (state.result) tokens.push(state.result);
+  return tokens.join(" ");
+}
+
+function setShareFallbackOpen(open, text = "") {
+  state.shareFallbackOpen = Boolean(open);
+  const modal = $("share-fallback-modal");
+  const ta = $("share-fallback-text");
+  if (!modal) return;
+  if (state.shareFallbackOpen) {
+    if (ta) ta.value = text;
+    modal.hidden = false;
+    modal.classList.remove("hidden");
+    if (ta) {
+      ta.focus({ preventScroll: true });
+      ta.select();
+      try {
+        ta.setSelectionRange(0, text.length);
+      } catch (_) {}
+    }
+  } else {
+    modal.classList.add("hidden");
+    modal.hidden = true;
+    if (ta) ta.value = "";
+  }
 }
 
 async function copyTextSafe(text) {
@@ -945,24 +1239,22 @@ async function copyTextSafe(text) {
     ta.style.opacity = "0";
     ta.style.left = "-9999px";
     document.body.appendChild(ta);
+    ta.focus({ preventScroll: true });
     ta.select();
+    try {
+      ta.setSelectionRange(0, text.length);
+    } catch (_) {}
     const ok = document.execCommand("copy");
     document.body.removeChild(ta);
-    return ok;
+    return Boolean(ok);
   } catch (_) {
     return false;
   }
 }
 
 async function handleShareHumiliation() {
-  let pgnText = state.pgn || "";
-  if (!pgnText && state.sessionId) {
-    try {
-      const res = await fetch(`/api/pgn/${state.sessionId}`);
-      if (res.ok) pgnText = await res.text();
-    } catch (_) {}
-  }
-
+  // Strictly synchronous payload build (no await fetch before copyTextSafe) to preserve Safari/iframe user activation
+  const pgnText = (state.pgn || "").trim() || synthesizeMovetextFallback();
   const term = (state.termination || "in progress").replace(/_/g, " ");
   const openingLine = state.openingName ? `Opening: ${state.openingName}\n` : "";
   const topRoast = pickTopRoast();
@@ -970,13 +1262,18 @@ async function handleShareHumiliation() {
     `RageBaitChessRL — ${state.result} (${term})`,
     `${openingLine}Villain's Top Roast: "${topRoast}"`,
     "",
-    pgnText.trim(),
+    pgnText,
   ]
     .join("\n")
     .trim();
 
   const copied = await copyTextSafe(payload);
-  showToast(copied ? "Copied! Share your humiliation." : "Copy blocked by browser.");
+  if (copied) {
+    showToast("Copied! Share your humiliation.");
+  } else {
+    setShareFallbackOpen(true, payload);
+    showToast("Clipboard blocked — copy from the selected box.");
+  }
 }
 
 /* ==================== PROMOTION MODAL ==================== */
@@ -1006,6 +1303,8 @@ function askPromotion(color) {
 
     const cancelFn = () => cleanup(null);
     state.cancelPromo = cancelFn;
+    // Lock board interaction while promotion modal is active
+    state.cg?.set({ movable: { color: null, dests: new Map() } });
 
     const onClick = (ev) => {
       const btn = ev.target.closest("button[data-piece]");
@@ -1018,6 +1317,8 @@ function askPromotion(color) {
 
     const onKey = (ev) => {
       if (ev.key === "Escape") {
+        ev.preventDefault();
+        ev.stopPropagation();
         cleanup(null);
       }
     };
@@ -1028,20 +1329,43 @@ function askPromotion(color) {
 }
 
 /* ==================== CORE GAMEPLAY FLOW ==================== */
+async function recoverExpiredSession(message) {
+  if (state.recoveringSession) return;
+  state.recoveringSession = true;
+  state.sessionId = null;
+  state.sessionToken = null;
+  showToast(message || "Session expired — starting a fresh match...");
+  try {
+    await startNewGame();
+  } finally {
+    state.recoveringSession = false;
+  }
+}
+
 function ingestTelemetryFromResponse(data, { preserveMode = false, recordCadence = true } = {}) {
+  if (!data || typeof data !== "object") return;
+
   if (typeof data.eval_cp === "number") {
     state.evalCp = data.eval_cp;
   }
   if (Array.isArray(data.eval_history) && data.eval_history.length > 0) {
     state.evalHistory = data.eval_history.map((v) => Number(v) || 0);
-  } else if (typeof data.eval_cp === "number") {
-    state.evalHistory.push(data.eval_cp);
   }
-
+  if (Array.isArray(data.blunder_plies)) {
+    state.blunderPlies = data.blunder_plies.map((p) => Number(p));
+  }
   if (Array.isArray(data.belief) && data.belief.length === 4) {
     state.belief = data.belief;
   }
-  if (data.map_tier) state.mapTier = data.map_tier;
+  if (typeof data.map_tier === "string" && data.map_tier) {
+    state.mapTier = data.map_tier;
+  }
+  if (typeof data.shark_lock_triggered === "boolean") {
+    state.sharkLockTriggered = data.shark_lock_triggered;
+  }
+  if (data.shark_lock_ply !== undefined) {
+    state.sharkLockPly = data.shark_lock_ply;
+  }
   if (typeof data.traps_sprung === "number") state.trapsSprung = data.traps_sprung;
   if (typeof data.bm_promotions_done === "number") {
     state.bmPromotionsDone = data.bm_promotions_done;
@@ -1051,35 +1375,51 @@ function ingestTelemetryFromResponse(data, { preserveMode = false, recordCadence
   if (data.banter_debug !== undefined && data.banter_debug !== null) {
     state.lastBanterDebug = data.banter_debug;
   }
+  if (Array.isArray(data.tell_timeline)) {
+    state.tellTimeline = data.tell_timeline;
+  }
   if (typeof data.opening_name === "string") {
     updateOpeningBadge(data.opening_name);
   }
 
-  if (recordCadence && data.bot_move_uci) {
+  if (Array.isArray(data.cadence_log)) {
+    state.cadenceLog = data.cadence_log.map((item) => ({
+      ply: Number(item.ply ?? 0),
+      delay: Number(item.delay_s ?? item.delay ?? 0),
+      regime: item.clock_regime || "",
+    }));
+  } else if (recordCadence && data.bot_move_uci) {
     const delaySec = Number(data.cadence_delay_sec ?? data.bot_delay_sec ?? 0);
     state.cadenceLog.push({
       ply: Array.isArray(data.move_history) ? data.move_history.length : state.cadenceLog.length + 1,
       delay: delaySec,
+      regime: "",
     });
   }
 
   if (!preserveMode) {
-    if (typeof data.serious_mode === "boolean") {
-      state.seriousMode = data.serious_mode;
-      $("serious-pill")?.classList.toggle("hidden", !state.seriousMode);
-    }
+    syncSeriousModeUI();
     const mood =
-      data.bot_mood || data.banter?.mood || (state.seriousMode ? "serious" : state.botMood);
+      data.bot_mood || data.banter?.mood || (state.mode === "serious" ? "serious" : state.botMood);
     updateVillainMood(mood);
-  } else if (state.seriousMode) {
+  } else if (state.mode === "serious") {
+    syncSeriousModeUI();
     updateVillainMood("serious");
   }
 }
 
 async function reconcileSessionSnapshot(sid, expectedGen) {
-  if (!sid) return false;
+  if (!isValidSessionId(sid)) return false;
   try {
-    const res = await fetch(`/api/session/${sid}`);
+    const res = await fetch(`/api/session/${encodeURIComponent(sid)}`, {
+      headers: apiHeaders(),
+    });
+    if (res.status === 404) {
+      if (expectedGen === state.requestGen && sid === state.sessionId) {
+        await recoverExpiredSession();
+      }
+      return false;
+    }
     if (!res.ok) return false;
     const snap = await res.json();
     if (expectedGen !== state.requestGen || sid !== state.sessionId) return false;
@@ -1125,9 +1465,50 @@ async function reconcileSessionSnapshot(sid, expectedGen) {
   }
 }
 
+async function syncModeToServer(reqSid, targetMode, myModeGen) {
+  if (!isValidSessionId(reqSid)) return false;
+  try {
+    const res = await fetch("/api/mode", {
+      method: "POST",
+      headers: apiHeaders({ "Content-Type": "application/json" }),
+      body: JSON.stringify({
+        session_id: reqSid,
+        game_id: reqSid,
+        mode: targetMode,
+      }),
+    });
+    if (res.status === 404) {
+      if (reqSid === state.sessionId) {
+        await recoverExpiredSession();
+      }
+      return false;
+    }
+    if (!res.ok) return false;
+    const data = await res.json();
+    if (reqSid !== state.sessionId || myModeGen !== state.modeGen) return false;
+    syncSeriousModeUI();
+    updateVillainMood(data.bot_mood || (state.mode === "serious" ? "serious" : "smug"));
+    renderPlayerStrips();
+    if (state.autopsyOpen) {
+      await fetchAutopsySnapshot(reqSid, state.requestGen);
+    }
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
 async function handleHumanMove(orig, dest) {
   sfx.unlock();
-  if (state.busy || state.gameOver || state.viewPly !== null || !state.sessionId) return;
+  if (
+    state.busy ||
+    state.gameOver ||
+    state.viewPly !== null ||
+    state.cancelPromo !== null ||
+    !state.sessionId
+  ) {
+    return;
+  }
 
   const myGen = state.requestGen;
   const reqSid = state.sessionId;
@@ -1163,7 +1544,6 @@ async function handleHumanMove(orig, dest) {
     return;
   }
 
-  const prevEvalCp = state.evalCp;
   const moveModeGen = state.modeGen;
   state.lastLiveMove = [orig, dest];
   state.captured = computeCapturedFromChess(state.chess);
@@ -1185,7 +1565,7 @@ async function handleHumanMove(orig, dest) {
   try {
     const res = await fetch("/api/move", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: apiHeaders({ "Content-Type": "application/json" }),
       body: JSON.stringify({
         session_id: reqSid,
         game_id: reqSid,
@@ -1195,6 +1575,15 @@ async function handleHumanMove(orig, dest) {
         bot_clock_sec: Number(state.botClockSec.toFixed(2)),
       }),
     });
+
+    if (res.status === 404) {
+      if (myGen !== state.requestGen || reqSid !== state.sessionId) return;
+      setPlotting(false);
+      state.busy = false;
+      await recoverExpiredSession();
+      return;
+    }
+
     const data = await res.json();
     if (myGen !== state.requestGen || reqSid !== state.sessionId) return;
     if (!res.ok) throw new Error(data.detail || "Move rejected by server");
@@ -1236,11 +1625,8 @@ async function handleHumanMove(orig, dest) {
       ? [data.bot_move_uci.slice(0, 2), data.bot_move_uci.slice(2, 4)]
       : [orig, dest];
 
-    // Detect player blunder (>= 150 cp swing against human)
-    const newEvalCp = typeof data.eval_cp === "number" ? data.eval_cp : prevEvalCp;
-    const humanSwingCp =
-      state.humanColor === "white" ? prevEvalCp - newEvalCp : newEvalCp - prevEvalCp;
-    const isBlunder = humanSwingCp >= 150;
+    // Fog-of-War contract (§2.1): consume server-computed boolean player_blunder (never live eval_cp)
+    const isBlunder = Boolean(data.player_blunder);
 
     ingestTelemetryFromResponse(data, {
       preserveMode: state.modeGen !== moveModeGen,
@@ -1269,6 +1655,7 @@ async function handleHumanMove(orig, dest) {
     const revealed = recordAndRevealBanter(roastText, data.banter_debug, {
       dramatic,
       playAudio: !isBlunder,
+      plyHint: data.banter?.ply ?? state.moveHistory.length,
     });
 
     if (!revealed && state.gameOver && !data.bot_move_uci) {
@@ -1297,12 +1684,13 @@ async function handleHumanMove(orig, dest) {
         (state.humanColor === "white" && state.result === "1-0") ||
         (state.humanColor === "black" && state.result === "0-1");
       sfx.playGameOver(humanWon);
-      setAutopsyOpen(true);
+      state.autopsyEvalVisible = true;
+      setAutopsyOpen(true, { fetchLive: !data.autopsy_available });
     } else {
       state.turnStartMs = performance.now();
       state.humanClockAtTurnStart = state.humanClockSec;
       if (state.autopsyOpen) {
-        renderAutopsyDetails();
+        await fetchAutopsySnapshot(reqSid, myGen);
       }
     }
   } catch (err) {
@@ -1322,11 +1710,16 @@ async function startNewGame() {
   cancelPendingWork();
   const myGen = state.requestGen;
   state.modeGen += 1;
+  state.resigning = false;
+  setMobileMenuOpen(false);
+  setShareFallbackOpen(false);
 
   state.sessionId = null;
+  state.sessionToken = null;
   state.humanColor = $("side-select").value;
   state.boardOrientation = state.humanColor;
   state.mode = $("mode-select").value;
+  const requestedMode = state.mode;
   state.seriousMode = state.mode === "serious";
   state.chess = new Chess();
   state.busy = true;
@@ -1342,13 +1735,17 @@ async function startNewGame() {
   state.lastHeartbeatSec = -1;
   state.evalCp = 0;
   state.evalHistory = [0];
+  state.blunderPlies = null;
   state.belief = [0.25, 0.25, 0.25, 0.25];
-  state.mapTier = "Intermediate";
+  state.mapTier = "Uncertain";
+  state.sharkLockTriggered = false;
+  state.sharkLockPly = null;
   state.trapsSprung = 0;
   state.bmPromotionsDone = 0;
   state.clockRegime = "normal";
   state.clockTell = "any";
   state.cadenceLog = [];
+  state.tellTimeline = [];
   state.lastBanterDebug = null;
   state.lastBanterKey = "";
   state.roastHistory = [];
@@ -1356,115 +1753,211 @@ async function startNewGame() {
   state.fenHistory = [START_FEN];
   state.viewPly = null;
   state.captured = { white: [], black: [], material_diff: 0 };
+  state.autopsyEvalVisible = true;
 
-  // Strict Fog-of-War & clean board reset before fetch
+  // Strict Fog-of-War & clean board/banter reset before fetch
   setAutopsyOpen(false);
+  clearAutopsyDOM();
   updateOpeningBadge("");
+  syncSeriousModeUI();
   updateVillainMood(state.seriousMode ? "serious" : "smug");
-  $("serious-pill")?.classList.toggle("hidden", !state.seriousMode);
   updateGameOverUI();
   setPlotting(state.humanColor === "black");
+  const bubbleInit = $("banter-text");
+  if (bubbleInit) {
+    bubbleInit.textContent =
+      state.humanColor === "black"
+        ? "Plotting opening move..."
+        : "Fresh board. Make your move.";
+  }
   renderBoardState();
   renderPlayerStrips();
   renderMoveHistory();
 
-  try {
-    const res = await fetch("/api/new_game", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        human_color: state.humanColor,
-        mode: state.mode,
-        time_control_sec: state.timeControlSec,
-        increment_sec: 0,
-      }),
-    });
-    const data = await res.json();
+  const maxAttempts = WAKE_RETRY_DELAYS_MS.length + 1;
+  let data = null;
+  let lastErr = null;
+
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
     if (myGen !== state.requestGen) return;
-    if (!res.ok) throw new Error(data.detail || "Failed to start new game");
+    try {
+      const res = await fetch("/api/new_game", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          human_color: state.humanColor,
+          mode: requestedMode,
+          time_control_sec: state.timeControlSec,
+          increment_sec: 0,
+        }),
+      });
+      if (myGen !== state.requestGen) return;
 
-    setPlotting(false);
-    state.sessionId = data.session_id || data.game_id;
-    state.chess.load(data.fen);
-    state.pgn = data.pgn || "";
-    state.legalDests = data.legal_dests || {};
-    state.gameOver = Boolean(data.game_over);
-    state.result = data.result || "*";
-    state.termination = data.termination || null;
-    state.moveHistory = Array.isArray(data.move_history) ? data.move_history : [];
-    rebuildFenHistory(state.moveHistory);
-    state.captured = normalizeCaptured(data.captured);
-    if (typeof data.human_clock_sec === "number") {
-      state.humanClockSec = data.human_clock_sec;
-      state.humanClockAtTurnStart = data.human_clock_sec;
-    }
-    if (typeof data.bot_clock_sec === "number") {
-      state.botClockSec = data.bot_clock_sec;
-    }
+      const contentType = res.headers.get("content-type") || "";
+      const isWakeTransient =
+        res.status === 502 ||
+        res.status === 503 ||
+        res.status === 504 ||
+        !contentType.includes("application/json");
 
-    state.lastLiveMove = data.bot_move_uci
-      ? [data.bot_move_uci.slice(0, 2), data.bot_move_uci.slice(2, 4)]
-      : undefined;
-
-    ingestTelemetryFromResponse(data, { preserveMode: false, recordCadence: true });
-
-    const cfg = {
-      fen: data.fen,
-      orientation: state.boardOrientation,
-      turnColor: state.chess.turn() === "w" ? "white" : "black",
-      lastMove: state.lastLiveMove,
-      check: state.chess.inCheck(),
-      movable: {
-        free: false,
-        color: state.gameOver ? null : state.humanColor,
-        dests: toCgDests(state.legalDests),
-        showDests: true,
-        events: {
-          after: (orig, dest) => handleHumanMove(orig, dest),
-        },
-      },
-      draggable: { enabled: true, showGhost: true },
-      highlight: { lastMove: true, check: true },
-    };
-
-    if (!state.cg) {
-      state.cg = Chessground($("board"), cfg);
-    } else {
-      state.cg.set(cfg);
-    }
-
-    const introBanter = data.banter?.text || data.banter_text || "";
-    const revealed = recordAndRevealBanter(introBanter, data.banter_debug, {
-      dramatic: false,
-      playAudio: false,
-    });
-    if (!revealed) {
-      const bubble = $("banter-text");
-      if (bubble) {
-        bubble.textContent =
-          state.mode === "serious"
-            ? "Serious 3500+ mode locked in. No tricks—just calculation."
-            : "Fresh board. Make your move and let's see what you've got.";
+      if (isWakeTransient && attempt < maxAttempts - 1) {
+        showToast("Waking engine...");
+        setPlotting(true);
+        const ok = await sleepCancellable(WAKE_RETRY_DELAYS_MS[attempt], myGen);
+        if (!ok) return;
+        continue;
       }
-    }
 
-    state.busy = false;
-    state.turnStartMs = performance.now();
-    state.humanClockAtTurnStart = state.humanClockSec;
-    renderPlayerStrips();
-    renderMoveHistory();
-    updateGameOverUI();
-  } catch (err) {
-    if (myGen !== state.requestGen) return;
+      const rawBody = await res.text();
+      if (myGen !== state.requestGen) return;
+
+      let parsed = null;
+      try {
+        parsed = JSON.parse(rawBody);
+      } catch (_) {
+        if (attempt < maxAttempts - 1) {
+          showToast("Waking engine...");
+          setPlotting(true);
+          const ok = await sleepCancellable(WAKE_RETRY_DELAYS_MS[attempt], myGen);
+          if (!ok) return;
+          continue;
+        }
+        throw new Error("Engine is still starting up. Please retry.");
+      }
+
+      if (!res.ok) {
+        throw new Error(parsed?.detail || "Failed to start new game");
+      }
+      data = parsed;
+      lastErr = null;
+      break;
+    } catch (err) {
+      if (myGen !== state.requestGen) return;
+      lastErr = err;
+      const isNetworkErr = err instanceof TypeError;
+      if (isNetworkErr && attempt < maxAttempts - 1) {
+        showToast("Waking engine...");
+        setPlotting(true);
+        const ok = await sleepCancellable(WAKE_RETRY_DELAYS_MS[attempt], myGen);
+        if (!ok) return;
+        continue;
+      }
+      break;
+    }
+  }
+
+  if (myGen !== state.requestGen) return;
+  if (!data) {
     setPlotting(false);
     state.busy = false;
-    showToast(err?.message || "Could not reach chess server.");
+    showToast(lastErr?.message || "Could not reach chess server.");
+    return;
+  }
+
+  const rawSid = data.session_id || data.game_id;
+  if (!isValidSessionId(rawSid)) {
+    setPlotting(false);
+    state.busy = false;
+    showToast("Invalid session ID returned by server.");
+    return;
+  }
+
+  setPlotting(false);
+  state.sessionId = rawSid;
+  state.sessionToken = typeof data.session_token === "string" ? data.session_token : null;
+  state.chess.load(data.fen);
+  state.pgn = data.pgn || "";
+  state.legalDests = data.legal_dests || {};
+  state.gameOver = Boolean(data.game_over);
+  state.result = data.result || "*";
+  state.termination = data.termination || null;
+  state.moveHistory = Array.isArray(data.move_history) ? data.move_history : [];
+  rebuildFenHistory(state.moveHistory);
+  state.captured = normalizeCaptured(data.captured);
+  if (typeof data.human_clock_sec === "number") {
+    state.humanClockSec = data.human_clock_sec;
+    state.humanClockAtTurnStart = data.human_clock_sec;
+  }
+  if (typeof data.bot_clock_sec === "number") {
+    state.botClockSec = data.bot_clock_sec;
+  }
+
+  state.lastLiveMove = data.bot_move_uci
+    ? [data.bot_move_uci.slice(0, 2), data.bot_move_uci.slice(2, 4)]
+    : undefined;
+
+  // T-076: Reconcile mid-fetch mode change if user toggled #mode-select during /api/new_game
+  const modeChangedDuringFetch = state.mode !== requestedMode;
+  ingestTelemetryFromResponse(data, {
+    preserveMode: modeChangedDuringFetch,
+    recordCadence: true,
+  });
+
+  if (modeChangedDuringFetch) {
+    await syncModeToServer(state.sessionId, state.mode, state.modeGen);
+    if (myGen !== state.requestGen) return;
+  }
+
+  const cfg = {
+    fen: data.fen,
+    orientation: state.boardOrientation,
+    turnColor: state.chess.turn() === "w" ? "white" : "black",
+    lastMove: state.lastLiveMove,
+    check: state.chess.inCheck(),
+    movable: {
+      free: false,
+      color: state.gameOver ? null : state.humanColor,
+      dests: toCgDests(state.legalDests),
+      showDests: true,
+      events: {
+        after: (orig, dest) => handleHumanMove(orig, dest),
+      },
+    },
+    draggable: { enabled: true, showGhost: true },
+    highlight: { lastMove: true, check: true },
+  };
+
+  if (!state.cg) {
+    state.cg = Chessground($("board"), cfg);
+  } else {
+    state.cg.set(cfg);
+  }
+
+  const introBanter = data.banter?.text || data.banter_text || "";
+  const revealed = recordAndRevealBanter(introBanter, data.banter_debug, {
+    dramatic: false,
+    playAudio: false,
+    plyHint: data.banter?.ply ?? 0,
+  });
+  if (!revealed) {
+    const bubble = $("banter-text");
+    if (bubble) {
+      bubble.textContent =
+        state.mode === "serious"
+          ? "Serious 3500+ mode locked in. No tricks—just calculation."
+          : "Fresh board. Make your move and let's see what you've got.";
+    }
+  }
+
+  state.busy = false;
+  state.turnStartMs = performance.now();
+  state.humanClockAtTurnStart = state.humanClockSec;
+  renderPlayerStrips();
+  renderMoveHistory();
+  updateGameOverUI();
+
+  if (state.autopsyOpen) {
+    await fetchAutopsySnapshot(state.sessionId, myGen);
   }
 }
 
 async function handleResign() {
   sfx.unlock();
-  if (!state.sessionId || state.gameOver) return;
+  if (!state.sessionId || state.gameOver || state.resigning) return;
+
+  state.resigning = true;
+  const resignBtn = $("resign-btn");
+  if (resignBtn) resignBtn.disabled = true;
 
   const sid = state.sessionId;
   const wasBusy = state.busy;
@@ -1475,12 +1968,21 @@ async function handleResign() {
   try {
     const res = await fetch("/api/resign", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: apiHeaders({ "Content-Type": "application/json" }),
       body: JSON.stringify({
         session_id: sid,
         game_id: sid,
       }),
     });
+
+    if (res.status === 404) {
+      if (myGen !== state.requestGen || sid !== state.sessionId) return;
+      state.busy = false;
+      state.resigning = false;
+      await recoverExpiredSession();
+      return;
+    }
+
     const data = await res.json();
     if (myGen !== state.requestGen || sid !== state.sessionId) return;
     if (!res.ok) throw new Error(data.detail || "Resign failed");
@@ -1488,30 +1990,51 @@ async function handleResign() {
     state.gameOver = true;
     state.result = data.result || (state.humanColor === "white" ? "0-1" : "1-0");
     state.termination = data.termination || "resignation";
-    if (data.pgn) state.pgn = data.pgn;
-    if (data.banter_debug) state.lastBanterDebug = data.banter_debug;
+    if (typeof data.pgn === "string" && data.pgn) state.pgn = data.pgn;
 
-    // Reconcile server snapshot so mid-cadence bot move, history, captured, and Autopsy chart stay synced
-    await reconcileSessionSnapshot(sid, myGen);
-    if (myGen !== state.requestGen || sid !== state.sessionId) return;
+    if (data.fen) {
+      state.chess.load(data.fen);
+    }
+    if (Array.isArray(data.move_history)) {
+      state.moveHistory = data.move_history;
+      rebuildFenHistory(state.moveHistory);
+    }
+    if (data.captured) {
+      state.captured = normalizeCaptured(data.captured);
+    }
+    if (typeof data.human_clock_sec === "number") {
+      state.humanClockSec = data.human_clock_sec;
+      state.humanClockAtTurnStart = data.human_clock_sec;
+    }
+    if (typeof data.bot_clock_sec === "number") {
+      state.botClockSec = data.bot_clock_sec;
+    }
 
-    // Ensure resign outcome stays authoritative
-    state.gameOver = true;
-    if (data.result) state.result = data.result;
-    if (data.termination) state.termination = data.termination;
-    if (data.pgn) state.pgn = data.pgn;
+    // Per §2.1.3, POST /api/resign returns full Autopsy + fresh resignation banter directly.
+    if (data.autopsy_available || Array.isArray(data.eval_history)) {
+      ingestTelemetryFromResponse(data, { preserveMode: true, recordCadence: false });
+    } else {
+      await reconcileSessionSnapshot(sid, myGen);
+      if (myGen !== state.requestGen || sid !== state.sessionId) return;
+      state.gameOver = true;
+      if (data.result) state.result = data.result;
+      if (data.termination) state.termination = data.termination;
+      if (data.pgn) state.pgn = data.pgn;
+      if (data.banter_debug) state.lastBanterDebug = data.banter_debug;
+    }
 
-    const mood = data.banter?.mood || (state.seriousMode ? "serious" : "mocking");
+    const mood = data.banter?.mood || (state.mode === "serious" ? "serious" : "sadistic_bm");
     updateVillainMood(mood);
 
     const roastText = data.banter?.text || data.banter_text || "";
     const revealed = recordAndRevealBanter(roastText, data.banter_debug, {
       dramatic: true,
       playAudio: false,
+      plyHint: `resign_${state.moveHistory.length}`,
     });
     if (!revealed) {
       recordAndRevealBanter(
-        "Resigning already? Wise choice—spare the pieces.",
+        "Resigned? Smartest move you played all game.",
         { line_id: "resign_standard" },
         { dramatic: true, playAudio: false }
       );
@@ -1520,6 +2043,7 @@ async function handleResign() {
     sfx.playGameOver(false);
     state.busy = false;
     state.viewPly = null;
+    state.autopsyEvalVisible = true;
     renderBoardState();
     renderPlayerStrips();
     renderMoveHistory();
@@ -1537,9 +2061,15 @@ async function handleResign() {
     renderMoveHistory();
     updateGameOverUI();
     if (state.gameOver) {
+      state.autopsyEvalVisible = true;
       setAutopsyOpen(true);
     }
     showToast(err?.message || "Resign failed.");
+  } finally {
+    state.resigning = false;
+    if (resignBtn) {
+      resignBtn.disabled = state.gameOver || !state.sessionId;
+    }
   }
 }
 
@@ -1554,15 +2084,31 @@ function bindUserGestureAudioUnlock() {
 
 function bindGlobalShortcuts() {
   window.addEventListener("keydown", (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "d") {
-      e.preventDefault();
-      toggleAutopsy();
-      return;
+    if (e.key === "Escape") {
+      if (state.shareFallbackOpen) {
+        e.preventDefault();
+        setShareFallbackOpen(false);
+        return;
+      }
+      // Prioritize promo modal over autopsy drawer on Escape
+      if (state.cancelPromo !== null) {
+        return;
+      }
+      if (state.autopsyOpen) {
+        e.preventDefault();
+        setAutopsyOpen(false);
+        return;
+      }
     }
 
-    if (e.key === "Escape" && state.autopsyOpen) {
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "d") {
+      // Suppress Ctrl+Shift+D while promotion or share modal is open
+      if (state.cancelPromo !== null || state.shareFallbackOpen) {
+        e.preventDefault();
+        return;
+      }
       e.preventDefault();
-      setAutopsyOpen(false);
+      toggleAutopsy();
       return;
     }
 
@@ -1573,6 +2119,11 @@ function bindGlobalShortcuts() {
       tag === "TEXTAREA" ||
       e.target?.isContentEditable
     ) {
+      return;
+    }
+
+    // T-079: Suppress board scrubbing while promo modal, autopsy drawer, or share modal is open
+    if (state.autopsyOpen || state.cancelPromo !== null || state.shareFallbackOpen) {
       return;
     }
 
@@ -1599,6 +2150,15 @@ function bindGlobalShortcuts() {
 async function init() {
   bindUserGestureAudioUnlock();
   bindGlobalShortcuts();
+  clearAutopsyDOM();
+
+  // T-078: Sync #sound-btn with persisted mute state on load
+  const soundBtn = $("sound-btn");
+  if (soundBtn) {
+    const initiallyMuted = sfx.isMuted();
+    soundBtn.textContent = `SFX: ${initiallyMuted ? "Off" : "On"}`;
+    soundBtn.setAttribute("aria-pressed", String(initiallyMuted));
+  }
 
   try {
     const h = await fetch("/api/health").then((r) => r.json());
@@ -1612,6 +2172,11 @@ async function init() {
     if (badge) badge.textContent = "Engine: offline";
   }
 
+  $("mobile-menu-btn")?.addEventListener("click", () => {
+    const isOpen = $("topbar-controls")?.classList.contains("mobile-open");
+    setMobileMenuOpen(!isOpen);
+  });
+
   $("new-game-btn")?.addEventListener("click", () => {
     sfx.unlock();
     startNewGame();
@@ -1619,17 +2184,23 @@ async function init() {
 
   $("side-select")?.addEventListener("change", () => {
     sfx.unlock();
+    setMobileMenuOpen(false);
     startNewGame();
   });
 
   $("theme-select")?.addEventListener("change", (e) => {
     const theme = e.target.value;
     document.body.dataset.boardTheme = theme;
+    setMobileMenuOpen(false);
   });
 
   $("sound-btn")?.addEventListener("click", () => {
     const muted = sfx.toggleMute();
-    $("sound-btn").textContent = `SFX: ${muted ? "Off" : "On"}`;
+    const btn = $("sound-btn");
+    if (btn) {
+      btn.textContent = `SFX: ${muted ? "Off" : "On"}`;
+      btn.setAttribute("aria-pressed", String(muted));
+    }
   });
 
   $("flip-board-btn")?.addEventListener("click", () => {
@@ -1645,12 +2216,20 @@ async function init() {
   $("close-autopsy-btn")?.addEventListener("click", () => setAutopsyOpen(false));
   $("autopsy-backdrop")?.addEventListener("click", () => setAutopsyOpen(false));
 
+  $("close-share-fallback-btn")?.addEventListener("click", () => setShareFallbackOpen(false));
+  $("share-fallback-modal")?.addEventListener("click", (ev) => {
+    if (ev.target === $("share-fallback-modal")) {
+      setShareFallbackOpen(false);
+    }
+  });
+
   $("toggle-eval-btn")?.addEventListener("click", () => {
     state.autopsyEvalVisible = !state.autopsyEvalVisible;
     $("eval-bar")?.classList.toggle("hidden", !state.autopsyEvalVisible);
-    $("toggle-eval-btn").textContent = state.autopsyEvalVisible
-      ? "Hide Eval Bar"
-      : "Show Eval Bar";
+    const btn = $("toggle-eval-btn");
+    if (btn) {
+      btn.textContent = state.autopsyEvalVisible ? "Hide Eval Bar" : "Show Eval Bar";
+    }
   });
 
   $("share-humiliation-btn")?.addEventListener("click", handleShareHumiliation);
@@ -1671,42 +2250,38 @@ async function init() {
   $("mode-select")?.addEventListener("change", async () => {
     state.mode = $("mode-select").value;
     state.modeGen += 1;
+    syncSeriousModeUI();
+    renderPlayerStrips();
+    setMobileMenuOpen(false);
     const reqSid = state.sessionId;
     const myModeGen = state.modeGen;
     if (!reqSid) return;
-    try {
-      const res = await fetch("/api/mode", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          session_id: reqSid,
-          game_id: reqSid,
-          mode: state.mode,
-        }),
-      });
-      const data = await res.json();
-      if (reqSid !== state.sessionId || myModeGen !== state.modeGen) return;
-      if (!res.ok) return;
-      state.seriousMode = Boolean(data.serious_mode);
-      $("serious-pill")?.classList.toggle("hidden", !state.seriousMode);
-      updateVillainMood(data.bot_mood || (state.seriousMode ? "serious" : "smug"));
-      renderPlayerStrips();
-      if (state.autopsyOpen) renderAutopsyDetails();
-    } catch (_) {}
+    await syncModeToServer(reqSid, state.mode, myModeGen);
   });
 
   $("export-pgn-btn")?.addEventListener("click", async () => {
-    if (!state.sessionId) return;
+    setMobileMenuOpen(false);
+    if (!isValidSessionId(state.sessionId)) return;
     try {
-      const res = await fetch(`/api/pgn/${state.sessionId}`);
-      if (!res.ok) throw new Error("PGN fetch failed");
-      const pgn = await res.text();
+      let pgn = state.pgn;
+      if (!pgn) {
+        const res = await fetch(`/api/pgn/${encodeURIComponent(state.sessionId)}`, {
+          headers: apiHeaders(),
+        });
+        if (res.status === 404) {
+          await recoverExpiredSession();
+          return;
+        }
+        if (!res.ok) throw new Error("PGN fetch failed");
+        pgn = await res.text();
+      }
       const blob = new Blob([pgn], { type: "text/plain" });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `ragebait_${state.sessionId}.pgn`;
+      a.href = url;
+      a.download = "ragebait_match.pgn";
       a.click();
-      URL.revokeObjectURL(a.href);
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (_) {
       showToast("PGN export failed.");
     }

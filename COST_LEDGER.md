@@ -49,9 +49,9 @@
 
 | Agent | Model Tier | Exact Model ID | Phase | Status | Retries / Strikes | Reap Timestamp |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `monitor` | Default/Strong | `gemini-4-neon-xhigh` | Standing | Active | 0 / 0 | — |
-| `supervisor` | Strong | `gemini-4-neon-xhigh` | Standing (COO) | Active | 0 / 0 | — |
-| `budget-cfo` | Fast | `gemini-4-hydrogen-low` | Standing (CFO) | Active | 0 / 0 | — |
+| `monitor` | Default/Strong -> Fast (Quota Failover) | `claude-sonnet-5-5-low` (was `gemini-4-neon-xhigh`) | Standing | Active | 0 / 0 | — |
+| `supervisor` | Strong (Restored) | `gemini-4-neon-high` | Standing (COO) | Active | 0 / 0 | — |
+| `budget-cfo` | Fast (Restored) | `gemini-4-hydrogen-low` | Standing (CFO) | Active | 0 / 0 | — |
 | `researcher-humiliation` | Fast | `gemini-4-hydrogen-medium` | Phase 0 | Reaped | 0 / 0 | 2026-12-16 18:06:26 (Gate 0B passed, 0 P0/P1, 350 lines) |
 | `critic-roast` | Fast | `gemini-4-hydrogen-medium` | Phase 0 (Gate 0B) | Reaped | 0 / 0 | 2026-12-16 18:06:26 (Gate 0B passed, 0 P0/P1) |
 | `prog-bm-banter` | Strong | `gemini-4-neon-xhigh` | Phase 1 | Reaped | 0 / 0 | 2026-12-16 18:26:26 (Phase 1B APPROVED, 0 P0/P1) |
@@ -67,3 +67,47 @@
 - **Total Agents Spawned (v1.1)**: 13 (Strong: 8 incl. `monitor`, `supervisor`, 2 builders, 4 critics; Fast: 5 incl. `budget-cfo`, `researcher-humiliation`, `critic-roast`, `prog-host-backend`, `tester-e2e-v11`)
 - **Active (Standing)**: 3 (`monitor`, `supervisor`, `budget-cfo`) | **Reaped**: 10
 - **Total Strikes**: 0
+
+## Gate 6: 10-Team Critic Audit & HF Spaces Prep (gate-6-hf-ready)
+
+| Agent | Model Tier | Exact Model ID | Phase | Status | Retries / Strikes | Reap Timestamp |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `monitor` | Default/Strong -> Fast (Quota Failover) | `claude-sonnet-5-5-low` (was `gemini-4-neon-xhigh`) | Standing | Active | 0 / 0 | — |
+| `supervisor` | Strong (Restored) | `gemini-4-neon-high` | Standing (COO) | Active | 0 / 0 | — |
+| `budget-cfo` | Fast (Restored) | `gemini-4-hydrogen-low` | Standing (CFO) | Active | 0 / 0 | — |
+| `c01-chess-strength` | Strong | `gemini-4-neon-xhigh` | Gate 6 (Wave 1A) | Reaped | 0 / 0 | 2026-12-18 13:05:46 (team01_chess_strength.md) |
+| `c01-chess-fuzzer` | Fast | `gemini-4-hydrogen-medium` | Gate 6 (Wave 1A) | Reaped | 0 / 0 | 2026-12-18 13:05:46 (team01_chess_fuzzer.md) |
+| `c02-bm-stalemate-hunter` | Strong | `gemini-4-neon-xhigh` | Gate 6 (Wave 1A) | Reaped | 0 / 0 | 2026-12-18 13:05:46 (team02_bm_stalemate.md) |
+| `c02-bayes-cadence-critic` | Strong | `gemini-4-neon-xhigh` | Gate 6 (Wave 1A) | Reaped | 0 / 0 | 2026-12-18 13:05:46 (team02_bayes_cadence.md) |
+| `c03-roast-comedian` | Strong | `gemini-4-neon-xhigh` | Gate 6 (Wave 1A) | Reaped | 0 / 0 | 2026-12-18 13:05:46 (team03_roast_comedian.md) |
+| `c03-banter-fuzzer` | Fast | `gemini-4-hydrogen-medium` | Gate 6 (Wave 1A) | Reaped | 0 / 0 | 2026-12-18 13:05:46 (team03_banter_fuzzer.md) |
+| `c04-feature-edge-auditor` | Strong | `gemini-4-neon-xhigh` | Gate 6 (Wave 1A) | Reaped | 0 / 0 | 2026-12-18 13:05:46 (team04_feature_edges.md) |
+| `c04-rl-cpu-bench` | Fast | `gemini-4-hydrogen-medium` | Gate 6 (Wave 1A) | Reaped | 0 / 0 | 2026-12-18 13:05:46 (team04_rl_cpu_bench.md) |
+| `c05-xss-path-auditor` | Strong | `gemini-4-neon-xhigh` | Gate 6 (Wave 1B) | Reaped | 0 / 0 | 2026-12-18 13:12:54 (team05_xss_path.md) |
+| `c05-api-fuzzer` | Fast | `gemini-4-hydrogen-medium` | Gate 6 (Wave 1B) | Reaped | 0 / 0 | 2026-12-18 13:12:54 (team05_api_fuzzer.md) |
+| `c06-lifecycle-auditor` | Strong | `gemini-4-neon-xhigh` | Gate 6 (Wave 1B) | Reaped | 0 / 0 | 2026-12-18 13:12:54 (team06_lifecycle.md) |
+| `c06-load-tester` | Fast | `gemini-4-hydrogen-medium` | Gate 6 (Wave 1B) | Reaped | 0 / 0 | 2026-12-18 13:12:54 (team06_load_tester.md) |
+| `c07-fog-leak-hunter` | Strong | `gemini-4-neon-xhigh` | Gate 6 (Wave 1B) | Reaped | 0 / 0 | 2026-12-18 13:12:54 (team07_fog_leaks.md) |
+| `c07-state-sfx-critic` | Fast | `gemini-4-hydrogen-medium` | Gate 6 (Wave 1B) | Reaped | 0 / 0 | 2026-12-18 13:12:54 (team07_state_sfx.md) |
+| `c08-desktop-visual` | Strong | `gemini-4-neon-xhigh` | Gate 6 (Wave 1C) | Reaped | 0 / 0 | 2026-12-18 13:18:43 (team08_desktop_visual.md + 2 PNGs) |
+| `c08-mobile-ergonomics` | Fast | `gemini-4-hydrogen-medium` | Gate 6 (Wave 1C) | Reaped | 0 / 0 | 2026-12-18 13:18:43 (team08_mobile_ergonomics.md + 1 PNG) |
+| `c09-size-lfs-auditor` | Fast | `gemini-4-hydrogen-medium` | Gate 6 (Wave 1C) | Reaped | 0 / 0 | 2026-12-18 13:18:43 (team09_size_lfs.md) |
+| `c09-portability-auditor` | Fast | `gemini-4-hydrogen-medium` | Gate 6 (Wave 1C) | Reaped | 0 / 0 | 2026-12-18 13:18:43 (team09_portability.md) |
+| `c10-hf-container-critic` | Strong | `gemini-4-neon-xhigh` | Gate 6 (Wave 1C) | Reaped | 0 / 0 | 2026-12-18 13:18:43 (team10_hf_container.md) |
+| `c10-hf-metadata-ops` | Fast | `gemini-4-hydrogen-medium` | Gate 6 (Wave 1C) | Reaped | 0 / 0 | 2026-12-18 13:18:43 (team10_hf_metadata.md) |
+| `triage-lead` | Strong | `gemini-4-neon-xhigh` | Gate 6 (Triage Council) | Reaped | 0 / 0 | 2026-12-18 13:40:40 (01_dedup_inventory.md) |
+| `triage-repro-verifier` | Fast | `gemini-4-hydrogen-medium` | Gate 6 (Triage Council) | Reaped | 0 / 0 | 2026-12-18 13:40:40 (02_repro_receipts.md) |
+| `triage-tradeoff-arbiter` | Strong | `gemini-4-neon-xhigh` | Gate 6 (Triage Council) | Reaped | 0 / 0 | 2026-12-18 13:40:40 (03_arbitration.md) |
+| `triage-workpack-planner` | Fast | `gemini-4-hydrogen-medium` | Gate 6 (Triage Council) | Reaped | 0 / 0 | 2026-12-18 13:40:40 (MASTER_CRITIC_LEDGER.md) |
+| `hf1-engine-cpu-fix` | Strong (Quota Failover) | `claude-opus-5-5-high` (was `gemini-4-neon-xhigh`) | Gate 6 (Team HF-1) | Reaped | 0 / 0 | 2026-12-24 21:54:57 (HF1-A complete, 72 tests green, 0 zombies) |
+| `hf1-security-backend-fix` | Strong (Quota Failover) | `claude-opus-5-5-high` (was `gemini-4-neon-xhigh`) | Gate 6 (Team HF-1) | Reaped | 0 / 0 | 2026-12-24 21:54:57 (HF1-B complete, 72 tests green, 0 zombies) |
+| `hf1-roast-ui-fix` | Strong (Quota Failover) | `claude-opus-5-5-high` (was `gemini-4-neon-xhigh`) | Gate 6 (Team HF-1) | Reaped | 0 / 0 | 2026-12-24 21:54:57 (HF1-C complete, 72 tests green, 0 zombies) |
+| `coordinator` | Strong (Quota Failover) | `claude-opus-5-5-high` (was `gemini-4-neon-xhigh`) | Standing (Coord) | Active | 0 / 0 | — |
+| `hf2-docker-packager` | Strong | `gemini-4-neon-high` | Gate 6 (Team HF-2) | Reaped | 0 / 0 | 2026-12-24 22:09:11 (HF2-A complete) |
+| `hf2-deploy-ops` | Fast | `gemini-4-hydrogen-medium` | Gate 6 (Team HF-2) | Reaped | 0 / 0 | 2026-12-24 22:09:11 (HF2-B complete, -DryRun exit 0) |
+| `hf2-shipgate-qa` | Fast | `gemini-4-hydrogen-medium` | Gate 6 (Team HF-2) | Reaped | 0 / 0 | 2026-12-24 22:09:11 (HF2-C SHIP-GATE PASS, 72/72 pytest, 0 zombies) |
+
+## Gate 6 Final Totals (gate-6-hf-ready)
+- **Total Wave Agents Spawned & Reaped**: 30 (20 Critics [Waves 1A/1B/1C] + 4 Triage Council + 3 Team HF-1 + 3 Team HF-2)
+- **Standing Agents**: 3 (`monitor`, `supervisor` [`gemini-4-neon-high`], `budget-cfo` [`gemini-4-hydrogen-low`])
+- **Total Strikes**: 0 | **Leftover Zombies**: 0 `stockfish.exe`

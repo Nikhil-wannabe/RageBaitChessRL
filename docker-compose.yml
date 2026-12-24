@@ -6,18 +6,29 @@ services:
     container_name: ragebait-chess
     init: true
     stop_grace_period: 15s
+    read_only: true
+    tmpfs:
+      - /tmp
+    cpus: "2.0"
     ports:
-      - "8000:8000"
+      - "7860:7860"
     environment:
-      STOCKFISH_POOL_SIZE: "4"
+      PORT: "7860"
+      HOST: "0.0.0.0"
+      STOCKFISH_PATH: "/usr/games/stockfish"
+      STOCKFISH_POOL_WORKERS: "2"
+      STOCKFISH_POOL_SIZE: "2"
+      TORCH_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
       MAX_SESSIONS: "64"
       SESSION_TTL_SEC: "1800"
-      STOCKFISH_PATH: "/usr/games/stockfish"
       DEVICE: "cpu"
     healthcheck:
-      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/health"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:7860/api/health', timeout=3)"]
       interval: 30s
       timeout: 5s
       retries: 3
-      start_period: 15s
+      start_period: 30s
     restart: unless-stopped

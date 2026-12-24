@@ -1,46 +1,57 @@
-FROM python:3.12-slim
+FROM python:3.12-slim-bookworm
 
-ENV PYTHONUNBUFFERED=1 \
-    PYTHONDONTWRITEBYTECODE=1 \
-    PORT=8000 \
+ENV HOME=/tmp \
+    PORT=7860 \
+    HOST=0.0.0.0 \
     STOCKFISH_PATH=/usr/games/stockfish \
-    STOCKFISH_POOL_SIZE=4 \
+    STOCKFISH_POOL_WORKERS=2 \
+    STOCKFISH_POOL_SIZE=2 \
+    TORCH_NUM_THREADS=2 \
+    OMP_NUM_THREADS=2 \
+    MKL_NUM_THREADS=2 \
+    OPENBLAS_NUM_THREADS=2 \
+    XDG_CACHE_HOME=/tmp/.cache \
+    TORCH_HOME=/tmp/.cache/torch \
+    TMPDIR=/tmp \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
     MAX_SESSIONS=64 \
     SESSION_TTL_SEC=1800 \
-    DEVICE=cpu
+    DEVICE=cpu \
+    PATH="/usr/games:${PATH}"
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     stockfish \
-    curl \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* \
+    && printf 'uci\nquit\n' | /usr/games/stockfish | grep -q '^uciok$'
+
+RUN useradd -m -u 1000 user \
+    && mkdir -p /app \
+    && chown 1000:1000 /app
 
 WORKDIR /app
 
-# Install CPU-only PyTorch first to avoid multi-GB CUDA wheel bloat, then runtime deps
+# Install CPU-only PyTorch first (largest, least-volatile layer)
 RUN pip install --no-cache-dir \
     --index-url https://download.pytorch.org/whl/cpu \
-    torch==2.14.1 \
-    && pip install --no-cache-dir \
-    "python-chess>=1.11.2" \
-    "numpy>=2.0.0" \
-    "fastapi>=0.168.0" \
-    "uvicorn>=0.57.0" \
-    "httpx>=0.28.0"
+    torch==2.14.1
 
-COPY src/ ./src/
-COPY server.py ./server.py
-COPY web/ ./web/
-COPY models/ragebait_policy_cycle_3.pt ./models/ragebait_policy_cycle_3.pt
-COPY data/*.json ./data/
+# Install minimal pinned CPU runtime dependencies before copying app code
+COPY --chown=1000:1000 requirements-hf.txt ./requirements-hf.txt
+RUN pip install --no-cache-dir -r requirements-hf.txt
 
-RUN useradd --create-home --shell /bin/bash appuser \
-    && chown -R appuser:appuser /app
+# Copy minimal runtime assets in least-volatile order (owned by UID 1000)
+COPY --chown=1000:1000 models/ragebait_policy_cycle_3.pt ./models/ragebait_policy_cycle_3.pt
+COPY --chown=1000:1000 data/humiliation_corpus.json data/transcript_corpus.json ./data/
+COPY --chown=1000:1000 web/ ./web/
+COPY --chown=1000:1000 src/ ./src/
+COPY --chown=1000:1000 server.py ./server.py
 
-USER appuser
+USER 1000
 
-EXPOSE 8000
+EXPOSE 7860
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-    CMD sh -c 'curl -fsS http://localhost:${PORT:-8000}/api/health || exit 1'
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:7860/api/health', timeout=3)"
 
-CMD ["sh", "-c", "exec uvicorn server:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1"]
+CMD ["sh", "-c", "exec uvicorn server:app --host 0.0.0.0 --port ${PORT:-7860} --workers 1 --proxy-headers --forwarded-allow-ips='*' --limit-concurrency 128 --timeout-graceful-shutdown 6"]

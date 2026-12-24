@@ -1,15 +1,35 @@
 /**
- * Pure Web Audio API Villain Sound Engine for RageBaitChessRL v1.1.
+ * Pure Web Audio API Villain Sound Engine for RageBaitChessRL v1.2.
  * Lazily initializes and resumes AudioContext strictly after a user gesture,
- * routing all voices through a single masterGain for instant mute silence,
- * with defensive try/catch guards for headless browsers and autoplay policies.
+ * routes all voices through a DynamicsCompressor + masterGain for clean audio
+ * and instant mute silence, and persists mute state in localStorage (try/catch).
  */
+
+const MUTE_STORAGE_KEY = "ragebait_sfx_muted";
+
+function readPersistedMute() {
+  try {
+    if (typeof window !== "undefined" && window.localStorage) {
+      return window.localStorage.getItem(MUTE_STORAGE_KEY) === "1";
+    }
+  } catch (_) {}
+  return false;
+}
+
+function writePersistedMute(muted) {
+  try {
+    if (typeof window !== "undefined" && window.localStorage) {
+      window.localStorage.setItem(MUTE_STORAGE_KEY, muted ? "1" : "0");
+    }
+  } catch (_) {}
+}
 
 export class VillainSFX {
   constructor() {
     this._ctx = null;
     this._masterGain = null;
-    this._muted = false;
+    this._compressor = null;
+    this._muted = readPersistedMute();
     this._unlocked = false;
   }
 
@@ -20,7 +40,7 @@ export class VillainSFX {
       const ctx = this._ensureContext();
       if (ctx && this._masterGain) {
         this._masterGain.gain.cancelScheduledValues(ctx.currentTime);
-        this._masterGain.gain.setValueAtTime(1, ctx.currentTime);
+        this._masterGain.gain.setValueAtTime(0.85, ctx.currentTime);
       }
       if (ctx && ctx.state === "suspended") {
         const maybePromise = ctx.resume();
@@ -54,6 +74,7 @@ export class VillainSFX {
 
   setMuted(muted) {
     this._muted = Boolean(muted);
+    writePersistedMute(this._muted);
     if (this._muted) {
       this.silenceNow();
     } else if (this._unlocked) {
@@ -77,11 +98,17 @@ export class VillainSFX {
         if (!AudioCtx) return null;
         this._ctx = new AudioCtx();
         this._masterGain = this._ctx.createGain();
-        this._masterGain.gain.setValueAtTime(1, this._ctx.currentTime);
-        this._masterGain.connect(this._ctx.destination);
+        this._masterGain.gain.setValueAtTime(0.85, this._ctx.currentTime);
+        if (typeof this._ctx.createDynamicsCompressor === "function") {
+          this._compressor = this._ctx.createDynamicsCompressor();
+          this._masterGain.connect(this._compressor);
+          this._compressor.connect(this._ctx.destination);
+        } else {
+          this._masterGain.connect(this._ctx.destination);
+        }
       }
       if (this._masterGain) {
-        this._masterGain.gain.setValueAtTime(1, this._ctx.currentTime);
+        this._masterGain.gain.setValueAtTime(0.85, this._ctx.currentTime);
       }
       if (this._ctx.state === "suspended") {
         const p = this._ctx.resume();

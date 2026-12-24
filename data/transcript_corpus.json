@@ -735,14 +735,6 @@
     },
     {
       "subreddit": "AnarchyChess",
-      "title": "Top comment creates absolutely fucking nothing",
-      "score": 28,
-      "num_comments": 11,
-      "url": "https://www.reddit.com/r/AnarchyChess/comments/1d55ag4/top_comment_creates_absolutely_fucking_nothing/",
-      "selftext_excerpt": "Wtf are these posts, they’re about 0.0001% as welcome as Jessica, so about 50000000 units of unwelcome. \n\nPwease stoop 🥺👉👈"
-    },
-    {
-      "subreddit": "AnarchyChess",
       "title": "ultimate battle of insanity, who wins? The subreddit of the top comment gets defeated",
       "score": 686,
       "num_comments": 177,
@@ -1478,13 +1470,6 @@
       "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1ch5b72/what_do_i_do_in_this_position_i_have_plot_armor/l20peb0/"
     },
     {
-      "id": "l20p9zu",
-      "subreddit": "AnarchyChess",
-      "score": 1,
-      "body": "Send Knight to e6, this is optional because your fucked already",
-      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1cgqbyc/what_do_i_do_in_this_position_im_hiroshima/l20p9zu/"
-    },
-    {
       "id": "l20p6gv",
       "subreddit": "AnarchyChess",
       "score": 3,
@@ -1553,13 +1538,6 @@
       "score": 1,
       "body": "Yeah, they deleted my post from that sub because it was “low quality content”",
       "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1cgl5zf/so_my_kids_at_one_of_the_elementary_schools_ive/l20neaj/"
-    },
-    {
-      "id": "l20ndxf",
-      "subreddit": "AnarchyChess",
-      "score": 1,
-      "body": "knook needs your mother's phone number for in case something bad happens to you.\nwrite it under the drawing, for knook to find it later.",
-      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1cgrmy7/found_in_my_schools_toilet/l20ndxf/"
     },
     {
       "id": "l20mu57",
@@ -1681,13 +1659,6 @@
       "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bslefd/what_do_i_do_in_this_position_guys_answer_time/kxh0iuu/"
     },
     {
-      "id": "kxh0gu2",
-      "subreddit": "AnarchyChess",
-      "score": 24,
-      "body": "Hey guys look, I found the belligerent piece of shit",
-      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bsk4au/google_trans_rights/kxh0gu2/"
-    },
-    {
       "id": "kxh0fhc",
       "subreddit": "AnarchyChess",
       "score": 13,
@@ -1798,13 +1769,6 @@
       "score": 1,
       "body": "Challenge it to a game of chess",
       "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bslefd/what_do_i_do_in_this_position_guys_answer_time/kxgy7ea/"
-    },
-    {
-      "id": "kxgy73p",
-      "subreddit": "AnarchyChess",
-      "score": 1,
-      "body": "It's not forced you choose the brick yourself via your actions",
-      "permalink": "https://www.reddit.com/r/AnarchyChess/comments/1bsd468/is_it_really_anarchy_if_en_passant_is_forced/kxgy73p/"
     },
     {
       "id": "kxgy5la",
@@ -2066,13 +2030,6 @@
       "permalink": "https://www.reddit.com/r/chess/comments/1co6fhd/tyler1_explains_why_he_has_been_playing_chess/l3cy7wi/"
     },
     {
-      "id": "l3cy3xs",
-      "subreddit": "chess",
-      "score": 3,
-      "body": "He’s so fucking annoying and arrogant. Can’t remember what event it was last year but he was borderline bullying Simon and it was very uncomfortable to watch, not just because everything he says is painfully unfunny",
-      "permalink": "https://www.reddit.com/r/chess/comments/1co4yiu/danny_rensch_commentary/l3cy3xs/"
-    },
-    {
       "id": "l3cy0wk",
       "subreddit": "chess",
       "score": 2,
@@ -2127,13 +2084,6 @@
       "score": 30,
       "body": "FIDE National Arbiter here. Adjust your pieces on your time only. If you’re not happy with where you placed your pieces after a move, adjust them before hitting your clock.",
       "permalink": "https://www.reddit.com/r/chess/comments/1co6seq/can_you_adjust_your_pieces_after_you_make_a_legal/l3cxb8q/"
-    },
-    {
-      "id": "l3cx92j",
-      "subreddit": "chess",
-      "score": 40,
-      "body": "With money and power you get to bully people (as Danny has reportedly done), but you also get a lot of shit talking aimed in your direction. Let's not clutch our pearls overly hard for a preforming clown who makes millions a year.",
-      "permalink": "https://www.reddit.com/r/chess/comments/1co4yiu/danny_rensch_commentary/l3cx92j/"
     },
     {
       "id": "l3cx5ue",
@@ -2385,156 +2335,190 @@
   "banter_bank": [
     {
       "id": "bn_001",
-      "text": "Google en passant.",
+      "text": "{move_san}. En passant—yes it's legal, no I'm not hacking, read FIDE 3.7d.",
       "trigger_event": "en_passant",
       "target_tier": "All",
       "clock_tell": "any",
-      "tone": "r_anarchychess_zealot",
-      "corpus_source": "r/AnarchyChess"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "En Passant",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_002",
-      "text": "Holy hell.",
+      "text": "Pushed two squares past me and hoped I'd forget? {move_san}. Pawn deleted.",
       "trigger_event": "en_passant",
       "target_tier": "All",
       "clock_tell": "snap_move",
-      "tone": "r_anarchychess_zealot",
-      "corpus_source": "r/AnarchyChess"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "En Passant",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_003",
-      "text": "New response just dropped.",
+      "text": "{move_san}—en passant. You really thought you dodged the capture, didn't you?",
       "trigger_event": "en_passant",
       "target_tier": "All",
       "clock_tell": "any",
-      "tone": "r_anarchychess_zealot",
-      "corpus_source": "r/AnarchyChess"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "En Passant",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_004",
-      "text": "Actual zombie.",
+      "text": "{move_san}. Ghost pawn evaporated. Next time check the fifth rank.",
       "trigger_event": "en_passant",
       "target_tier": "Intermediate",
       "clock_tell": "long_tank",
-      "tone": "r_anarchychess_zealot",
-      "corpus_source": "r/AnarchyChess"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "En Passant",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_005",
-      "text": "Call the arbiter.",
+      "text": "Did you actually think sprinting past my pawn was safe? {move_san}.",
       "trigger_event": "en_passant",
       "target_tier": "Club",
       "clock_tell": "blunder_panic",
-      "tone": "r_anarchychess_zealot",
-      "corpus_source": "r/AnarchyChess"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "En Passant",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_006",
-      "text": "En passant is forced. I do not make the rules.",
+      "text": "En passant's forced in spirit. I don't make the rules.",
       "trigger_event": "en_passant",
       "target_tier": "All",
       "clock_tell": "snap_move",
-      "tone": "r_anarchychess_zealot",
-      "corpus_source": "r/AnarchyChess"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "En Passant",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_007",
-      "text": "You saw the pawn jump two squares and thought you were safe?",
+      "text": "Saw your pawn jump two squares and thought you were safe?",
       "trigger_event": "en_passant",
       "target_tier": "Beginner",
       "clock_tell": "any",
-      "tone": "r_anarchychess_zealot",
-      "corpus_source": "r/AnarchyChess"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "En Passant",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_008",
-      "text": "The French move strikes again.",
+      "text": "The French capture strikes again—clean off the board.",
       "trigger_event": "en_passant",
       "target_tier": "Intermediate",
       "clock_tell": "any",
-      "tone": "r_anarchychess_zealot",
-      "corpus_source": "r/AnarchyChess"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "En Passant",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_009",
-      "text": "Brick check: you actually played it. Respect.",
+      "text": "En passant—100% legal FIDE chess, 100% emotional damage.",
       "trigger_event": "en_passant",
       "target_tier": "Club",
       "clock_tell": "snap_move",
-      "tone": "r_anarchychess_zealot",
-      "corpus_source": "r/AnarchyChess"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "En Passant",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_010",
-      "text": "Declining en passant is illegal in spirit.",
+      "text": "Declining en passant wasn't even an option here.",
       "trigger_event": "en_passant",
       "target_tier": "All",
       "clock_tell": "long_tank",
-      "tone": "r_anarchychess_zealot",
-      "corpus_source": "r/AnarchyChess"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "En Passant",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_011",
-      "text": "Wait, did you just spend 20 seconds wondering how that pawn died?",
+      "text": "Staring at the board wondering where your pawn just went?",
       "trigger_event": "en_passant",
       "target_tier": "Beginner",
       "clock_tell": "long_tank",
-      "tone": "r_anarchychess_zealot",
-      "corpus_source": "r/AnarchyChess"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "En Passant",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_012",
-      "text": "Yes, that capture is 100% legal FIDE chess.",
+      "text": "Yes, that capture's completely legal. Look up FIDE rule 3.7d.",
       "trigger_event": "en_passant",
       "target_tier": "Beginner",
       "clock_tell": "blunder_panic",
-      "tone": "r_anarchychess_zealot",
-      "corpus_source": "r/AnarchyChess"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "En Passant",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_013",
-      "text": "Pawn evaporation complete.",
+      "text": "Pawn evaporation complete. Welcome to en passant.",
       "trigger_event": "en_passant",
       "target_tier": "Intermediate",
       "clock_tell": "any",
-      "tone": "r_anarchychess_zealot",
-      "corpus_source": "r/AnarchyChess"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "En Passant",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_014",
-      "text": "AnarchyChess sends its regards.",
+      "text": "Two-square sprint straight into an en passant trap.",
       "trigger_event": "en_passant",
       "target_tier": "All",
       "clock_tell": "snap_move",
-      "tone": "r_anarchychess_zealot",
-      "corpus_source": "r/AnarchyChess"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "En Passant",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_015",
-      "text": "You pushed two squares. You knew the risk.",
+      "text": "You pushed two squares past me. You knew the risk.",
       "trigger_event": "en_passant",
       "target_tier": "Shark",
       "clock_tell": "any",
-      "tone": "r_anarchychess_zealot",
-      "corpus_source": "r/AnarchyChess"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "En Passant",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_016",
-      "text": "En passant checkmate is the highest form of art.",
+      "text": "En passant always hits twice as hard when you forget it exists.",
       "trigger_event": "en_passant",
       "target_tier": "Club",
       "clock_tell": "snap_move",
-      "tone": "r_anarchychess_zealot",
-      "corpus_source": "r/AnarchyChess"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "En Passant",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_017",
-      "text": "Do not report me for hacking; look up rule 3.7d.",
+      "text": "Don't report me for hacking—en passant's been in the rulebook for centuries.",
       "trigger_event": "en_passant",
       "target_tier": "Beginner",
       "clock_tell": "blunder_panic",
-      "tone": "r_anarchychess_zealot",
-      "corpus_source": "r/AnarchyChess"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "En Passant",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_018",
@@ -2542,8 +2526,10 @@
       "trigger_event": "en_passant",
       "target_tier": "Intermediate",
       "clock_tell": "any",
-      "tone": "r_anarchychess_zealot",
-      "corpus_source": "r/AnarchyChess"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "En Passant",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_019",
@@ -2551,89 +2537,109 @@
       "trigger_event": "rook_sacrifice",
       "target_tier": "All",
       "clock_tell": "snap_move",
-      "tone": "gotham_hype",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Rook Sacrifice",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_020",
-      "text": "THE ROOOOOOK!",
+      "text": "THE ROOOOOOK! Go ahead, try taking it.",
       "trigger_event": "rook_sacrifice",
       "target_tier": "All",
       "clock_tell": "snap_move",
-      "tone": "gotham_hype",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Rook Sacrifice",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_021",
-      "text": "Tell me you did not just hang a full rook—oh wait, it is a tactic.",
+      "text": "Tell me you didn't think I just hung a rook—it's a tactic.",
       "trigger_event": "rook_sacrifice",
       "target_tier": "Intermediate",
       "clock_tell": "any",
-      "tone": "gotham_hype",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "scheming",
+      "mood": "scheming",
+      "pillar": "Rook Sacrifice",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_022",
-      "text": "Levy is screaming somewhere right now.",
+      "text": "Sacrificed the rook purely to blow your king's shelter wide open.",
       "trigger_event": "rook_sacrifice",
       "target_tier": "All",
       "clock_tell": "any",
-      "tone": "gotham_hype",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Rook Sacrifice",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_023",
-      "text": "Rook takes, check, everything collapses.",
+      "text": "Rook crashes through, and everything behind it collapses.",
       "trigger_event": "rook_sacrifice",
       "target_tier": "Club",
       "clock_tell": "snap_move",
-      "tone": "gotham_hype",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Rook Sacrifice",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_024",
-      "text": "Why keep a rook on a1 when it can die for glory?",
+      "text": "Why let a rook sit quietly when it can detonate on your king?",
       "trigger_event": "rook_sacrifice",
       "target_tier": "Intermediate",
       "clock_tell": "any",
-      "tone": "gotham_hype",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Rook Sacrifice",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_025",
-      "text": "You took the free rook. That was your first mistake.",
+      "text": "You took the 'free' rook. That was your first mistake.",
       "trigger_event": "rook_sacrifice",
       "target_tier": "All",
       "clock_tell": "snap_move",
-      "tone": "gotham_hype",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Rook Sacrifice",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_026",
-      "text": "Calculated? Maybe. Loud? Definitely.",
+      "text": "Calculated? Yes. Loud? Even better.",
       "trigger_event": "rook_sacrifice",
       "target_tier": "Club",
       "clock_tell": "any",
-      "tone": "gotham_hype",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "Rook Sacrifice",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_027",
-      "text": "My rook had one job: explode on your king's doorstep.",
+      "text": "My rook had one job: explode right on your king's doorstep.",
       "trigger_event": "rook_sacrifice",
       "target_tier": "Shark",
       "clock_tell": "snap_move",
-      "tone": "gotham_hype",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Rook Sacrifice",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_028",
-      "text": "Enjoy the extra five points of material for the next three moves.",
+      "text": "Enjoy those extra five points of material while your king gets hunted.",
       "trigger_event": "rook_sacrifice",
       "target_tier": "Intermediate",
       "clock_tell": "long_tank",
-      "tone": "gotham_hype",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Rook Sacrifice",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_029",
@@ -2641,35 +2647,43 @@
       "trigger_event": "rook_sacrifice",
       "target_tier": "Beginner",
       "clock_tell": "snap_move",
-      "tone": "gotham_hype",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Rook Sacrifice",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_030",
-      "text": "Wait, why are you thinking? It is a free rook, take it!",
+      "text": "Why are you thinking? It's a 'free' rook—go ahead, take it.",
       "trigger_event": "rook_sacrifice",
       "target_tier": "Club",
       "clock_tell": "long_tank",
-      "tone": "gotham_hype",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "scheming",
+      "mood": "scheming",
+      "pillar": "Rook Sacrifice",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_031",
-      "text": "Rook sacrifice on h7: classic Sunday morning violence.",
+      "text": "Fresh rook sacrifice straight into your defense. Good luck surviving.",
       "trigger_event": "rook_sacrifice",
       "target_tier": "Shark",
       "clock_tell": "any",
-      "tone": "gotham_hype",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Rook Sacrifice",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_032",
-      "text": "Exchange? No, full rook donation with interest.",
+      "text": "Exchange? No, full rook sacrifice with brutal interest.",
       "trigger_event": "rook_sacrifice",
       "target_tier": "Intermediate",
       "clock_tell": "any",
-      "tone": "gotham_hype",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Rook Sacrifice",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_033",
@@ -2677,35 +2691,43 @@
       "trigger_event": "rook_sacrifice",
       "target_tier": "All",
       "clock_tell": "any",
-      "tone": "gotham_hype",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Rook Sacrifice",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_034",
-      "text": "Stockfish approves, and my heart rate is 160.",
+      "text": "Rook sacrificed, lines wide open—now start calculating for your life.",
       "trigger_event": "rook_sacrifice",
       "target_tier": "Club",
       "clock_tell": "blunder_panic",
-      "tone": "gotham_hype",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Rook Sacrifice",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_035",
-      "text": "One rook down, infinite initiative up.",
+      "text": "Down a rook, up an unstoppable attack.",
       "trigger_event": "rook_sacrifice",
       "target_tier": "Shark",
       "clock_tell": "any",
-      "tone": "gotham_hype",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Rook Sacrifice",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_036",
-      "text": "The rook has left the building.",
+      "text": "The rook just left the building—and took your defense with it.",
       "trigger_event": "rook_sacrifice",
       "target_tier": "All",
       "clock_tell": "snap_move",
-      "tone": "gotham_hype",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Rook Sacrifice",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_037",
@@ -2713,8 +2735,10 @@
       "trigger_event": "queen_trap_bait",
       "target_tier": "All",
       "clock_tell": "snap_move",
-      "tone": "eric_rosen_deadpan",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "scheming",
+      "mood": "scheming",
+      "pillar": "Queen Trap Bait",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_038",
@@ -2722,8 +2746,10 @@
       "trigger_event": "queen_trap_bait",
       "target_tier": "All",
       "clock_tell": "snap_move",
-      "tone": "eric_rosen_deadpan",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "scheming",
+      "mood": "scheming",
+      "pillar": "Queen Trap Bait",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_039",
@@ -2731,8 +2757,10 @@
       "trigger_event": "queen_trap_bait",
       "target_tier": "Intermediate",
       "clock_tell": "any",
-      "tone": "eric_rosen_deadpan",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "scheming",
+      "mood": "scheming",
+      "pillar": "Queen Trap Bait",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_040",
@@ -2740,62 +2768,76 @@
       "trigger_event": "queen_trap_bait",
       "target_tier": "All",
       "clock_tell": "long_tank",
-      "tone": "eric_rosen_deadpan",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "scheming",
+      "mood": "scheming",
+      "pillar": "Queen Trap Bait",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_041",
-      "text": "It is totally a mouse slip. Please capture it.",
+      "text": "Totally a mouse slip. Please, go ahead and capture it.",
       "trigger_event": "queen_trap_bait",
       "target_tier": "Beginner",
       "clock_tell": "any",
-      "tone": "eric_rosen_deadpan",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "scheming",
+      "mood": "scheming",
+      "pillar": "Queen Trap Bait",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_042",
-      "text": "Oh no, my queen is completely undefended. How tragic.",
+      "text": "Oh no, my queen's completely undefended. How tragic.",
       "trigger_event": "queen_trap_bait",
       "target_tier": "Intermediate",
       "clock_tell": "snap_move",
-      "tone": "eric_rosen_deadpan",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "scheming",
+      "mood": "scheming",
+      "pillar": "Queen Trap Bait",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_043",
-      "text": "You took the queen! Now look at your king.",
+      "text": "Go ahead and grab the queen—just check your king first.",
       "trigger_event": "queen_trap_bait",
       "target_tier": "All",
       "clock_tell": "snap_move",
-      "tone": "eric_rosen_deadpan",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Queen Trap Bait",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_044",
-      "text": "Eric Rosen sends his warmest regards.",
+      "text": "Dangling a queen in broad daylight. Care to test your calculation?",
       "trigger_event": "queen_trap_bait",
       "target_tier": "Club",
       "clock_tell": "any",
-      "tone": "eric_rosen_deadpan",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "scheming",
+      "mood": "scheming",
+      "pillar": "Queen Trap Bait",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_045",
-      "text": "Never trust a quiet 'oh no' in the opening.",
+      "text": "Never trust a quiet 'oh no' when your king's this exposed.",
       "trigger_event": "queen_trap_bait",
       "target_tier": "Club",
       "clock_tell": "long_tank",
-      "tone": "eric_rosen_deadpan",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "scheming",
+      "mood": "scheming",
+      "pillar": "Queen Trap Bait",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_046",
-      "text": "That queen was a decoy and you fell for it in 0.4 seconds.",
+      "text": "That queen's a decoy—and your fingers are already itching to grab it.",
       "trigger_event": "queen_trap_bait",
       "target_tier": "Intermediate",
       "clock_tell": "rage_premove",
-      "tone": "eric_rosen_deadpan",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "scheming",
+      "mood": "scheming",
+      "pillar": "Queen Trap Bait",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_047",
@@ -2803,575 +2845,703 @@
       "trigger_event": "queen_trap_bait",
       "target_tier": "Beginner",
       "clock_tell": "snap_move",
-      "tone": "eric_rosen_deadpan",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Queen Trap Bait",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_048",
-      "text": "You saw nine points of material and stopped calculating.",
+      "text": "You see nine points of material and stop calculating.",
       "trigger_event": "queen_trap_bait",
       "target_tier": "Club",
       "clock_tell": "snap_move",
-      "tone": "eric_rosen_deadpan",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Queen Trap Bait",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_049",
-      "text": "Stafford vibes: down a queen, up a checkmate.",
+      "text": "Down a queen, up a crushing attack. My favorite trade.",
       "trigger_event": "queen_trap_bait",
       "target_tier": "Shark",
       "clock_tell": "any",
-      "tone": "eric_rosen_deadpan",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Queen Trap Bait",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_050",
-      "text": "If I say 'oh no', you should probably check the back rank.",
+      "text": "If I say 'oh no', you should definitely check your back rank.",
       "trigger_event": "queen_trap_bait",
       "target_tier": "Intermediate",
       "clock_tell": "blunder_panic",
-      "tone": "eric_rosen_deadpan",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "scheming",
+      "mood": "scheming",
+      "pillar": "Queen Trap Bait",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_051",
-      "text": "Congratulations on winning the queen. Good luck surviving.",
+      "text": "Sure, take the queen. Good luck surviving the next three moves.",
       "trigger_event": "queen_trap_bait",
       "target_tier": "All",
       "clock_tell": "snap_move",
-      "tone": "eric_rosen_deadpan",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Queen Trap Bait",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_052",
-      "text": "Hope chess? No, this is a mathematically verified trap.",
+      "text": "Hope chess? No, this bait's calculated to the bone.",
       "trigger_event": "queen_trap_bait",
       "target_tier": "Shark",
       "clock_tell": "any",
-      "tone": "eric_rosen_deadpan",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "scheming",
+      "mood": "scheming",
+      "pillar": "Queen Trap Bait",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_053",
-      "text": "Your cursor hovered over my queen so fast.",
+      "text": "Your cursor hovered over that queen way too fast.",
       "trigger_event": "queen_trap_bait",
       "target_tier": "Beginner",
       "clock_tell": "snap_move",
-      "tone": "eric_rosen_deadpan",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Queen Trap Bait",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_054",
-      "text": "Every square around your king just turned red.",
+      "text": "Every square around your king just lit up red.",
       "trigger_event": "queen_trap_bait",
       "target_tier": "Club",
       "clock_tell": "blunder_panic",
-      "tone": "eric_rosen_deadpan",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Queen Trap Bait",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_055",
-      "text": "You traded your dignity for a queen.",
+      "text": "Trading your king's safety for shiny material? Classic.",
       "trigger_event": "queen_trap_bait",
       "target_tier": "Intermediate",
       "clock_tell": "any",
-      "tone": "eric_rosen_deadpan",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Queen Trap Bait",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_056",
-      "text": "I am smiling politely while you calculate why you are lost.",
+      "text": "I'm smiling while you calculate why taking it loses on the spot.",
       "trigger_event": "queen_trap_bait",
       "target_tier": "Shark",
       "clock_tell": "long_tank",
-      "tone": "eric_rosen_deadpan",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "scheming",
+      "mood": "scheming",
+      "pillar": "Queen Trap Bait",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_057",
-      "text": "Ke2. The king must lead from the front.",
+      "text": "The king leads from the front. Deal with it.",
       "trigger_event": "bongcloud_opening",
       "target_tier": "All",
       "clock_tell": "snap_move",
-      "tone": "hikaru_troll",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Bongcloud Opening",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_058",
-      "text": "Bongcloud accepted. Now we play real chess.",
+      "text": "Bongcloud on the board. Now let's see if you can punish it.",
       "trigger_event": "bongcloud_opening",
       "target_tier": "All",
       "clock_tell": "any",
-      "tone": "hikaru_troll",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Bongcloud Opening",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_059",
-      "text": "Castling is overrated anyway.",
+      "text": "Castling's overrated anyway.",
       "trigger_event": "bongcloud_opening",
       "target_tier": "Intermediate",
       "clock_tell": "any",
-      "tone": "hikaru_troll",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "Bongcloud Opening",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_060",
-      "text": "My king is already developing toward the endgame.",
+      "text": "My king's already developing toward the endgame.",
       "trigger_event": "bongcloud_opening",
       "target_tier": "Club",
       "clock_tell": "any",
-      "tone": "hikaru_troll",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "Bongcloud Opening",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_061",
-      "text": "You prepared 15 moves of theory for e4, and I played Ke2.",
+      "text": "All that opening prep, and I just walked my king straight forward.",
       "trigger_event": "bongcloud_opening",
       "target_tier": "Shark",
       "clock_tell": "long_tank",
-      "tone": "hikaru_troll",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Bongcloud Opening",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_062",
-      "text": "Why are you tanking on move 2 against Ke2?",
+      "text": "Why are you already tanking against a king walk?",
       "trigger_event": "bongcloud_opening",
       "target_tier": "All",
       "clock_tell": "long_tank",
-      "tone": "hikaru_troll",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Bongcloud Opening",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_063",
-      "text": "Hikaru won a titled arena with this. You are in danger.",
+      "text": "Laugh at the king walk now—you won't be laughing in twenty moves.",
       "trigger_event": "bongcloud_opening",
       "target_tier": "Intermediate",
       "clock_tell": "any",
-      "tone": "hikaru_troll",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "Bongcloud Opening",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_064",
-      "text": "The king is an active piece. Use it.",
+      "text": "The king's a fighting piece. Might as well wake it up early.",
       "trigger_event": "bongcloud_opening",
       "target_tier": "Beginner",
       "clock_tell": "any",
-      "tone": "hikaru_troll",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "Bongcloud Opening",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_065",
-      "text": "Imagine losing to a king on e2.",
+      "text": "Imagine explaining to everyone that you lost to an early king walk.",
       "trigger_event": "bongcloud_opening",
       "target_tier": "All",
       "clock_tell": "any",
-      "tone": "hikaru_troll",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Bongcloud Opening",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_066",
-      "text": "Development? My king is on e2, what more do you want?",
+      "text": "Development? My king stepped up first—what more do you want?",
       "trigger_event": "bongcloud_opening",
       "target_tier": "Club",
       "clock_tell": "any",
-      "tone": "hikaru_troll",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Bongcloud Opening",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_067",
-      "text": "Psychological damage: +100. Engine eval: -1.5. Worth it.",
+      "text": "Psychological damage: maximum. Worth every square.",
       "trigger_event": "bongcloud_opening",
       "target_tier": "Shark",
       "clock_tell": "any",
-      "tone": "hikaru_troll",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Bongcloud Opening",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_068",
-      "text": "You are supposed to resign out of respect for Ke2.",
+      "text": "Half the lobby resigns out of pure shock right here.",
       "trigger_event": "bongcloud_opening",
       "target_tier": "Beginner",
       "clock_tell": "any",
-      "tone": "hikaru_troll",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Bongcloud Opening",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_069",
-      "text": "Premove Ke2 is the peak of human civilization.",
+      "text": "Snapping off a king walk in the opening—peak disrespect.",
       "trigger_event": "bongcloud_opening",
       "target_tier": "All",
       "clock_tell": "rage_premove",
-      "tone": "hikaru_troll",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Bongcloud Opening",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_070",
-      "text": "My king is braver than your entire army.",
+      "text": "My king's braver than your entire army.",
       "trigger_event": "bongcloud_opening",
       "target_tier": "Intermediate",
       "clock_tell": "any",
-      "tone": "hikaru_troll",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "Bongcloud Opening",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_071",
-      "text": "Theory ends here. Chaos begins.",
+      "text": "Theory ends right here. Chaos starts now.",
       "trigger_event": "bongcloud_opening",
       "target_tier": "Club",
       "clock_tell": "any",
-      "tone": "hikaru_troll",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "scheming",
+      "mood": "scheming",
+      "pillar": "Bongcloud Opening",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_072",
-      "text": "Double Bongcloud? A gentleman's agreement.",
+      "text": "No castling needed when you're already playing scared.",
       "trigger_event": "bongcloud_opening",
       "target_tier": "All",
       "clock_tell": "snap_move",
-      "tone": "hikaru_troll",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "Bongcloud Opening",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_073",
-      "text": "Meow. That move was adorable.",
+      "text": "Cute move. Almost looked like you had a plan.",
       "trigger_event": "mittens_psyop",
       "target_tier": "All",
       "clock_tell": "any",
-      "tone": "mittens_menace",
-      "corpus_source": "yt:wmdcRBonbVc"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "Mittens Psyop",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_074",
-      "text": "I am just a little kitten. Why are you sweating?",
+      "text": "Why are you sweating? I'm barely even trying yet.",
       "trigger_event": "mittens_psyop",
       "target_tier": "All",
       "clock_tell": "long_tank",
-      "tone": "mittens_menace",
-      "corpus_source": "yt:wmdcRBonbVc"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "Mittens Psyop",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_075",
-      "text": "Purr... your king looks cold over there.",
+      "text": "Your king looks mighty cold over there.",
       "trigger_event": "mittens_psyop",
       "target_tier": "Intermediate",
       "clock_tell": "any",
-      "tone": "mittens_menace",
-      "corpus_source": "yt:wmdcRBonbVc"
+      "tone": "scheming",
+      "mood": "scheming",
+      "pillar": "Mittens Psyop",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_076",
-      "text": "Hehe, did you think you were winning?",
+      "text": "Wait—did you actually think you were winning?",
       "trigger_event": "mittens_psyop",
       "target_tier": "All",
       "clock_tell": "blunder_panic",
-      "tone": "mittens_menace",
-      "corpus_source": "yt:wmdcRBonbVc"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Mittens Psyop",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_077",
-      "text": "I like yarn, naps, and crushing your hopes in 40 moves.",
+      "text": "I love quiet positions where your hope slowly drains away.",
       "trigger_event": "mittens_psyop",
       "target_tier": "Club",
       "clock_tell": "any",
-      "tone": "mittens_menace",
-      "corpus_source": "yt:wmdcRBonbVc"
+      "tone": "scheming",
+      "mood": "scheming",
+      "pillar": "Mittens Psyop",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_078",
-      "text": "Meow! You spent a whole minute on that?",
+      "text": "You spent all that time staring at the board for that?",
       "trigger_event": "mittens_psyop",
       "target_tier": "All",
       "clock_tell": "long_tank",
-      "tone": "mittens_menace",
-      "corpus_source": "yt:wmdcRBonbVc"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Mittens Psyop",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_079",
-      "text": "Such a nice little pawn structure. Would be a shame if something happened to it.",
+      "text": "Nice little pawn structure. Shame if something happened to it.",
       "trigger_event": "mittens_psyop",
       "target_tier": "Intermediate",
       "clock_tell": "any",
-      "tone": "mittens_menace",
-      "corpus_source": "yt:wmdcRBonbVc"
+      "tone": "scheming",
+      "mood": "scheming",
+      "pillar": "Mittens Psyop",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_080",
-      "text": "I am only 1 Elo, I promise. Keep playing.",
+      "text": "Keep playing—I want to see how deep this hole goes.",
       "trigger_event": "mittens_psyop",
       "target_tier": "Beginner",
       "clock_tell": "any",
-      "tone": "mittens_menace",
-      "corpus_source": "yt:wmdcRBonbVc"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "Mittens Psyop",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_081",
-      "text": "Purr... I see mate in 14, do you?",
+      "text": "I already see how this ends. Do you?",
       "trigger_event": "mittens_psyop",
       "target_tier": "Shark",
       "clock_tell": "any",
-      "tone": "mittens_menace",
-      "corpus_source": "yt:wmdcRBonbVc"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Mittens Psyop",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_082",
-      "text": "Your premove was cute. Try again.",
+      "text": "Quick click, empty threat. Try again.",
       "trigger_event": "mittens_psyop",
       "target_tier": "All",
       "clock_tell": "rage_premove",
-      "tone": "mittens_menace",
-      "corpus_source": "yt:wmdcRBonbVc"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Mittens Psyop",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_083",
-      "text": "Meow. That blunder tasted like tuna.",
+      "text": "That slip tasted way too easy.",
       "trigger_event": "mittens_psyop",
       "target_tier": "Beginner",
       "clock_tell": "blunder_panic",
-      "tone": "mittens_menace",
-      "corpus_source": "yt:wmdcRBonbVc"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Mittens Psyop",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_084",
-      "text": "Why did your eval bar just fall off a cliff?",
+      "text": "Notice how your whole position just tilted sideways?",
       "trigger_event": "mittens_psyop",
       "target_tier": "Intermediate",
       "clock_tell": "blunder_panic",
-      "tone": "mittens_menace",
-      "corpus_source": "yt:wmdcRBonbVc"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Mittens Psyop",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_085",
-      "text": "I do not get tilted. I am a cat.",
+      "text": "I don't tilt. You do.",
       "trigger_event": "mittens_psyop",
       "target_tier": "All",
       "clock_tell": "any",
-      "tone": "mittens_menace",
-      "corpus_source": "yt:wmdcRBonbVc"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "Mittens Psyop",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_086",
-      "text": "Pat pat. Good try on that tactic.",
+      "text": "Nice try on that tactic. Didn't even make me blink.",
       "trigger_event": "mittens_psyop",
       "target_tier": "Club",
       "clock_tell": "any",
-      "tone": "mittens_menace",
-      "corpus_source": "yt:wmdcRBonbVc"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "Mittens Psyop",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_087",
-      "text": "Meow? You missed the intermediate check.",
+      "text": "Missed the in-between move, didn't you?",
       "trigger_event": "mittens_psyop",
       "target_tier": "Shark",
       "clock_tell": "snap_move",
-      "tone": "mittens_menace",
-      "corpus_source": "yt:wmdcRBonbVc"
+      "tone": "scheming",
+      "mood": "scheming",
+      "pillar": "Mittens Psyop",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_088",
-      "text": "Every time you sigh, a kitten gains 100 Elo.",
+      "text": "Every time you hesitate, I smell weakness.",
       "trigger_event": "mittens_psyop",
       "target_tier": "All",
       "clock_tell": "long_tank",
-      "tone": "mittens_menace",
-      "corpus_source": "yt:wmdcRBonbVc"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Mittens Psyop",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_089",
-      "text": "I am batting your pieces off the table one by one.",
+      "text": "Knocking your pieces off the board one by one.",
       "trigger_event": "mittens_psyop",
       "target_tier": "Beginner",
       "clock_tell": "any",
-      "tone": "mittens_menace",
-      "corpus_source": "yt:wmdcRBonbVc"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Mittens Psyop",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_090",
-      "text": "Purr... your clock is ticking louder than my purr.",
+      "text": "Your clock's ticking louder than your counterplay.",
       "trigger_event": "mittens_psyop",
       "target_tier": "Intermediate",
       "clock_tell": "long_tank",
-      "tone": "mittens_menace",
-      "corpus_source": "yt:wmdcRBonbVc"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "Mittens Psyop",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_091",
-      "text": "Nice fork! Unfortunately, it is illegal because you are pinned.",
+      "text": "Nice idea—too bad the pin ruins the whole thing.",
       "trigger_event": "mittens_psyop",
       "target_tier": "Beginner",
       "clock_tell": "blunder_panic",
-      "tone": "mittens_menace",
-      "corpus_source": "yt:wmdcRBonbVc"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Mittens Psyop",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_092",
-      "text": "I played that move in 0.1 seconds while chasing a laser pointer.",
+      "text": "Didn't even break a sweat finding that reply.",
       "trigger_event": "mittens_psyop",
       "target_tier": "Club",
       "clock_tell": "snap_move",
-      "tone": "mittens_menace",
-      "corpus_source": "yt:wmdcRBonbVc"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "Mittens Psyop",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_093",
-      "text": "Do not resign yet. I want to promote three knights.",
+      "text": "Don't resign yet—I haven't finished dismantling your endgame.",
       "trigger_event": "mittens_psyop",
       "target_tier": "Shark",
       "clock_tell": "any",
-      "tone": "mittens_menace",
-      "corpus_source": "yt:wmdcRBonbVc"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Mittens Psyop",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_094",
-      "text": "Meow. Good game, human.",
+      "text": "Everything you try just hands me a cleaner win.",
       "trigger_event": "mittens_psyop",
       "target_tier": "All",
       "clock_tell": "any",
-      "tone": "mittens_menace",
-      "corpus_source": "yt:wmdcRBonbVc"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "Mittens Psyop",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_095",
-      "text": "You tanked 45 seconds for THAT move?",
+      "text": "You burned all that time just for THAT move?",
       "trigger_event": "clock_disrespect",
       "target_tier": "All",
       "clock_tell": "long_tank",
-      "tone": "clock_shark",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Clock Disrespect",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_096",
-      "text": "Instant snap-move. I did not even need to calculate.",
+      "text": "Instant snap-move. Didn't even need to calculate.",
       "trigger_event": "clock_disrespect",
       "target_tier": "Club",
       "clock_tell": "snap_move",
-      "tone": "clock_shark",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "Clock Disrespect",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_097",
-      "text": "Rage premove detected. Slow down, chief.",
+      "text": "Rage premove spotted. Slow down before you hang everything.",
       "trigger_event": "clock_disrespect",
       "target_tier": "All",
       "clock_tell": "rage_premove",
-      "tone": "clock_shark",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Clock Disrespect",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_098",
-      "text": "You are burning your clock on a forced recapture.",
+      "text": "Burning your clock on a move you couldn't avoid anyway.",
       "trigger_event": "clock_disrespect",
       "target_tier": "Intermediate",
       "clock_tell": "long_tank",
-      "tone": "clock_shark",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "Clock Disrespect",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_099",
-      "text": "Click faster, your flag is hanging by a thread.",
+      "text": "Click faster—your flag's hanging by a thread.",
       "trigger_event": "clock_disrespect",
       "target_tier": "All",
       "clock_tell": "blunder_panic",
-      "tone": "clock_shark",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Clock Disrespect",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_100",
-      "text": "That premove walked straight into a discovered check.",
+      "text": "That premove walked straight into a nasty surprise.",
       "trigger_event": "clock_disrespect",
       "target_tier": "Intermediate",
       "clock_tell": "rage_premove",
-      "tone": "clock_shark",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Clock Disrespect",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_101",
-      "text": "I have more time on my clock than I started with.",
+      "text": "My clock's barely moved while yours is in freefall.",
       "trigger_event": "clock_disrespect",
       "target_tier": "Shark",
       "clock_tell": "snap_move",
-      "tone": "clock_shark",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "Clock Disrespect",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_102",
-      "text": "Take your time. Actually, no—look at your 12 seconds left.",
+      "text": "Take your time. Actually, no—check your clock first.",
       "trigger_event": "clock_disrespect",
       "target_tier": "Club",
       "clock_tell": "long_tank",
-      "tone": "clock_shark",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Clock Disrespect",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_103",
-      "text": "Panic-moving in time trouble is my favorite aesthetic.",
+      "text": "Panic-moving in time trouble is my favorite sight.",
       "trigger_event": "clock_disrespect",
       "target_tier": "All",
       "clock_tell": "blunder_panic",
-      "tone": "clock_shark",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Clock Disrespect",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_104",
-      "text": "You thought for a minute and still missed the fork.",
+      "text": "Tanked forever and still missed the real threat.",
       "trigger_event": "clock_disrespect",
       "target_tier": "Intermediate",
       "clock_tell": "long_tank",
-      "tone": "clock_shark",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Clock Disrespect",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_105",
-      "text": "Premove war! Let's see whose mouse breaks first.",
+      "text": "Premove war? Let's see whose nerves crack first.",
       "trigger_event": "clock_disrespect",
       "target_tier": "All",
       "clock_tell": "rage_premove",
-      "tone": "clock_shark",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Clock Disrespect",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_106",
-      "text": "Why are you thinking? The position is completely lost.",
+      "text": "Why are you burning clock? There's no miracle hiding on this board.",
       "trigger_event": "clock_disrespect",
       "target_tier": "Shark",
       "clock_tell": "long_tank",
-      "tone": "clock_shark",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "Clock Disrespect",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_107",
-      "text": "0.2 seconds on my response. Do I look worried?",
+      "text": "Instant reply. Do I look worried to you?",
       "trigger_event": "clock_disrespect",
       "target_tier": "Club",
       "clock_tell": "snap_move",
-      "tone": "clock_shark",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "Clock Disrespect",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_108",
-      "text": "Your mouse is shaking. I can feel it through the server.",
+      "text": "Your mouse is shaking. I can feel it through the screen.",
       "trigger_event": "clock_disrespect",
       "target_tier": "Intermediate",
       "clock_tell": "blunder_panic",
-      "tone": "clock_shark",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Clock Disrespect",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_109",
-      "text": "Flagging you in a dead drawn endgame is legal and encouraged.",
+      "text": "Flagging you cleanly is 100% legal and 100% on the menu.",
       "trigger_event": "clock_disrespect",
       "target_tier": "Shark",
       "clock_tell": "any",
-      "tone": "clock_shark",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Clock Disrespect",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_110",
-      "text": "You premoved a recapture that no longer exists.",
+      "text": "Premoving on autopilot is how pieces vanish for free.",
       "trigger_event": "clock_disrespect",
       "target_tier": "All",
       "clock_tell": "rage_premove",
-      "tone": "clock_shark",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Clock Disrespect",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_111",
@@ -3379,413 +3549,505 @@
       "trigger_event": "clock_disrespect",
       "target_tier": "Beginner",
       "clock_tell": "long_tank",
-      "tone": "clock_shark",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Clock Disrespect",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_112",
-      "text": "I am playing bullet while you are writing a thesis.",
+      "text": "I'm playing blitz while you're writing a novel.",
       "trigger_event": "clock_disrespect",
       "target_tier": "Club",
       "clock_tell": "long_tank",
-      "tone": "clock_shark",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "Clock Disrespect",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_113",
-      "text": "That was a panic move and we both know it.",
+      "text": "That was a pure panic click and we both know it.",
       "trigger_event": "clock_disrespect",
       "target_tier": "Intermediate",
       "clock_tell": "blunder_panic",
-      "tone": "clock_shark",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Clock Disrespect",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_114",
-      "text": "Keep thinking, my coffee is still hot.",
+      "text": "Keep thinking—I've got plenty of time to watch you squirm.",
       "trigger_event": "clock_disrespect",
       "target_tier": "All",
       "clock_tell": "long_tank",
-      "tone": "clock_shark",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "Clock Disrespect",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_115",
-      "text": "Speed chess is 90% nerves and 10% not hanging your queen.",
+      "text": "Fast chess is 90% nerves and 10% not hanging your queen.",
       "trigger_event": "clock_disrespect",
       "target_tier": "Beginner",
       "clock_tell": "rage_premove",
-      "tone": "clock_shark",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "Clock Disrespect",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_116",
-      "text": "Tick tock. The clock does not care about your strategy.",
+      "text": "Tick tock. The clock doesn't care about your strategy.",
       "trigger_event": "clock_disrespect",
       "target_tier": "Shark",
       "clock_tell": "long_tank",
-      "tone": "clock_shark",
-      "corpus_source": "yt:zhx9kyLbZ94"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Clock Disrespect",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_117",
-      "text": "Smothered mate! Your own pieces built the prison.",
+      "text": "Smothered! Your own pieces built the prison.",
       "trigger_event": "style_mate_or_underpromotion",
       "target_tier": "All",
       "clock_tell": "snap_move",
-      "tone": "rosen_artist",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Style Mate Or Underpromotion",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_118",
-      "text": "Philidor's legacy lives on.",
+      "text": "Pure tactical geometry—nothing you can do about it.",
       "trigger_event": "style_mate_or_underpromotion",
       "target_tier": "Club",
       "clock_tell": "snap_move",
-      "tone": "rosen_artist",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Style Mate Or Underpromotion",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_119",
-      "text": "Why promote to a queen when a knight delivers checkmate?",
+      "text": "Why settle for a boring win when style hurts twice as much?",
       "trigger_event": "style_mate_or_underpromotion",
       "target_tier": "All",
       "clock_tell": "snap_move",
-      "tone": "rosen_artist",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Style Mate Or Underpromotion",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_120",
-      "text": "Underpromoted to a knight purely for the disrespect.",
+      "text": "Picked the flashiest finish purely for the disrespect.",
       "trigger_event": "style_mate_or_underpromotion",
       "target_tier": "Shark",
       "clock_tell": "snap_move",
-      "tone": "rosen_artist",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Style Mate Or Underpromotion",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_121",
-      "text": "A queen was too mainstream. Enjoy the horse.",
+      "text": "A regular finish was too mainstream. Enjoy the highlight reel.",
       "trigger_event": "style_mate_or_underpromotion",
       "target_tier": "Intermediate",
       "clock_tell": "any",
-      "tone": "rosen_artist",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Style Mate Or Underpromotion",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_122",
-      "text": "Your king has eight squares and every single one is blocked by your friends.",
+      "text": "Your own pieces are blocking your king's escape squares.",
       "trigger_event": "style_mate_or_underpromotion",
       "target_tier": "All",
       "clock_tell": "any",
-      "tone": "rosen_artist",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Style Mate Or Underpromotion",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_123",
-      "text": "Check with the knight, sac the queen, mate with the knight. Poetry.",
+      "text": "Calculated to the exact square. Pure chess cruelty.",
       "trigger_event": "style_mate_or_underpromotion",
       "target_tier": "Club",
       "clock_tell": "snap_move",
-      "tone": "rosen_artist",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Style Mate Or Underpromotion",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_124",
-      "text": "That pawn just became a knight and ruined your whole evening.",
+      "text": "That promotion just ruined your whole evening.",
       "trigger_event": "style_mate_or_underpromotion",
       "target_tier": "Intermediate",
       "clock_tell": "snap_move",
-      "tone": "rosen_artist",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Style Mate Or Underpromotion",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_125",
-      "text": "I could have mated with a queen, but where is the art in that?",
+      "text": "I could've won the dull way, but where's the cruelty in that?",
       "trigger_event": "style_mate_or_underpromotion",
       "target_tier": "Shark",
       "clock_tell": "any",
-      "tone": "rosen_artist",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Style Mate Or Underpromotion",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_126",
-      "text": "Bishop underpromotion to avoid stalemate—big brain hours.",
+      "text": "Precision promotion—zero charity here.",
       "trigger_event": "style_mate_or_underpromotion",
       "target_tier": "Club",
       "clock_tell": "long_tank",
-      "tone": "rosen_artist",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Style Mate Or Underpromotion",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_127",
-      "text": "Rook underpromotion: maximum style points.",
+      "text": "Maximum style points, zero chance of escape.",
       "trigger_event": "style_mate_or_underpromotion",
       "target_tier": "Shark",
       "clock_tell": "any",
-      "tone": "rosen_artist",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Style Mate Or Underpromotion",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_128",
-      "text": "Your king suffocated in a five-star fortress.",
+      "text": "Your king's suffocating inside its own fortress.",
       "trigger_event": "style_mate_or_underpromotion",
       "target_tier": "Beginner",
       "clock_tell": "any",
-      "tone": "rosen_artist",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Style Mate Or Underpromotion",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_129",
-      "text": "Never resign before checking for smothered mate.",
+      "text": "You didn't see the mating net until the doors slammed shut.",
       "trigger_event": "style_mate_or_underpromotion",
       "target_tier": "Intermediate",
       "clock_tell": "blunder_panic",
-      "tone": "rosen_artist",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Style Mate Or Underpromotion",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_130",
-      "text": "The horsey does a little L-shape and the game is over.",
+      "text": "One knight jump and your whole defense falls apart.",
       "trigger_event": "style_mate_or_underpromotion",
       "target_tier": "Beginner",
       "clock_tell": "snap_move",
-      "tone": "rosen_artist",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Style Mate Or Underpromotion",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_131",
-      "text": "Reset the counter! Smothered mate on the board.",
+      "text": "Reset the highlight counter—that finish belongs in a frame.",
       "trigger_event": "style_mate_or_underpromotion",
       "target_tier": "All",
       "clock_tell": "snap_move",
-      "tone": "rosen_artist",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Style Mate Or Underpromotion",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_132",
-      "text": "r/chess puzzle #4000 just happened in a live game.",
+      "text": "Daily puzzle tactics happening live on your board.",
       "trigger_event": "style_mate_or_underpromotion",
       "target_tier": "Club",
       "clock_tell": "any",
-      "tone": "rosen_artist",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "Style Mate Or Underpromotion",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_133",
-      "text": "Two knights > one queen when the king is trapped.",
+      "text": "Style over mercy. Every single time.",
       "trigger_event": "style_mate_or_underpromotion",
       "target_tier": "Intermediate",
       "clock_tell": "any",
-      "tone": "rosen_artist",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Style Mate Or Underpromotion",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_134",
-      "text": "Checkmate by a single horse. Goodnight.",
+      "text": "Finished in style. Goodnight.",
       "trigger_event": "style_mate_or_underpromotion",
       "target_tier": "All",
       "clock_tell": "snap_move",
-      "tone": "rosen_artist",
-      "corpus_source": "yt:qc6FUfkjeqQ"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Style Mate Or Underpromotion",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_135",
-      "text": "Guess the Elo? Both of us are 400 after that move.",
+      "text": "That move belongs straight on Guess the Elo—and not in a good way.",
       "trigger_event": "blunder_or_comeback",
       "target_tier": "All",
       "clock_tell": "blunder_panic",
-      "tone": "gotham_roast",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Blunder Or Comeback",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_136",
-      "text": "You had mate in one and played a quiet pawn move.",
+      "text": "You had real chances and clicked straight into disaster.",
       "trigger_event": "blunder_or_comeback",
       "target_tier": "All",
       "clock_tell": "blunder_panic",
-      "tone": "gotham_roast",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Blunder Or Comeback",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_137",
-      "text": "Eval bar just did a backflip.",
+      "text": "The eval bar just did a full backflip.",
       "trigger_event": "blunder_or_comeback",
       "target_tier": "Intermediate",
       "clock_tell": "blunder_panic",
-      "tone": "gotham_roast",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Blunder Or Comeback",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_138",
-      "text": "From -8.0 to +4.0 in one glorious mouse-click.",
+      "text": "From solid to completely wrecked in one glorious click.",
       "trigger_event": "blunder_or_comeback",
       "target_tier": "Club",
       "clock_tell": "snap_move",
-      "tone": "gotham_roast",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Blunder Or Comeback",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_139",
-      "text": "Never resign! Your opponent is also human.",
+      "text": "Don't resign yet—I'm enjoying watching your position unravel.",
       "trigger_event": "blunder_or_comeback",
       "target_tier": "Beginner",
       "clock_tell": "any",
-      "tone": "gotham_roast",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Blunder Or Comeback",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_140",
-      "text": "That was a brilliant move... or a mouse slip. Either way, I take it.",
+      "text": "Mouse slip or bold sacrifice? Either way, I'm punishing it.",
       "trigger_event": "blunder_or_comeback",
       "target_tier": "Intermediate",
       "clock_tell": "snap_move",
-      "tone": "gotham_roast",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Blunder Or Comeback",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_141",
-      "text": "I hung a piece, you hung a queen. Fair trade.",
+      "text": "You traded all your hard work for a single sloppy click.",
       "trigger_event": "blunder_or_comeback",
       "target_tier": "Beginner",
       "clock_tell": "blunder_panic",
-      "tone": "gotham_roast",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Blunder Or Comeback",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_142",
-      "text": "Both sides are playing blindfolded, apparently.",
+      "text": "Playing blindfolded would explain that move.",
       "trigger_event": "blunder_or_comeback",
       "target_tier": "Club",
       "clock_tell": "blunder_panic",
-      "tone": "gotham_roast",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Blunder Or Comeback",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_143",
-      "text": "Stalemate trap! Wait—did you just stalemate me up a queen?",
+      "text": "Rushing into chaos only helps the side that actually calculates.",
       "trigger_event": "blunder_or_comeback",
       "target_tier": "All",
       "clock_tell": "rage_premove",
-      "tone": "gotham_roast",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "smug",
+      "mood": "smug",
+      "pillar": "Blunder Or Comeback",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_144",
-      "text": "Thank you for the stalemate. Half a point tastes like victory.",
+      "text": "Every wild swing you throw just hands me another clean target.",
       "trigger_event": "blunder_or_comeback",
       "target_tier": "All",
       "clock_tell": "snap_move",
-      "tone": "gotham_roast",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Blunder Or Comeback",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_145",
-      "text": "You promoted three queens and still stalemated.",
+      "text": "Pushing buttons in panic won't rescue this board.",
       "trigger_event": "blunder_or_comeback",
       "target_tier": "Beginner",
       "clock_tell": "rage_premove",
-      "tone": "gotham_roast",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Blunder Or Comeback",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_146",
-      "text": "False hope restored: I am somehow back in this game.",
+      "text": "You thought you were cruising—now look at the board again.",
       "trigger_event": "blunder_or_comeback",
       "target_tier": "Intermediate",
       "clock_tell": "any",
-      "tone": "gotham_roast",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Blunder Or Comeback",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_147",
-      "text": "Levy would pause the video and stare at the camera right now.",
+      "text": "Any commentator would pause the replay and stare at the camera right now.",
       "trigger_event": "blunder_or_comeback",
       "target_tier": "All",
       "clock_tell": "blunder_panic",
-      "tone": "gotham_roast",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Blunder Or Comeback",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_148",
-      "text": "That move had zero tactical merit and 100% emotional impact.",
+      "text": "Zero tactical merit, maximum emotional damage.",
       "trigger_event": "blunder_or_comeback",
       "target_tier": "Shark",
       "clock_tell": "any",
-      "tone": "gotham_roast",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Blunder Or Comeback",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_149",
-      "text": "Wait, my blunder actually set up a mate threat?",
+      "text": "You relaxed for one move and let me take the whole board back.",
       "trigger_event": "blunder_or_comeback",
       "target_tier": "Intermediate",
       "clock_tell": "any",
-      "tone": "gotham_roast",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Blunder Or Comeback",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_150",
-      "text": "Comback arc unlocked. Please keep underestimating me.",
+      "text": "Comeback arc unlocked. Keep underestimating my counterplay.",
       "trigger_event": "blunder_or_comeback",
       "target_tier": "Club",
       "clock_tell": "any",
-      "tone": "gotham_roast",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Blunder Or Comeback",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_151",
-      "text": "You celebrated too early.",
+      "text": "You celebrated way too early.",
       "trigger_event": "blunder_or_comeback",
       "target_tier": "All",
       "clock_tell": "snap_move",
-      "tone": "gotham_roast",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "sadistic_bm",
+      "mood": "sadistic_bm",
+      "pillar": "Blunder Or Comeback",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_152",
-      "text": "Accuracy: 42%. Entertainment: 100%.",
+      "text": "Zero calculation, maximum entertainment.",
       "trigger_event": "blunder_or_comeback",
       "target_tier": "All",
       "clock_tell": "any",
-      "tone": "gotham_roast",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Blunder Or Comeback",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_153",
-      "text": "My pieces are held together by duct tape and hope.",
+      "text": "Your whole position's held together by duct tape and wishful thinking.",
       "trigger_event": "blunder_or_comeback",
       "target_tier": "Beginner",
       "clock_tell": "blunder_panic",
-      "tone": "gotham_roast",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Blunder Or Comeback",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_154",
-      "text": "One blunder does not end a game; two blunders make it art.",
+      "text": "One slip starts the slide; two slips end the game.",
       "trigger_event": "blunder_or_comeback",
       "target_tier": "Intermediate",
       "clock_tell": "any",
-      "tone": "gotham_roast",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Blunder Or Comeback",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_155",
-      "text": "You had a forced win and chose violence instead.",
+      "text": "You had a clean game and chose chaos instead.",
       "trigger_event": "blunder_or_comeback",
       "target_tier": "Club",
       "clock_tell": "snap_move",
-      "tone": "gotham_roast",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "mocking",
+      "mood": "mocking",
+      "pillar": "Blunder Or Comeback",
+      "corpus_source": "transcript_curated"
     },
     {
       "id": "bn_156",
-      "text": "Checkmate out of nowhere! Never count out the chaos.",
+      "text": "Never celebrate until the king actually falls.",
       "trigger_event": "blunder_or_comeback",
       "target_tier": "All",
       "clock_tell": "snap_move",
-      "tone": "gotham_roast",
-      "corpus_source": "yt:ye1p_x60Hlg"
+      "tone": "predator",
+      "mood": "predator",
+      "pillar": "Blunder Or Comeback",
+      "corpus_source": "transcript_curated"
     }
   ],
   "verified_meme_lines": [

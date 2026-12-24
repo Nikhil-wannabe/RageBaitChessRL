@@ -62,6 +62,8 @@ from src.config import (
     PROBE_RESPONSE_LIKELIHOOD,
     PROBE_SIDELINE_MAX_CP,
     SHARK_LOCK_ENTER,
+    SHARK_LOCK_ENTER_IMMEDIATE,
+    SHARK_LOCK_ENTER_STREAK,
     SHARK_LOCK_EXIT,
     SHARK_LOCK_EXIT_STREAK,
     effective_cp_loss,
@@ -170,6 +172,7 @@ class BayesianOpponentProfiler:
         self._last_delta_eff: float = 0.0
         self._prev_delta_eff: float = 0.0
         self._last_gamma: float = GAMMA_BASE
+        self._shark_enter_streak: int = 0
         self.reset()
 
     def reset(self) -> BayesianState:
@@ -185,6 +188,7 @@ class BayesianOpponentProfiler:
         self._last_delta_eff = 0.0
         self._prev_delta_eff = 0.0
         self._last_gamma = GAMMA_BASE
+        self._shark_enter_streak = 0
         return self._state
 
     @property
@@ -265,7 +269,15 @@ class BayesianOpponentProfiler:
         if eff_probe is None:
             eff_probe = _match_active_probe_likelihood(board_before, opp_uci, delta_eff)
 
-        is_probe_reply = eff_probe is not None and len(eff_probe) == 4
+        is_probe_reply = (
+            eff_probe is not None
+            and len(eff_probe) == 4
+            and all(
+                isinstance(p, (int, float)) and math.isfinite(float(p)) and float(p) >= 0.0
+                for p in eff_probe
+            )
+            and sum(float(p) for p in eff_probe) > 0.0
+        )
         is_move_one_opening = (t == 1) and (board_before.fullmove_number == 1)
 
         log_p_open = [0.0, 0.0, 0.0, 0.0]
@@ -289,23 +301,49 @@ class BayesianOpponentProfiler:
                     log_p_open = [math.log(p) for p in probs_open]
 
         num_legal = board_before.legal_moves.count()
+        is_trivial_recap = _is_trivial_recapture(board_before, move)
+        is_forced_or_recapture = (num_legal <= 1) or is_trivial_recap
         if num_legal <= 1 or is_probe_reply:
             omega_pos = 0.0
-        elif _is_trivial_recapture(board_before, move):
+        elif is_trivial_recap:
             omega_pos = NONTRIVIAL_RECAPTURE_WEIGHT
+        elif in_book:
+            omega_pos = 0.25
         else:
             omega_pos = 1.0
 
-        # Jacobian Fisher-information garbage-time gate: disables CPL & CUSUM when |best_cp| > ~480 cp
+        # Jacobian Fisher-information garbage-time gate with T-019 overrides (CQ-07):
+        #  - Normal dead-lost blunders (eval_info < 0.50, delta_eff < 80, raw_cpl > 8) stay gated out.
+        #  - Override 1: Winning blunder / missed mate (delta_eff >= 80) always updates CPL & shark_exit_streak.
+        #  - Override 2: Losing sandbagger precision (best_cp > -950, raw_cpl <= 8, not in_book, not forced, eval_info >= 0.12)
+        #                receives scaled omega_pos and CUSUM ingestion.
         w_best = win_prob(best_cp)
         eval_info = 4.0 * w_best * (1.0 - w_best)
-        garbage_time = (
+        base_garbage_time = (
             (not is_move_one_opening)
             and (not is_probe_reply)
             and (eval_info < BAYES_EVAL_INFO_MIN)
         )
+        override_winning_blunder = base_garbage_time and (delta_eff >= 80.0)
+        override_losing_precision = (
+            base_garbage_time
+            and (best_cp > -950.0)
+            and (raw_cpl <= 8.0)
+            and (not in_book)
+            and (not is_forced_or_recapture)
+            and (eval_info >= 0.12)
+        )
+        garbage_time = (
+            base_garbage_time
+            and (not override_winning_blunder)
+            and (not override_losing_precision)
+        )
         if garbage_time:
             omega_pos = 0.0
+        elif override_winning_blunder:
+            omega_pos = max(omega_pos, 0.5)
+        elif override_losing_precision:
+            omega_pos = min(1.0, eval_info / BAYES_EVAL_INFO_MIN)
 
         # 4. Capped asymmetric Masters-book exit term ell_book (P0-3, at most once)
         ell_book = [0.0, 0.0, 0.0, 0.0]
@@ -351,14 +389,19 @@ class BayesianOpponentProfiler:
                 )
                 log_p_cp[k] = omega_pos * math.log(max(1e-300, density))
 
-        # 6. Tail-safe, clock-gated telemetry likelihood (Section 1.2C, P0-3)
+        # 6. Tail-safe, clock-gated telemetry likelihood (Section 1.2C, P0-3, T-019, T-024, T-025)
         log_p_clk = [0.0, 0.0, 0.0, 0.0]
-        if (
+        clock_inputs_valid = (
             move_time_sec is not None
             and math.isfinite(move_time_sec)
-            and move_time_sec >= 0.0
-            and base_time_sec > 0.0
-        ):
+            and float(move_time_sec) > 0.0
+            and float(move_time_sec) <= 3600.0
+            and math.isfinite(base_time_sec)
+            and 10.0 <= float(base_time_sec) <= 7200.0
+            and math.isfinite(increment_sec)
+            and 0.0 <= float(increment_sec) <= 300.0
+        )
+        if clock_inputs_valid and move_time_sec is not None:
             dt = float(move_time_sec)
             self._move_times.append(dt)
             if t <= CLOCK_OPENING_MAX_MOVE:
@@ -379,17 +422,18 @@ class BayesianOpponentProfiler:
             z_win = max(CLOCK_WIN_MIN, min(CLOCK_WIN_MAX, z_raw))
             self._clock_z_win = z_win
 
-            if clock_active:
+            # Gate log_p_clk OFF whenever omega_pos == 0.0 (T-019)
+            if clock_active and omega_pos > 0.0:
                 mu_tbl = CLOCK_MU_OPEN if t <= CLOCK_OPENING_MAX_MOVE else CLOCK_MU_MID
                 for k in range(4):
                     log_p_clk[k] = CLOCK_WEIGHT_HUMAN * _log_normal(
                         z_win, mu_tbl[k], CLOCK_SIGMA_POOLED
                     )
                 if (
-                    t == CLOCK_CADENCE_MOVE
+                    t >= CLOCK_CADENCE_MOVE
                     and not self._cadence_recorded
                     and self._open_move_times
-                    and self._mid_move_times
+                    and len(self._mid_move_times) >= 5
                 ):
                     open_med = max(0.05, statistics.median(self._open_move_times))
                     mid_med = max(0.05, statistics.median(self._mid_move_times))
@@ -421,18 +465,28 @@ class BayesianOpponentProfiler:
             + log_p_clk[k]
             for k in range(4)
         ]
-        max_ell = max(ell)
-        exps = [math.exp(v - max_ell) for v in ell]
-        z_norm = sum(exps) or 1.0
-        b_hat = [e / z_norm for e in exps]
+        if all(math.isfinite(v) for v in ell):
+            max_ell = max(ell)
+            exps = [math.exp(v - max_ell) for v in ell]
+            z_norm = sum(exps) or 1.0
+            b_hat = [e / z_norm for e in exps]
+        else:
+            b_sum = sum(b_bar) or 1.0
+            b_hat = [v / b_sum for v in b_bar]
 
         probs = [
             (1.0 - BELIEF_FLOOR_SUM) * b_hat[k] + BELIEF_FLOOR_EPS[k]
             for k in range(4)
         ]
 
-        # 8. Dual-Trigger Mid-Game Shark-Reveal CUSUM (P1-3)
-        if (not is_move_one_opening) and (omega_pos >= CUSUM_NONTRIVIAL_WEIGHT_MIN):
+        # 8. Dual-Trigger Mid-Game Shark-Reveal CUSUM (P1-3, T-019, T-020)
+        cusum_fired_now = False
+        cusum_eligible = (
+            (not is_move_one_opening)
+            and (not in_book)
+            and ((omega_pos >= CUSUM_NONTRIVIAL_WEIGHT_MIN) or override_losing_precision)
+        )
+        if cusum_eligible:
             self._state.nontrivial_deltas.append(delta_eff)
             self._state.nontrivial_gammas.append(gamma_t)
             if len(self._state.nontrivial_deltas) > _CUSUM_BUFFER_MAX:
@@ -453,11 +507,12 @@ class BayesianOpponentProfiler:
 
             trigger_b = False
             if len(self._state.nontrivial_deltas) >= CUSUM_POS_WINDOW:
-                w6_d = self._state.nontrivial_deltas[-CUSUM_POS_WINDOW:]
-                mean6 = sum(w6_d) / float(CUSUM_POS_WINDOW)
-                trigger_b = (mean6 <= CUSUM_POS_MEAN_CP) and (max(w6_d) <= CUSUM_POS_MAX_CP)
+                w_pos_d = self._state.nontrivial_deltas[-CUSUM_POS_WINDOW:]
+                mean_pos = sum(w_pos_d) / float(CUSUM_POS_WINDOW)
+                trigger_b = (mean_pos <= CUSUM_POS_MEAN_CP) and (max(w_pos_d) <= CUSUM_POS_MAX_CP)
 
             if trigger_a or trigger_b:
+                cusum_fired_now = True
                 self._state.cusum_triggered = True
                 if probs[3] < CUSUM_SHARK_RESET:
                     non_shark = probs[0] + probs[1] + probs[2]
@@ -474,22 +529,42 @@ class BayesianOpponentProfiler:
                         probs = [rem_each, rem_each, rem_each, CUSUM_SHARK_RESET]
 
         # Exact normalization safeguard
-        total_p = sum(probs) or 1.0
-        self._state.probs = [p / total_p for p in probs]
+        total_p = sum(probs)
+        if (not math.isfinite(total_p)) or total_p <= 1e-12:
+            self._state.probs = [0.25, 0.25, 0.25, 0.25]
+        else:
+            self._state.probs = [p / total_p for p in probs]
 
-        # 9. Shark Hysteresis (Section 5.1: enter >= 0.55, exit < 0.35 for 2 non-trivial moves)
+        # 9. Shark Hysteresis (Section 5.1 + CQ-07 T-020: CUSUM or >=0.72 or 2-move confirm >=0.55; never enter on in_book)
         p_shark = self._state.probs[3]
-        if p_shark >= SHARK_LOCK_ENTER:
-            self._state.shark_lock = True
-            self._state.shark_exit_streak = 0
-        elif self._state.shark_lock and omega_pos >= CUSUM_NONTRIVIAL_WEIGHT_MIN:
-            if p_shark < SHARK_LOCK_EXIT:
-                self._state.shark_exit_streak += 1
-                if self._state.shark_exit_streak >= SHARK_LOCK_EXIT_STREAK:
-                    self._state.shark_lock = False
+        nontrivial_step = (
+            (omega_pos >= CUSUM_NONTRIVIAL_WEIGHT_MIN)
+            or override_winning_blunder
+            or override_losing_precision
+        )
+        if not in_book:
+            if cusum_fired_now or p_shark >= SHARK_LOCK_ENTER_IMMEDIATE:
+                self._state.shark_lock = True
+                self._state.shark_exit_streak = 0
+                self._shark_enter_streak = 0
+            elif p_shark >= SHARK_LOCK_ENTER:
+                if nontrivial_step:
+                    self._shark_enter_streak += 1
+                    if self._shark_enter_streak >= SHARK_LOCK_ENTER_STREAK:
+                        self._state.shark_lock = True
+                        self._state.shark_exit_streak = 0
+                if self._state.shark_lock:
                     self._state.shark_exit_streak = 0
             else:
-                self._state.shark_exit_streak = 0
+                self._shark_enter_streak = 0
+                if self._state.shark_lock and nontrivial_step:
+                    if p_shark < SHARK_LOCK_EXIT:
+                        self._state.shark_exit_streak += 1
+                        if self._state.shark_exit_streak >= SHARK_LOCK_EXIT_STREAK:
+                            self._state.shark_lock = False
+                            self._state.shark_exit_streak = 0
+                    else:
+                        self._state.shark_exit_streak = 0
 
         # 10. Blunder streak & telemetry cache
         if delta_eff >= 120.0:

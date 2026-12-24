@@ -45,13 +45,14 @@ def symexp(x: NumericLike) -> NumericLike:
 
 
 def _ensure_nonempty_mask(mask: torch.Tensor) -> torch.Tensor:
-    """Ensure every row in a [B, K] boolean mask has at least slot 0 unmasked."""
+    """Ensure every row in a [B, K] boolean mask has at least slot 0 unmasked (branchless, zero D2H sync)."""
     mask_bool = mask.bool()
-    empty = ~mask_bool.any(dim=-1)
-    if empty.any():
-        mask_bool = mask_bool.clone()
-        mask_bool[empty, 0] = True
-    return mask_bool
+    if mask_bool.shape[-1] == 0:
+        raise ValueError("Candidate dimension K must be >= 1, got 0")
+    empty = ~mask_bool.any(dim=-1, keepdim=True)
+    slot0 = torch.zeros_like(mask_bool)
+    slot0[..., 0] = True
+    return mask_bool | (empty & slot0)
 
 
 class RageBaitPolicyNet(nn.Module):
@@ -96,11 +97,14 @@ class RageBaitPolicyNet(nn.Module):
         x: torch.Tensor,
         valid_mask: Optional[torch.Tensor] = None,
     ) -> torch.Tensor:
-        h = self.cand_encoder(x)
+        x_clean = torch.nan_to_num(x, nan=0.0, posinf=1.0, neginf=-1.0)
         if valid_mask is not None:
-            v_mask = _ensure_nonempty_mask(valid_mask.to(device=x.device))
+            v_mask = _ensure_nonempty_mask(valid_mask.to(device=x_clean.device))
+            x_clean = x_clean.masked_fill(~v_mask.unsqueeze(-1), 0.0)
+            h = self.cand_encoder(x_clean)
             h = self.encoder(h, src_key_padding_mask=~v_mask)
         else:
+            h = self.cand_encoder(x_clean)
             h = self.encoder(h)
         h = self.final_ln(h)
         return self.policy_head(h).squeeze(-1)
@@ -122,7 +126,12 @@ class RageBaitPolicyNet(nn.Module):
 
         raw_logits = self._raw_logits(x, valid_mask=valid_mask)
         if safe_mask is not None:
-            mask_bool = _ensure_nonempty_mask(safe_mask.to(device=raw_logits.device))
+            mask_bool = safe_mask.to(device=raw_logits.device).bool()
+            if valid_mask is not None:
+                v_bool = _ensure_nonempty_mask(valid_mask.to(device=raw_logits.device))
+                inter = mask_bool & v_bool
+                mask_bool = torch.where(inter.any(dim=-1, keepdim=True), inter, v_bool)
+            mask_bool = _ensure_nonempty_mask(mask_bool)
             neg_inf = torch.finfo(raw_logits.dtype).min
             logits = raw_logits.masked_fill(~mask_bool, neg_inf)
         else:
@@ -140,23 +149,28 @@ class RageBaitPolicyNet(nn.Module):
         if valid_mask is not None:
             v_bool = _ensure_nonempty_mask(valid_mask.to(device=raw_logits.device))
             inter = mask_bool & v_bool
-            mask_bool = torch.where(inter.any(dim=-1, keepdim=True), inter, mask_bool)
+            mask_bool = torch.where(inter.any(dim=-1, keepdim=True), inter, v_bool)
         mask_bool = _ensure_nonempty_mask(mask_bool)
 
-        # FP32 sanitization & finite -1e9 mask for strict FP16/BF16/CUDA numerical safety (P1-4)
-        logits_f32 = torch.nan_to_num(raw_logits.float(), nan=0.0, posinf=50.0, neginf=-50.0)
+        # FP32 sanitization, finite clamping, and -1e9 mask for strict FP16/BF16/CUDA safety (T-029)
+        logits_f32 = torch.nan_to_num(
+            raw_logits.float(), nan=0.0, posinf=50.0, neginf=-50.0
+        ).clamp(-50.0, 50.0)
         masked_logits_f32 = logits_f32.masked_fill(~mask_bool, -1e9)
         log_probs_all = torch.log_softmax(masked_logits_f32, dim=-1)
         probs = torch.softmax(masked_logits_f32, dim=-1)
         probs = torch.nan_to_num(probs, nan=0.0, posinf=0.0, neginf=0.0).masked_fill(~mask_bool, 0.0)
         row_sum = probs.sum(dim=-1, keepdim=True)
         bad_row = (~torch.isfinite(row_sum)) | (row_sum <= 1e-12)
-        if bad_row.any():
-            uniform = mask_bool.float()
-            uniform = uniform / uniform.sum(dim=-1, keepdim=True).clamp_min(1.0)
-            probs = torch.where(bad_row, uniform, probs / row_sum.clamp_min(1e-12))
-        else:
-            probs = probs / row_sum
+        uniform = mask_bool.float()
+        uniform = uniform / uniform.sum(dim=-1, keepdim=True).clamp_min(1.0)
+        probs = torch.where(bad_row, uniform, probs / row_sum.clamp_min(1e-12))
+        safe_uniform_lp = torch.where(
+            mask_bool,
+            torch.log(uniform.clamp_min(1e-12)),
+            torch.full_like(log_probs_all, -1e9),
+        )
+        log_probs_all = torch.where(bad_row, safe_uniform_lp, log_probs_all)
         entropy = -(probs * log_probs_all).masked_fill(~mask_bool, 0.0).sum(dim=-1)
         entropy = torch.nan_to_num(entropy, nan=0.0, posinf=0.0, neginf=0.0).clamp_min(0.0)
         neg_inf = torch.finfo(raw_logits.dtype).min
@@ -263,18 +277,22 @@ class RageBaitValueNet(nn.Module):
             if valid_mask is not None and valid_mask.ndim == 1:
                 valid_mask = valid_mask.unsqueeze(0)
 
-        h = self.cand_encoder(x)
+        x_clean = torch.nan_to_num(x, nan=0.0, posinf=1.0, neginf=-1.0)
         if valid_mask is not None:
-            v_mask = _ensure_nonempty_mask(valid_mask.to(device=x.device))
+            v_mask = _ensure_nonempty_mask(valid_mask.to(device=x_clean.device))
+            x_clean = x_clean.masked_fill(~v_mask.unsqueeze(-1), 0.0)
+            h = self.cand_encoder(x_clean)
             h = self.encoder(h, src_key_padding_mask=~v_mask)
         else:
-            v_mask = torch.ones(x.shape[:-1], dtype=torch.bool, device=x.device)
+            v_mask = torch.ones(x_clean.shape[:-1], dtype=torch.bool, device=x_clean.device)
+            h = self.cand_encoder(x_clean)
             h = self.encoder(h)
 
         h = self.final_ln(h)
+        h = torch.nan_to_num(h, nan=0.0, posinf=50.0, neginf=-50.0).masked_fill(~v_mask.unsqueeze(-1), 0.0)
         attn_logits = torch.nan_to_num(
             self.pool_attn(h).squeeze(-1).float(), nan=0.0, posinf=50.0, neginf=-50.0
-        )
+        ).clamp(-50.0, 50.0)
         attn_w = torch.softmax(attn_logits.masked_fill(~v_mask, -1e9), dim=-1)
         attn_w = torch.nan_to_num(attn_w, nan=0.0, posinf=0.0, neginf=0.0).masked_fill(~v_mask, 0.0)
         attn_w = (attn_w / attn_w.sum(dim=-1, keepdim=True).clamp_min(1e-12)).to(h.dtype)
@@ -328,19 +346,19 @@ def load_checkpoint(
         if device is not None
         else torch.device("cuda" if torch.cuda.is_available() else "cpu")
     )
-    payload = torch.load(str(path), map_location=dev, weights_only=False)
+    payload = torch.load(str(path), map_location=dev, weights_only=True)
 
     policy_cfg_raw = payload.get("policy_config")
     policy_cfg = PolicyNetConfig(**policy_cfg_raw) if isinstance(policy_cfg_raw, dict) else PolicyNetConfig()
     policy_net = RageBaitPolicyNet(policy_cfg).to(dev)
-    policy_net.load_state_dict(payload["policy_state_dict"])
+    policy_net.load_state_dict(payload["policy_state_dict"], strict=True)
 
     value_net: Optional[RageBaitValueNet] = None
     if payload.get("value_state_dict") is not None:
         value_cfg_raw = payload.get("value_config")
         value_cfg = ValueNetConfig(**value_cfg_raw) if isinstance(value_cfg_raw, dict) else ValueNetConfig()
         value_net = RageBaitValueNet(value_cfg).to(dev)
-        value_net.load_state_dict(payload["value_state_dict"])
+        value_net.load_state_dict(payload["value_state_dict"], strict=True)
 
     metadata = payload.get("metadata", {})
     if not isinstance(metadata, dict):

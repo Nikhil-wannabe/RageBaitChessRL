@@ -22,23 +22,33 @@
       <span id="opening-badge" class="pill pill-opening hidden" data-testid="opening-badge"></span>
     </div>
 
-    <div class="controls">
-      <select id="mode-select" data-testid="mode-select" aria-label="Bot Mode">
-        <option value="ragebait">RageBait RL</option>
-        <option value="serious">Serious 3500+</option>
-      </select>
-      <select id="side-select" aria-label="Play Side">
-        <option value="white">Play White</option>
-        <option value="black">Play Black</option>
-      </select>
-      <select id="theme-select" data-testid="theme-select" aria-label="Board Theme">
-        <option value="obsidian">Obsidian</option>
-        <option value="green">Tournament Green</option>
-        <option value="walnut">Classic Walnut</option>
-      </select>
+    <div class="topbar-actions">
+      <div id="topbar-controls" class="controls">
+        <select id="mode-select" data-testid="mode-select" aria-label="Bot Mode">
+          <option value="ragebait">RageBait RL</option>
+          <option value="serious">Serious 3500+</option>
+        </select>
+        <select id="side-select" aria-label="Play Side">
+          <option value="white">Play White</option>
+          <option value="black">Play Black</option>
+        </select>
+        <select id="theme-select" data-testid="theme-select" aria-label="Board Theme">
+          <option value="obsidian">Obsidian</option>
+          <option value="green">Tournament Green</option>
+          <option value="walnut">Classic Walnut</option>
+        </select>
+        <button id="sound-btn" data-testid="sound-btn" aria-label="Toggle Sound">SFX: On</button>
+        <button id="export-pgn-btn" data-testid="export-pgn-btn">Export PGN</button>
+      </div>
       <button id="new-game-btn" class="btn-primary" data-testid="new-game-btn">New Game</button>
-      <button id="sound-btn" data-testid="sound-btn" aria-label="Toggle Sound">SFX: On</button>
-      <button id="export-pgn-btn" data-testid="export-pgn-btn">Export PGN</button>
+      <button
+        id="mobile-menu-btn"
+        class="mobile-menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="topbar-controls"
+        aria-label="Toggle Menu"
+      >Menu</button>
     </div>
   </header>
 
@@ -87,6 +97,9 @@
           <div class="avatar-shell">
             <svg id="villain-avatar" class="villain-svg" data-testid="villain-avatar" viewBox="0 0 120 120" width="84" height="84" role="img" aria-label="RageBaitRL Villain Avatar">
               <defs>
+                <clipPath id="avatarClip">
+                  <circle cx="60" cy="60" r="52" />
+                </clipPath>
                 <radialGradient id="auraGrad" cx="50%" cy="48%" r="50%">
                   <stop offset="0%" stop-color="var(--mood-accent)" stop-opacity="0.45" />
                   <stop offset="70%" stop-color="var(--mood-accent)" stop-opacity="0.10" />
@@ -101,39 +114,42 @@
                   <stop offset="100%" stop-color="#111827" />
                 </linearGradient>
               </defs>
-              <!-- Mood Aura & Ring -->
+              <!-- Mood Aura & Ring (kept outside clipPath) -->
               <circle id="avatar-aura" cx="60" cy="60" r="56" fill="url(#auraGrad)" />
+
+              <g clip-path="url(#avatarClip)">
+                <!-- Shoulders / Phantom Cloak -->
+                <path d="M22 108 C27 89 41 82 60 82 C79 82 93 89 98 108" fill="#0d1320" stroke="var(--mood-accent)" stroke-width="1.4" stroke-opacity="0.45" />
+
+                <!-- Chess-King / Jester Horned Crown (tips pulled inward inside r=52) -->
+                <path d="M32 46 L28 28 L44 35 L60 17 L76 35 L92 28 L88 46 Z" fill="url(#crownGrad)" stroke="var(--mood-accent)" stroke-width="1.6" stroke-linejoin="round" />
+                <circle cx="60" cy="17" r="2.8" fill="var(--mood-accent)" />
+                <circle cx="28" cy="28" r="2.2" fill="var(--mood-accent)" />
+                <circle cx="92" cy="28" r="2.2" fill="var(--mood-accent)" />
+
+                <!-- Head / Phantom Mask Silhouette -->
+                <path d="M32 45 C32 37 88 37 88 45 L85 73 C83 87 72 95 60 97 C48 95 37 87 35 73 Z" fill="url(#maskGrad)" stroke="#334155" stroke-width="1.5" />
+
+                <!-- Subtle Cheekbone Facets -->
+                <path d="M36 62 L46 69 L41 80" fill="none" stroke="#1e293b" stroke-width="1.2" />
+                <path d="M84 62 L74 69 L79 80" fill="none" stroke="#1e293b" stroke-width="1.2" />
+
+                <!-- Glowing Eyes -->
+                <path id="eye-left" d="M40 57 Q47 52 54 57 Q47 61 40 57 Z" fill="var(--mood-accent)" />
+                <path id="eye-right" d="M66 57 Q73 52 80 57 Q73 61 66 57 Z" fill="var(--mood-accent)" />
+                <circle id="pupil-left" cx="47.5" cy="57" r="2.1" fill="#070a10" />
+                <circle id="pupil-right" cx="72.5" cy="57" r="2.1" fill="#070a10" />
+
+                <!-- Expressive Brows -->
+                <path id="brow-left" d="M38 51 Q47 49 55 52" fill="none" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round" />
+                <path id="brow-right" d="M65 50 Q73 45 82 49" fill="none" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round" />
+
+                <!-- Expressive Mouth / Smirk -->
+                <path id="villain-mouth" d="M47 77 Q61 81 74 73" fill="none" stroke="var(--mood-accent)" stroke-width="2.5" stroke-linecap="round" />
+                <path id="mouth-accent" d="" fill="none" stroke="#f8fafc" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
+              </g>
+
               <circle id="avatar-ring" cx="60" cy="60" r="53" fill="none" stroke="var(--mood-accent)" stroke-width="2" stroke-opacity="0.65" />
-
-              <!-- Shoulders / Phantom Cloak -->
-              <path d="M22 108 C27 89 41 82 60 82 C79 82 93 89 98 108" fill="#0d1320" stroke="var(--mood-accent)" stroke-width="1.4" stroke-opacity="0.45" />
-
-              <!-- Chess-King / Jester Horned Crown -->
-              <path d="M31 46 L23 24 L43 34 L60 14 L77 34 L97 24 L89 46 Z" fill="url(#crownGrad)" stroke="var(--mood-accent)" stroke-width="1.6" stroke-linejoin="round" />
-              <circle cx="60" cy="14" r="3" fill="var(--mood-accent)" />
-              <circle cx="23" cy="24" r="2.2" fill="var(--mood-accent)" />
-              <circle cx="97" cy="24" r="2.2" fill="var(--mood-accent)" />
-
-              <!-- Head / Phantom Mask Silhouette -->
-              <path d="M32 45 C32 37 88 37 88 45 L85 73 C83 87 72 95 60 97 C48 95 37 87 35 73 Z" fill="url(#maskGrad)" stroke="#334155" stroke-width="1.5" />
-
-              <!-- Subtle Cheekbone Facets -->
-              <path d="M36 62 L46 69 L41 80" fill="none" stroke="#1e293b" stroke-width="1.2" />
-              <path d="M84 62 L74 69 L79 80" fill="none" stroke="#1e293b" stroke-width="1.2" />
-
-              <!-- Glowing Eyes -->
-              <path id="eye-left" d="M40 57 Q47 52 54 57 Q47 61 40 57 Z" fill="var(--mood-accent)" />
-              <path id="eye-right" d="M66 57 Q73 52 80 57 Q73 61 66 57 Z" fill="var(--mood-accent)" />
-              <circle id="pupil-left" cx="47.5" cy="57" r="2.1" fill="#070a10" />
-              <circle id="pupil-right" cx="72.5" cy="57" r="2.1" fill="#070a10" />
-
-              <!-- Expressive Brows -->
-              <path id="brow-left" d="M38 51 Q47 49 55 52" fill="none" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round" />
-              <path id="brow-right" d="M65 50 Q73 45 82 49" fill="none" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round" />
-
-              <!-- Expressive Mouth / Smirk -->
-              <path id="villain-mouth" d="M47 77 Q61 81 74 73" fill="none" stroke="var(--mood-accent)" stroke-width="2.5" stroke-linecap="round" />
-              <path id="mouth-accent" d="" fill="none" stroke="#f8fafc" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
             </svg>
           </div>
 
@@ -181,7 +197,7 @@
     </aside>
   </main>
 
-  <!-- Post-Game Psychological Autopsy Drawer (Strictly hidden during live play; Ctrl+Shift+D toggles) -->
+  <!-- Post-Game Psychological Autopsy Drawer (Strictly hidden & inert during live play; Ctrl+Shift+D fetches /api/autopsy) -->
   <div id="autopsy-drawer" class="autopsy-drawer hidden" data-testid="autopsy-drawer" hidden>
     <div id="autopsy-backdrop" class="autopsy-backdrop"></div>
     <aside class="autopsy-panel" role="dialog" aria-modal="true" aria-labelledby="autopsy-title">
@@ -200,7 +216,7 @@
         <div id="autopsy-result-card" class="autopsy-section autopsy-result-row">
           <div>
             <div class="section-label">Match Outcome</div>
-            <div id="autopsy-outcome" class="autopsy-outcome">In Progress (Debug Peek)</div>
+            <div id="autopsy-outcome" class="autopsy-outcome">—</div>
           </div>
           <button id="autopsy-share-btn" class="btn-primary">Share Humiliation</button>
         </div>
@@ -209,7 +225,7 @@
         <div id="eval-bar" class="autopsy-section eval-bar-panel" data-testid="eval-bar">
           <div class="section-header-row">
             <span class="section-label">Engine Evaluation (White Perspective)</span>
-            <span id="eval-readout" class="eval-readout">0.0</span>
+            <span id="eval-readout" class="eval-readout">—</span>
           </div>
           <div class="eval-track-horiz">
             <div id="eval-fill" class="eval-fill-horiz" style="width: 50%"></div>
@@ -221,10 +237,10 @@
         <div class="autopsy-section">
           <div class="section-header-row">
             <span class="section-label">Evaluation Swing Curve</span>
-            <span class="chart-legend">Crimson dots = blunder (&ge; 1.5 pawns)</span>
+            <span class="chart-legend">Crimson dots = human blunder (&ge; 1.5 pawns)</span>
           </div>
           <div class="eval-chart-box">
-            <svg id="eval-chart" class="eval-chart-svg" data-testid="eval-chart" viewBox="0 0 360 124" preserveAspectRatio="none" role="img" aria-label="Evaluation swing chart across game plies"></svg>
+            <svg id="eval-chart" class="eval-chart-svg" data-testid="eval-chart" viewBox="0 0 380 136" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Evaluation swing chart across game plies"></svg>
           </div>
         </div>
 
@@ -232,27 +248,27 @@
         <div id="belief-bar" class="autopsy-section" data-testid="belief-bar">
           <div class="section-header-row">
             <span class="section-label">Bayesian Opponent Belief</span>
-            <span id="map-tier-badge" class="pill">MAP: Intermediate</span>
+            <span id="map-tier-badge" class="pill">MAP: —</span>
           </div>
           <div class="belief-row">
             <span>Beginner (400-800)</span>
-            <div class="belief-track"><div id="bar-0" class="belief-fill fill-beginner" style="width: 25%"></div></div>
-            <span id="pct-0" class="belief-pct">25%</span>
+            <div class="belief-track"><div id="bar-0" class="belief-fill fill-beginner" style="width: 0%"></div></div>
+            <span id="pct-0" class="belief-pct">—</span>
           </div>
           <div class="belief-row">
             <span>Interm. (800-1400)</span>
-            <div class="belief-track"><div id="bar-1" class="belief-fill fill-intermediate" style="width: 25%"></div></div>
-            <span id="pct-1" class="belief-pct">25%</span>
+            <div class="belief-track"><div id="bar-1" class="belief-fill fill-intermediate" style="width: 0%"></div></div>
+            <span id="pct-1" class="belief-pct">—</span>
           </div>
           <div class="belief-row">
             <span>Club (1400-2000)</span>
-            <div class="belief-track"><div id="bar-2" class="belief-fill fill-club" style="width: 25%"></div></div>
-            <span id="pct-2" class="belief-pct">25%</span>
+            <div class="belief-track"><div id="bar-2" class="belief-fill fill-club" style="width: 0%"></div></div>
+            <span id="pct-2" class="belief-pct">—</span>
           </div>
           <div class="belief-row">
             <span>Shark (2000+)</span>
-            <div class="belief-track"><div id="bar-3" class="belief-fill fill-shark" style="width: 25%"></div></div>
-            <span id="pct-3" class="belief-pct">25%</span>
+            <div class="belief-track"><div id="bar-3" class="belief-fill fill-shark" style="width: 0%"></div></div>
+            <span id="pct-3" class="belief-pct">—</span>
           </div>
         </div>
 
@@ -262,19 +278,19 @@
           <div class="metrics-grid">
             <div class="metric-tile">
               <span class="metric-label">Sprung Traps</span>
-              <span id="metric-traps" class="metric-value">0</span>
+              <span id="metric-traps" class="metric-value">—</span>
             </div>
             <div class="metric-tile">
               <span class="metric-label">BM Promotions</span>
-              <span id="metric-bm" class="metric-value">0</span>
+              <span id="metric-bm" class="metric-value">—</span>
             </div>
             <div class="metric-tile">
               <span class="metric-label">Opening</span>
-              <span id="metric-opening" class="metric-value metric-sm">Unclassified</span>
+              <span id="metric-opening" class="metric-value metric-sm">—</span>
             </div>
             <div class="metric-tile">
               <span class="metric-label">Villain Mood</span>
-              <span id="metric-mood" class="metric-value metric-sm">smug</span>
+              <span id="metric-mood" class="metric-value metric-sm">—</span>
             </div>
           </div>
         </div>
@@ -283,15 +299,24 @@
         <div class="autopsy-section">
           <div class="section-header-row">
             <span class="section-label">Cadence Delays Log</span>
-            <span id="autopsy-clock-regime" class="pill">regime: normal</span>
+            <span id="autopsy-clock-regime" class="pill">—</span>
           </div>
-          <div id="cadence-log" class="cadence-log">No bot moves recorded yet.</div>
+          <div id="cadence-log" class="cadence-log"></div>
+        </div>
+
+        <!-- Chronological Tell & Trigger Timeline -->
+        <div class="autopsy-section">
+          <div class="section-header-row">
+            <span class="section-label">Tell &amp; Trigger Timeline</span>
+            <span id="autopsy-shark-badge" class="pill pill-serious hidden"></span>
+          </div>
+          <div id="tell-timeline" class="cadence-log"></div>
         </div>
 
         <!-- Last Debug Trigger -->
         <div class="autopsy-section">
           <div class="section-label">Last Debug Trigger (banter_debug)</div>
-          <div id="debug-trigger-panel" class="debug-panel">No trigger metadata recorded yet.</div>
+          <div id="debug-trigger-panel" class="debug-panel"></div>
         </div>
 
         <div class="autopsy-footer">
@@ -309,6 +334,17 @@
       <button class="promo-btn" data-piece="r" aria-label="Promote to Rook"><img src="/static/assets/pieces/wR.svg" alt="Rook" /></button>
       <button class="promo-btn" data-piece="b" aria-label="Promote to Bishop"><img src="/static/assets/pieces/wB.svg" alt="Bishop" /></button>
       <button class="promo-btn" data-piece="n" aria-label="Promote to Knight"><img src="/static/assets/pieces/wN.svg" alt="Knight" /></button>
+    </div>
+  </div>
+
+  <!-- Clipboard Blocked Fallback Modal (HF Spaces iframe permissions-policy safe) -->
+  <div id="share-fallback-modal" class="promo-modal hidden" role="dialog" aria-modal="true" aria-labelledby="share-fallback-title" hidden>
+    <div class="share-fallback-box">
+      <div class="section-header-row">
+        <span id="share-fallback-title" class="section-label">Copy Humiliation Report</span>
+        <button id="close-share-fallback-btn" class="btn-icon" type="button" aria-label="Close Copy Dialog">&times;</button>
+      </div>
+      <textarea id="share-fallback-text" class="share-fallback-textarea" readonly rows="8" aria-label="Shareable match report"></textarea>
     </div>
   </div>
 

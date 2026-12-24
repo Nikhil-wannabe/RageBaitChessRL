@@ -1,0 +1,110 @@
+{
+  "shipgate_pass": true,
+  "timestamp_utc": "2026-12-24T16:38:30Z",
+  "checks": {
+    "1_pytest": {
+      "command": "python -m pytest -v",
+      "passed": 72,
+      "failed": 0,
+      "skipped": 0,
+      "duration_sec": 54.53,
+      "pass": true
+    },
+    "2_hf_cpu_simulation_server": {
+      "env": {
+        "CUDA_VISIBLE_DEVICES": "",
+        "PORT": "7860",
+        "HOST": "127.0.0.1",
+        "STOCKFISH_POOL_WORKERS": "2",
+        "TORCH_NUM_THREADS": "2"
+      },
+      "health": {
+        "status_code": 200,
+        "device": "cpu",
+        "cuda": false,
+        "stockfish_ok": true,
+        "model_sha256": "daa081fa1f994ee6150c5f98319b9cd5188a48217d6e5982de3045ddb670a962",
+        "cache_control": "no-store",
+        "omits_weights_and_active_sessions": true
+      },
+      "security_headers": {
+        "docs_status": 404,
+        "csp_has_frame_ancestors": true,
+        "csp_allows_hf": true,
+        "x_frame_options_absent": true
+      },
+      "cpu_forward_benchmark": {
+        "resolved_device": "cpu",
+        "torch_num_threads": 2,
+        "p50_ms": 1.743,
+        "p95_ms": 3.056,
+        "max_ms": 3.389
+      },
+      "pass": true
+    },
+    "3_load_and_fuzz": {
+      "concurrent_load": {
+        "sessions": 6,
+        "moves_completed": 24,
+        "p50_ms": 1336.46,
+        "p95_ms": 1431.41,
+        "http_5xx": 0,
+        "cross_session_leaks": 0
+      },
+      "adversarial_fuzz": {
+        "illegal_uci_status": 400,
+        "malformed_uci_status": 422,
+        "payload_1mb_status": 413,
+        "missing_session_status": 404,
+        "forged_token_status": 403,
+        "burst_hit_429": true,
+        "burst_requests_before_429": 19,
+        "http_500_count": 0
+      },
+      "pass": true
+    },
+    "4_playwright_e2e": {
+      "desktop_1280x800": {
+        "moves_played": 6,
+        "roast_hits": 6,
+        "roast_rate_pct": 100.0,
+        "raw_tag_leaks": 0,
+        "fog_hidden_live": true,
+        "autopsy_revealed_ctrl_shift_d": true,
+        "console_errors": 0,
+        "page_errors": 0,
+        "http_errors": 0,
+        "screenshot": "artifacts/final-gui-hf-desktop.png"
+      },
+      "mobile_390x844": {
+        "moves_played": 2,
+        "no_horizontal_overflow": true,
+        "banter_above_fold": true,
+        "small_touch_targets": 0,
+        "console_errors": 0,
+        "page_errors": 0,
+        "http_errors": 0,
+        "screenshot": "artifacts/final-gui-hf-mobile.png"
+      },
+      "pass": true
+    },
+    "5_prep_hf_deploy": {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/prep_hf_deploy.ps1 -DryRun",
+      "exit_code": 0,
+      "staged_files": 46,
+      "total_bytes": 2564802,
+      "total_mb": 2.446,
+      "max_file_mb": 1.491,
+      "pass": true
+    },
+    "6_docker_check": {
+      "docker_daemon": "unavailable",
+      "note": "docker CLI/daemon not installed in local environment"
+    },
+    "7_zero_zombies": {
+      "command": "tasklist /FI \"IMAGENAME eq stockfish.exe\"",
+      "stockfish_count": 0,
+      "pass": true
+    }
+  }
+}

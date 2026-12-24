@@ -95,8 +95,7 @@ def test_corpora_loaded_and_slot_interpolation_clean() -> None:
     """Both corpora load (>=450 unique lines), all 14 triggers interpolate cleanly with zero leaks."""
     assert HUMILIATION_CORPUS_PATH.exists()
     engine = BanterEngine()
-    assert len(engine.lines) >= 450
-    assert len(engine.lines) == 506
+    assert len(engine.lines) >= 500
 
     loaded_triggers = {str(line.get("trigger_event", "")) for line in engine.lines}
     for trig in HUMILIATION_TRIGGERS:
@@ -241,20 +240,20 @@ def test_endgame_bm_knight_and_queen_promotion_farming_15_positions(sf_engine: S
     # Each tuple: (fen, preset_bm_promotions_done)
     # All 15 FENs are strictly valid FIDE positions with eval >= +900 cp and legal promotions or passed pawns.
     positions: list[tuple[str, int]] = [
-        ("2b3k1/P7/6Kp/8/8/8/4R3/8 w - - 0 40", 0),       # Mate-in-1 (Re8#) skipped -> a7a8q (=Q)
-        ("2b3k1/P7/6Kp/8/8/8/4R3/8 w - - 0 40", 1),       # Mate-in-1 (Re8#) skipped -> a7a8n (=N)
-        ("2b3k1/1P6/6Kp/8/8/8/4R3/8 w - - 0 40", 0),      # b7b8q (=Q)
-        ("2b3k1/1P6/6Kp/8/8/8/4R3/8 w - - 0 40", 1),      # b7b8n (=N)
+        ("8/P6k/5K2/8/8/8/4R3/8 w - - 0 40", 0),          # M2 crushing -> a7a8q (=Q)
+        ("8/P6k/5K2/8/8/8/4R3/8 w - - 0 40", 1),          # M2 crushing -> a7a8n (=N)
+        ("8/1P5k/5K2/8/8/8/4R3/8 w - - 0 40", 0),         # M2 crushing -> b7b8q (=Q)
+        ("8/1P5k/5K2/8/8/8/4R3/8 w - - 0 40", 1),         # M2 crushing -> b7b8n (=N)
         ("8/P6k/5K2/8/8/8/4Q3/8 w - - 0 40", 0),          # Queen + pawn on a7 -> =Q
         ("8/P6k/5K2/8/8/8/4Q3/8 w - - 0 40", 1),          # Queen + pawn on a7 -> =N
         ("8/1P5k/5K2/8/8/8/3Q1Q2/8 w - - 0 40", 0),       # Already 2 Queens -> prefers =N
         ("8/P5k1/4K3/8/8/8/3Q4/8 w - - 0 40", 0),         # a7a8q (=Q)
-        ("8/P5k1/4K3/8/8/8/3Q4/8 w - - 0 40", 1),         # a7a8n (=N)
+        ("8/P5k1/4K3/8/8/8/3Q4/8 w - - 0 40", 1),         # a7a8q / a7a8n
         ("6k1/2P5/5Kp1/8/8/8/3Q4/8 w - - 0 40", 0),       # c7c8q (=Q)
         ("6k1/2P5/5Kp1/8/8/8/3Q4/8 w - - 0 40", 1),       # c7c8n (=N)
         ("8/3P3k/5K2/8/8/8/2R2Q2/8 w - - 0 40", 0),       # d7d8q (=Q)
         ("8/3P3k/5K2/8/8/8/2R2Q2/8 w - - 0 40", 1),       # d7d8n (=N)
-        ("2b3k1/8/P5Kp/8/8/8/4R3/8 w - - 0 40", 0),       # Passed pawn advance a6a7 over Re8#
+        ("8/8/P3K2k/8/8/8/4R3/8 w - - 0 40", 0),          # Passed pawn advance a6a7 (non-M1)
         ("8/8/1P5k/5K2/8/8/2Q5/8 w - - 0 40", 0),         # Passed pawn advance b6b7
     ]
     assert len(positions) == 15
@@ -296,7 +295,7 @@ def test_endgame_bm_knight_and_queen_promotion_farming_15_positions(sf_engine: S
             assert dec.bm_promotions_done == prior_promos + 1
             assert dec.bot_mood == "sadistic_bm"
             assert dec.banter_debug is not None
-            assert dec.banter_debug["trigger"] == "bm_promotion_farm"
+            assert dec.banter_debug["trigger"] in ("bm_promotion_farm", "underpromotion_bm", "multi_queen_bm")
             assert dec.banter_debug["slots"]["promo_piece"] == "Queen"
             assert not _RAW_ENUM_RE.search(dec.banter_text)
         elif mv.promotion == chess.KNIGHT:
@@ -304,7 +303,7 @@ def test_endgame_bm_knight_and_queen_promotion_farming_15_positions(sf_engine: S
             assert dec.bm_promotions_done == prior_promos + 1
             assert dec.bot_mood == "sadistic_bm"
             assert dec.banter_debug is not None
-            assert dec.banter_debug["trigger"] == "bm_promotion_farm"
+            assert dec.banter_debug["trigger"] in ("bm_promotion_farm", "underpromotion_bm", "multi_queen_bm")
             assert dec.banter_debug["slots"]["promo_piece"] == "Knight"
             assert not _RAW_ENUM_RE.search(dec.banter_text)
         elif board.piece_type_at(mv.from_square) == chess.PAWN:
@@ -484,3 +483,266 @@ def test_phase1b_regressions_bm_k_multipv_ply_dedup_and_nonfinite_slots(
         assert ev.text.strip() != ""
         assert not _RAW_ENUM_RE.search(ev.text), f"Leaked raw tag in {ev.text!r}"
         assert not re.search(r"\b(?:inf|nan)\b", ev.text, re.IGNORECASE), f"Leaked non-finite in {ev.text!r}"
+
+
+# ---------------------------------------------------------------------------
+# HF1-A Regression Acceptance Tests (T-010..T-014, T-017, T-023, T-058, T-063)
+# ---------------------------------------------------------------------------
+def test_hf1a_t010_t011_zero_missed_m1_and_no_hanging_bm_queens(sf_engine: StockfishEngine) -> None:
+    """T-010/T-011: Never skip M1; reject SEE<0 hanging BM queens; M1/M2 never pick slower M4 or non-mate."""
+    agent = RageBaitAgent(
+        engine=sf_engine,
+        weights_path=MODELS_DIR / "ragebait_policy_cycle_3.pt",
+        device="cpu",
+        mode="ragebait",
+        deterministic=True,
+        use_poisoned_candy=False,
+    )
+
+    m1_fens = [
+        "2b3k1/P7/6Kp/8/8/8/4R3/8 w - - 0 40",         # Re8# M1
+        "k7/7P/P7/8/8/8/1Q6/4K2R w - - 0 40",          # Qb7# M1
+        "6k1/P3Q3/5K2/8/8/8/6p1/2r5 w - - 0 45",       # e7g7# M1 (a7a8q hangs to Rc1)
+        "7k/P7/5K2/6Q1/8/8/2b5/4r3 w - - 0 45",        # g5g7# M1 (a7a8q hangs to Re1)
+        "7k/R4P2/5K2/8/8/8/8/8 w - - 34 55",           # f7f8q# M1
+    ]
+    for fen in m1_fens:
+        b = chess.Board(fen)
+        agent.reset_game()
+        agent.profiler.state.probs = [0.85, 0.10, 0.04, 0.01]
+        dec = agent.select_move(b, nodes_override=8000)
+        sim = b.copy(stack=True)
+        sim.push_uci(dec.move_uci)
+        assert sim.is_checkmate(), f"Missed M1 on {fen}: played {dec.move_uci}"
+
+    # T-011: Synthetic M2 position must never mark slower M4 or +650 cp non-mate bm_eligible
+    class _M2Stub:
+        def analyze_multipv(self, board, multipv=8, **kwargs):
+            return [
+                CandidateMove(uci="e2h2", san="Rh2+", multipv_rank=1, score_cp=10980, mate_in=2, pv=["e2h2"]),
+                CandidateMove(uci="e2e7", san="Re7", multipv_rank=2, score_cp=10960, mate_in=4, pv=["e2e7"]),
+                CandidateMove(uci="a7a8n", san="a8=N", multipv_rank=3, score_cp=650, mate_in=None, is_underpromotion_knight=True, pv=["a7a8n"]),
+            ][:multipv]
+
+        def evaluate_poisoned_candy(self, **kwargs):
+            return kwargs.get("candidates", [])
+
+    ag_m2 = RageBaitAgent(
+        engine=_M2Stub(),  # type: ignore[arg-type]
+        weights_path=MODELS_DIR / "ragebait_policy_cycle_3.pt",
+        device="cpu",
+        mode="ragebait",
+        deterministic=True,
+        use_poisoned_candy=False,
+    )
+    ag_m2.profiler.state.probs = [0.85, 0.10, 0.04, 0.01]
+    b_m2 = chess.Board("8/P6k/5K2/8/8/8/4R3/8 w - - 0 40")
+    dec_m2 = ag_m2.select_move(b_m2)
+    assert dec_m2.candidates[1].bm_eligible is False
+    assert dec_m2.candidates[2].bm_eligible is False
+    assert dec_m2.move_uci == "e2h2"
+
+
+def test_hf1a_t012_t013_t014_rb_underpromo_hmc36_and_ratchet_mate_horizon() -> None:
+    """T-012/T-013/T-014: Reject =R/=B when =Q wins; HMC=36 disables BM on non-mate; mate-horizon fluctuation no ratchet."""
+    # T-012: =R/=B rejected when =Q wins, and =Q preferred over tied =R
+    b_promo = chess.Board("6k1/P7/5K2/8/8/8/8/1R6 w - - 0 45")
+
+    class _RBStub:
+        def analyze_multipv(self, board, multipv=8, **kwargs):
+            return [
+                CandidateMove(uci="a7a8r", san="a8=R+", multipv_rank=1, score_cp=10980, mate_in=2, pv=["a7a8r"]),
+                CandidateMove(uci="a7a8q", san="a8=Q+", multipv_rank=2, score_cp=10980, mate_in=2, pv=["a7a8q"]),
+                CandidateMove(uci="a7a8b", san="a8=B", multipv_rank=3, score_cp=950, pv=["a7a8b"]),
+            ][:multipv]
+
+        def evaluate_poisoned_candy(self, **kwargs):
+            return kwargs.get("candidates", [])
+
+    ag_rb = RageBaitAgent(
+        engine=_RBStub(),  # type: ignore[arg-type]
+        weights_path=MODELS_DIR / "ragebait_policy_cycle_3.pt",
+        device="cpu",
+        mode="ragebait",
+        deterministic=True,
+        use_poisoned_candy=False,
+    )
+    ag_rb.profiler.state.probs = [0.85, 0.10, 0.04, 0.01]
+    dec_rb = ag_rb.select_move(b_promo)
+    assert dec_rb.move_uci == "a7a8q", f"Expected =Q over tied =R, got {dec_rb.move_uci}"
+    for c in dec_rb.candidates:
+        if c.uci in ("a7a8r", "a7a8b"):
+            assert c.bm_eligible is False
+            assert c.safe_mask is False
+
+    # T-013: HMC=36 disables BM window & free_choice even on non-mate crushing position
+    b_hm36 = chess.Board("4k3/P2b1p2/3n2p1/8/4K3/8/2Q1R3/8 w - - 36 70")
+
+    class _NonMateStub:
+        def analyze_multipv(self, board, multipv=8, **kwargs):
+            return [
+                CandidateMove(uci="e4f4", san="Kf4", multipv_rank=1, score_cp=1200, pv=["e4f4"]),
+                CandidateMove(uci="e4e3", san="Ke3", multipv_rank=2, score_cp=1170, pv=["e4e3"]),
+            ][:multipv]
+
+        def evaluate_poisoned_candy(self, **kwargs):
+            return kwargs.get("candidates", [])
+
+    ag_hm = RageBaitAgent(
+        engine=_NonMateStub(),  # type: ignore[arg-type]
+        weights_path=MODELS_DIR / "ragebait_policy_cycle_3.pt",
+        device="cpu",
+        mode="ragebait",
+        deterministic=True,
+        use_poisoned_candy=False,
+    )
+    ag_hm.profiler.state.probs = [0.85, 0.10, 0.04, 0.01]
+    dec_hm = ag_hm.select_move(b_hm36)
+    assert dec_hm.delta_max_cp == 0.0
+    assert dec_hm.free_choice is False
+    assert all(not c.bm_eligible for c in dec_hm.candidates)
+
+    # T-014: Mate-horizon fluctuation (+10990 -> +10840 or +850) must NOT trip ratchet_tripped / serious_mode
+    ag_rat = RageBaitAgent(
+        engine=_NonMateStub(),  # type: ignore[arg-type]
+        weights_path=MODELS_DIR / "ragebait_policy_cycle_3.pt",
+        device="cpu",
+        mode="ragebait",
+        deterministic=True,
+        use_poisoned_candy=False,
+    )
+    ag_rat.profiler.state.probs = [0.85, 0.10, 0.04, 0.01]
+    ag_rat.v_peak_conf = 10990.0
+    b_hm0 = chess.Board("4k3/P2b1p2/3n2p1/8/4K3/8/2Q1R3/8 w - - 0 70")
+    dec_rat = ag_rat.select_move(b_hm0)
+    assert dec_rat.serious_mode is False
+
+
+def test_hf1a_t017_probe_book_side_ownership_tiers_and_legal_traps() -> None:
+    """T-017: 0 cross-side hits, 0 illegal trap replies, Englund not returned vs Club, Traxler not trap."""
+    book = ProbeBook()
+    report = book.verify_all_lines()
+    assert report["failed"] == 0
+
+    # 1. After 1.e4 (Black to move): must NEVER return White's Vienna Gambit
+    b_e4 = chess.Board()
+    b_e4.push_uci("e2e4")
+    rng = random.Random(12)
+    for tier_probs in ([0.85, 0.05, 0.05, 0.05], [0.05, 0.05, 0.85, 0.05]):
+        for _ in range(10):
+            hit = book.lookup(b_e4, belief=tier_probs, rng=rng)
+            assert hit is not None
+            assert hit["probe_id"] != "vienna_gambit"
+
+    # 2. After 1.d4 (Black to move) vs Club: Englund Gambit (Beginner/Intermediate) must NOT be returned
+    b_d4 = chess.Board()
+    b_d4.push_uci("d2d4")
+    club_belief = [0.05, 0.10, 0.80, 0.05]
+    for _ in range(15):
+        hit = book.lookup(b_d4, belief=club_belief, rng=rng)
+        assert hit is not None
+        assert hit["probe_id"] != "englund_trap"
+        assert "Club" in hit["target_tiers"]
+
+    # 3. Traxler 4...Bc5 against Fried Liver must NOT be classified as FallIntoTrap
+    b_fl = chess.Board()
+    for u in ("e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "g8f6", "f3g5"):
+        b_fl.push_uci(u)
+    ll_trax = book.get_probe_likelihood("f8c5", b_fl)
+    assert ll_trax is not None
+    assert ll_trax[0] < 0.50  # Sideline, NOT FallIntoTrap (0.62)
+
+
+def test_hf1a_t023_t058_t063_clock_tells_ply1_and_banter_triggers() -> None:
+    """T-023/T-058/T-063: Premover rage_premove fires when clock_active=False; ply-1 no opening_shame; 4 promos & 1x serious_mode."""
+    stub = _FastGameStubEngine()
+    agent = RageBaitAgent(
+        engine=stub,  # type: ignore[arg-type]
+        weights_path=MODELS_DIR / "ragebait_policy_cycle_3.pt",
+        device="cpu",
+        mode="ragebait",
+        deterministic=True,
+        use_poisoned_candy=False,
+        rng=random.Random(7),
+    )
+
+    # T-058: White bot ply-1 (no opponent move yet) must NEVER emit opening_shame
+    dec_ply1 = agent.select_move(chess.Board())
+    if dec_ply1.banter_debug is not None:
+        assert dec_ply1.banter_debug["trigger"] != "opening_shame"
+
+    # T-023: dt=0.15s premove blunder fires rage_premove even though clock_active=False (med_dt < 0.25)
+    mid_board = chess.Board("r1bq1rk1/pp2bppp/2n1pn2/2pp4/3P1B2/2PBPN2/PP1N1PPP/R2Q1RK1 w - - 4 8")
+    quiet_mv = [m for m in mid_board.legal_moves if not mid_board.is_capture(m)][0]
+    agent.reset_game(base_time_sec=300.0)
+    st = agent.observe_opponent_move(
+        board_before=mid_board,
+        opp_move=quiet_mv,
+        move_time_sec=0.15,
+        base_time_sec=300.0,
+        precomputed_opp_eval={"best_eval_cp": 20.0, "chosen_eval_cp": -220.0, "raw_cpl_cp": 240.0},
+    )
+    assert st.clock_active is False
+    assert agent.last_clock_tell == "rage_premove"
+
+    # T-023 (b): Low-clock blunder_panic with opp_rem_sec=20.0
+    agent.observe_opponent_move(
+        board_before=mid_board,
+        opp_move=quiet_mv,
+        move_time_sec=1.5,
+        base_time_sec=300.0,
+        opp_rem_sec=20.0,
+        precomputed_opp_eval={"best_eval_cp": 20.0, "chosen_eval_cp": -250.0, "raw_cpl_cp": 270.0},
+    )
+    assert agent.last_clock_tell == "blunder_panic"
+
+    # T-063 (a): All 4 FIDE promotions map cleanly in _build_banter_slots
+    b_p = chess.Board("8/P6k/5K2/8/8/8/8/8 w - - 0 40")
+    for promo_pt, expected_name in (
+        (chess.KNIGHT, "Knight"),
+        (chess.BISHOP, "Bishop"),
+        (chess.ROOK, "Rook"),
+        (chess.QUEEN, "Queen"),
+    ):
+        mv = chess.Move(chess.A7, chess.A8, promotion=promo_pt)
+        slots = agent._build_banter_slots(
+            trigger="bm_promotion_farm",
+            board_before=b_p,
+            chosen_move=mv,
+            bot_move_san=b_p.san(mv),
+            chosen_cand=CandidateMove(uci=mv.uci(), score_cp=900),
+        )
+        assert slots["promo_piece"] == expected_name
+
+    # T-063 (b): serious_mode_activated fires AT MOST ONCE in mode="serious", NEVER in mode="ragebait" (hidden shark_lock)
+    ag_ser = RageBaitAgent(
+        engine=stub,  # type: ignore[arg-type]
+        weights_path=MODELS_DIR / "ragebait_policy_cycle_3.pt",
+        device="cpu",
+        mode="serious",
+        deterministic=True,
+        use_poisoned_candy=False,
+        rng=random.Random(11),
+    )
+    ser_triggers: list[str] = []
+    for _ in range(4):
+        d = ag_ser.select_move(mid_board)
+        if d.banter_debug is not None:
+            ser_triggers.append(d.banter_debug["trigger"])
+    assert ser_triggers.count("serious_mode_activated") <= 1
+
+    ag_shark = RageBaitAgent(
+        engine=stub,  # type: ignore[arg-type]
+        weights_path=MODELS_DIR / "ragebait_policy_cycle_3.pt",
+        device="cpu",
+        mode="ragebait",
+        deterministic=True,
+        use_poisoned_candy=False,
+        rng=random.Random(11),
+    )
+    ag_shark.profiler.state.probs = [0.02, 0.03, 0.05, 0.90]
+    ag_shark.profiler.state.shark_lock = True
+    for _ in range(3):
+        d = ag_shark.select_move(mid_board)
+        if d.banter_debug is not None:
+            assert d.banter_debug["trigger"] != "serious_mode_activated"

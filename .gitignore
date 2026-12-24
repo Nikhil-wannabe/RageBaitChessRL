@@ -1,6 +1,11 @@
 __pycache__/
 .pytest_cache/
 *.pyc
+*.pyo
+*.log
+.env
+.env.*
+dist/
 .venv/
 venv/
 bin/stockfish.exe

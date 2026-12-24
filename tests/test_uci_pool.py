@@ -97,18 +97,22 @@ def _list_stockfish_pids() -> list[int]:
 
 
 def test_cuda_rtx4050_available_and_compute() -> None:
-    assert torch.cuda.is_available(), "PyTorch CUDA must be available on RTX 4050"
-    device_name = torch.cuda.get_device_name(0)
-    assert "4050" in device_name or "RTX" in device_name, f"Unexpected GPU: {device_name}"
+    use_cuda = torch.cuda.is_available()
+    device = torch.device("cuda" if use_cuda else "cpu")
+    if use_cuda:
+        device_name = torch.cuda.get_device_name(0)
+        assert "4050" in device_name or "RTX" in device_name, f"Unexpected GPU: {device_name}"
 
-    x = torch.randn(512, K_MULTIPV, D_IN, device="cuda", dtype=torch.float32)
-    layer = torch.nn.Linear(D_IN, DEFAULT_POLICY_CONFIG.d_model, device="cuda")
+    x = torch.randn(512, K_MULTIPV, D_IN, device=device, dtype=torch.float32)
+    layer = torch.nn.Linear(D_IN, DEFAULT_POLICY_CONFIG.d_model, device=device)
     y = torch.nn.functional.gelu(layer(x))
-    torch.cuda.synchronize()
+    if use_cuda:
+        torch.cuda.synchronize()
     assert y.shape == (512, K_MULTIPV, DEFAULT_POLICY_CONFIG.d_model)
     assert torch.isfinite(y).all()
-    allocated_gb = torch.cuda.memory_allocated() / (1024**3)
-    assert allocated_gb < DEFAULT_PPO_CONFIG.max_vram_gb
+    if use_cuda:
+        allocated_gb = torch.cuda.memory_allocated() / (1024**3)
+        assert allocated_gb < DEFAULT_PPO_CONFIG.max_vram_gb
 
 
 def test_config_and_types_v2_invariants() -> None:
@@ -304,5 +308,358 @@ def test_zero_leftover_stockfish_processes() -> None:
         assert len(active_pids) == 3
     # Allow OS a brief moment to reap exited children
     time.sleep(0.1)
-    remaining = _list_stockfish_pids()
-    assert remaining == [], f"Leftover stockfish.exe processes detected: {remaining}"
+    remaining = set(_list_stockfish_pids())
+    leaked = remaining & active_pids
+    assert not leaked, f"Leftover stockfish.exe processes detected: {leaked}"
+
+
+# ---------------------------------------------------------------------------
+# HF1-A Regression Acceptance Tests (T-001..T-007, T-021, T-022, T-041, T-095)
+# ---------------------------------------------------------------------------
+def test_hf1a_t001_multipv_uniform_exact_depth_and_bestmove_lock() -> None:
+    """T-001: MultiPV=8 returns uniform exact-depth unique moves; MultiPV=1 locks to bestmove_uci."""
+    from src.uci_pool import _parse_info_line
+
+    ub = _parse_info_line("info depth 10 multipv 1 score cp 42 upperbound nodes 5000 pv e2e4 e7e5")
+    lb = _parse_info_line("info depth 10 multipv 1 score cp 55 lowerbound nodes 5100 pv d2d4 d7d5")
+    ex = _parse_info_line("info depth 10 multipv 1 score cp 38 nodes 5200 pv e2e4 e7e5")
+    assert ub is not None and ub["bound"] == "upperbound"
+    assert lb is not None and lb["bound"] == "lowerbound"
+    assert ex is not None and ex["bound"] is None
+
+    with StockfishEngine(threads=1, hash_mb=32) as eng:
+        for fen in BENCHMARK_FENS[:4]:
+            b = chess.Board(fen)
+            cands = eng.analyze_multipv(b, multipv=8, nodes=PC_TRAIN_ROOT_NODES)
+            assert len(cands) == 8
+            assert len({c.uci for c in cands}) == 8
+            depths = {c.depth for c in cands}
+            assert len(depths) == 1, f"Expected uniform exact depth across MultiPV=8, got {depths}"
+
+            c1 = eng.analyze_multipv(b, multipv=1, nodes=8000)
+            assert len(c1) == 1
+            assert chess.Move.from_uci(c1[0].uci) in b.legal_moves
+
+
+def test_hf1a_t002_invalid_fen_guard_and_dead_worker_respawn() -> None:
+    """T-002: Invalid FEN raises ValueError without killing pool; killed worker respawns cleanly."""
+    bad_board = chess.Board("4k3/8/8/8/8/8/4Q3/4K3 w - - 0 1")  # Opponent king already in check
+    assert not bad_board.is_valid()
+
+    with StockfishPool(num_workers=2, threads_per_worker=1, hash_mb=16) as pool:
+        orig_pids = set(pool.worker_pids)
+        assert len(orig_pids) == 2
+
+        with pool.acquire() as eng:
+            with pytest.raises(ValueError):
+                eng.analyze_multipv(bad_board, multipv=1, nodes=1000)
+            with pytest.raises(ValueError):
+                eng.play_with_skill(bad_board, skill_level=10, nodes=1000)
+            assert eng.is_alive
+
+        # Simulate OS kill of worker 0
+        victim = pool._engines[0]
+        victim_pid = victim.pid
+        assert victim_pid is not None
+        victim._proc.kill()
+        victim._proc.wait(timeout=2.0)
+        assert victim.is_alive is False
+        assert victim.pid is None
+        assert victim_pid not in pool.worker_pids
+
+        # Sequential acquires must respawn dead worker and keep returning legal moves
+        b = chess.Board()
+        for _ in range(4):
+            with pool.acquire() as eng:
+                cands = eng.analyze_multipv(b, multipv=1, nodes=2000)
+                assert len(cands) == 1
+                assert eng.is_alive
+        assert len(pool.worker_pids) == 2
+        assert victim_pid not in pool.worker_pids
+
+
+def test_hf1a_t003_close_while_searching_and_acquire_timeout() -> None:
+    """T-003: close() while searching finishes <3s with 0 orphans; blocked acquire raises TimeoutError."""
+    import threading
+
+    with StockfishPool(num_workers=1, threads_per_worker=1, hash_mb=16) as pool:
+        with pool.acquire(timeout=2.0) as _held:
+            with pytest.raises(TimeoutError):
+                with pool.acquire(timeout=0.15):
+                    pass
+
+    # Close pool while a worker is mid-search (deep movetime=10s) -> must abort & reap <3s
+    pool2 = StockfishPool(num_workers=2, threads_per_worker=1, hash_mb=16)
+    pids_before = set(pool2.worker_pids)
+    err_box: list[BaseException] = []
+
+    def _long_search() -> None:
+        try:
+            with pool2.acquire(timeout=2.0) as eng:
+                eng.analyze_multipv(chess.Board(), multipv=1, nodes=None, movetime_ms=10000)
+        except BaseException as exc:
+            err_box.append(exc)
+
+    thr = threading.Thread(target=_long_search, daemon=True)
+    thr.start()
+    time.sleep(0.15)
+    t0 = time.perf_counter()
+    pool2.close()
+    close_elapsed = time.perf_counter() - t0
+    thr.join(timeout=2.0)
+
+    assert close_elapsed < 3.0, f"pool.close() took {close_elapsed:.2f}s (>=3s)"
+    assert not thr.is_alive()
+    time.sleep(0.1)
+    live_now = set(_list_stockfish_pids())
+    assert not (live_now & pids_before), f"Orphaned Stockfish PIDs: {live_now & pids_before}"
+
+
+def test_hf1a_t004_explicit_nodes_cap_preserved() -> None:
+    """T-004: Explicit nodes=24000 with movetime_ms/depth preserves nodes=24000 cap."""
+    with StockfishEngine(threads=1, hash_mb=16) as eng:
+        sent_cmds: list[str] = []
+        orig_send = eng._send
+
+        def _spy_send(cmd: str) -> None:
+            sent_cmds.append(cmd)
+            orig_send(cmd)
+
+        eng._send = _spy_send  # type: ignore[method-assign]
+        try:
+            eng.analyze_multipv(
+                chess.Board(),
+                multipv=1,
+                nodes=PC_TRAIN_ROOT_NODES,
+                movetime_ms=5000,
+            )
+            eng.analyze_multipv(
+                chess.Board(),
+                multipv=1,
+                depth=8,
+            )
+        finally:
+            eng._send = orig_send  # type: ignore[method-assign]
+
+    go_cmds = [c for c in sent_cmds if c.startswith("go ")]
+    assert len(go_cmds) == 2
+    assert f"nodes {PC_TRAIN_ROOT_NODES}" in go_cmds[0]
+    assert "movetime 5000" in go_cmds[0]
+    assert "nodes" not in go_cmds[1] and "depth 8" in go_cmds[1]
+
+
+def test_hf1a_t005_t006_t007_t041_live_budgets_hmc70_wac_and_reset() -> None:
+    """T-005/T-006/T-007/T-041: Live PC skip/cap, HMC>=70 pre-empt, untimed live Serious, WAC isolation, reset_game clock."""
+    from src.config import MODELS_DIR
+    from src.ragebait_agent import RageBaitAgent
+
+    with StockfishEngine(threads=1, hash_mb=32) as sf:
+        # T-041: reset_game(base_time_sec=60) sets opp_rem_s=60.0
+        agent = RageBaitAgent(
+            engine=sf,
+            weights_path=MODELS_DIR / "ragebait_policy_cycle_3.pt",
+            device="cpu",
+            mode="ragebait",
+            live_mode=True,
+            deterministic=True,
+        )
+        agent.reset_game(base_time_sec=60.0)
+        assert agent.last_clock_telemetry.opp_rem_s == pytest.approx(60.0)
+        assert agent.last_clock_telemetry.base_time_s == pytest.approx(60.0)
+
+        # T-005 (a): Live PC skipped when agent_rem_s < 30s
+        mid_board = chess.Board("r1bq1rk1/pp2bppp/2n1pn2/2pp4/3P1B2/2PBPN2/PP1N1PPP/R2Q1RK1 w - - 4 8")
+        pc_calls: list[dict] = []
+        orig_pc = sf.evaluate_poisoned_candy
+
+        def _spy_pc(*args, **kwargs):
+            pc_calls.append(kwargs)
+            return orig_pc(*args, **kwargs)
+
+        sf.evaluate_poisoned_candy = _spy_pc  # type: ignore[method-assign]
+        try:
+            agent.profiler.state.probs = [0.90, 0.05, 0.04, 0.01]
+            agent.profiler.state.shark_lock = False
+            agent.select_move(
+                mid_board,
+                clock=ClockTelemetry(agent_rem_s=20.0, opp_rem_s=60.0, base_time_s=300.0, clock_enabled=True),
+            )
+            assert len(pc_calls) == 0, "Live PC must be skipped when agent_rem_s < 30s"
+
+            # T-005 (b): Live PC at 120s caps candidates<=3 and finishes within tight wall-clock budget
+            t0 = time.perf_counter()
+            agent.select_move(
+                mid_board,
+                clock=ClockTelemetry(agent_rem_s=120.0, opp_rem_s=120.0, base_time_s=300.0, clock_enabled=True),
+            )
+            elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            if pc_calls:
+                assert pc_calls[-1]["max_candidates"] <= 3
+                assert pc_calls[-1]["deadline_ms"] <= 400.0
+            assert elapsed_ms < 2500.0
+        finally:
+            sf.evaluate_poisoned_candy = orig_pc  # type: ignore[method-assign]
+
+        # T-005 (c): HMC=72 pre-empts MultiPV=8 directly to MultiPV=1
+        hm72_board = chess.Board("7k/8/8/8/8/8/4R3/4K3 w - - 72 60")
+        analyze_calls: list[dict] = []
+        orig_analyze = sf.analyze_multipv
+
+        def _spy_analyze(*args, **kwargs):
+            analyze_calls.append(kwargs)
+            return orig_analyze(*args, **kwargs)
+
+        sf.analyze_multipv = _spy_analyze  # type: ignore[method-assign]
+        try:
+            agent.reset_game()
+            agent.select_move(hm72_board)
+            assert len(analyze_calls) >= 1
+            assert analyze_calls[0]["multipv"] == 1, "HMC >= 70 must skip MultiPV=8"
+
+            # T-006: Untimed live_mode=True Serious Mode uses depth=18, movetime_ms=800
+            analyze_calls.clear()
+            ser_agent = RageBaitAgent(
+                engine=sf,
+                weights_path=MODELS_DIR / "ragebait_policy_cycle_3.pt",
+                device="cpu",
+                mode="serious",
+                live_mode=True,
+                deterministic=True,
+            )
+            ser_agent.select_move(chess.Board(), clock=None)
+            assert len(analyze_calls) == 1
+            assert analyze_calls[0]["multipv"] == 1
+            assert analyze_calls[0]["depth"] == 18
+            assert analyze_calls[0]["movetime_ms"] == 800
+
+            # T-007: is_wac=True leaves _bot_moves_made and last_decision untouched
+            analyze_calls.clear()
+            agent.reset_game()
+            assert agent._bot_moves_made == 0
+            assert agent.last_decision is None
+            wac1 = chess.Board("2rr3k/pp3pp1/1nnqbN1p/3pN3/2pP4/2P3Q1/PPB4P/R4RK1 w - - 0 1")
+            wac_dec = agent.select_move(wac1, is_wac=True)
+            assert wac_dec.move_uci == "g3g6"
+            assert agent._bot_moves_made == 0
+            assert agent.last_decision is None
+            assert analyze_calls[0]["depth"] <= 18
+            assert analyze_calls[0]["movetime_ms"] == 2500
+        finally:
+            sf.analyze_multipv = orig_analyze  # type: ignore[method-assign]
+
+
+def test_hf1a_t021_t022_cadence_regime_sync_and_antiflag() -> None:
+    """T-021/T-022: SNAP_DISRESPECT & CLOCK_SQUEEZE sync with delay_s; 0.02s/NaN clocks clamped."""
+    import random
+    from src.cadence import CadenceController
+    from src.config import MODELS_DIR
+    from src.ragebait_agent import RageBaitAgent
+
+    ctrl = CadenceController()
+
+    # T-022: tiny / zero / NaN clocks never exceed remaining clock
+    reg_tiny, d_tiny = ctrl.compute_bot_regime_and_delay(
+        {"is_en_passant": True}, agent_clock_sec=0.02, rng=random.Random(1)
+    )
+    assert reg_tiny == "EMERGENCY_BLITZ"
+    assert 0.0 <= d_tiny <= 0.004 + 1e-9
+
+    reg_nan, d_nan = ctrl.compute_bot_regime_and_delay(
+        {"is_en_passant": True}, agent_clock_sec=float("nan"), rng=random.Random(1)
+    )
+    assert reg_nan == "EMERGENCY_BLITZ"
+    assert d_nan == 0.0
+
+    # T-021: select_move passes populated dict so SNAP_DISRESPECT and CLOCK_SQUEEZE fire & sync
+    class _CadStub:
+        def analyze_multipv(self, board, multipv=8, **kwargs):
+            return [
+                CandidateMove(uci="e2e4", san="e4", multipv_rank=1, score_cp=180, pv=["e2e4"]),
+                CandidateMove(uci="d2d4", san="d4", multipv_rank=2, score_cp=40, pv=["d2d4"]),
+            ][:multipv]
+
+        def evaluate_poisoned_candy(self, **kwargs):
+            return kwargs.get("candidates", [])
+
+    ag = RageBaitAgent(
+        engine=_CadStub(),  # type: ignore[arg-type]
+        weights_path=MODELS_DIR / "ragebait_policy_cycle_3.pt",
+        device="cpu",
+        mode="ragebait",
+        deterministic=True,
+        use_poisoned_candy=False,
+        rng=random.Random(42),
+    )
+    ag.last_opp_delta_eff = 220.0
+    d_snap = ag.select_move(
+        chess.Board(),
+        clock=ClockTelemetry(agent_rem_s=120.0, opp_rem_s=120.0, base_time_s=300.0, clock_enabled=True),
+    )
+    assert d_snap.clock_regime == "SNAP_DISRESPECT"
+    assert d_snap.delay_s <= 0.26
+
+    # CLOCK_SQUEEZE: opponent low clock + long_tank + non-blunder quiet move
+    class _QuietStub:
+        def analyze_multipv(self, board, multipv=8, **kwargs):
+            return [
+                CandidateMove(uci="e2e4", san="e4", multipv_rank=1, score_cp=40, pv=["e2e4"]),
+                CandidateMove(uci="d2d4", san="d4", multipv_rank=2, score_cp=35, pv=["d2d4"]),
+            ][:multipv]
+
+        def evaluate_poisoned_candy(self, **kwargs):
+            return kwargs.get("candidates", [])
+
+    ag_sq = RageBaitAgent(
+        engine=_QuietStub(),  # type: ignore[arg-type]
+        weights_path=MODELS_DIR / "ragebait_policy_cycle_3.pt",
+        device="cpu",
+        mode="ragebait",
+        deterministic=True,
+        use_poisoned_candy=False,
+        rng=random.Random(42),
+    )
+    d_sq = ag_sq.select_move(
+        chess.Board(),
+        clock=ClockTelemetry(
+            agent_rem_s=120.0,
+            opp_rem_s=30.0,
+            base_time_s=300.0,
+            clock_tell="long_tank",
+            clock_enabled=True,
+        ),
+    )
+    assert d_sq.clock_regime == "CLOCK_SQUEEZE"
+    assert d_sq.delay_s <= 0.66
+
+
+def test_hf1a_t095_resolve_stockfish_path_cross_platform(monkeypatch: pytest.MonkeyPatch) -> None:
+    """T-095: resolve_stockfish_path resolves Windows bin, POSIX PATH / /usr/games, and fails fast on bogus env."""
+    from pathlib import Path
+    import src.config as cfg
+
+    # 1. Explicit bogus STOCKFISH_PATH raises FileNotFoundError
+    monkeypatch.setenv("STOCKFISH_PATH", "/nonexistent/definitely/missing/stockfish")
+    with pytest.raises(FileNotFoundError):
+        cfg.resolve_stockfish_path()
+
+    # 2. Empty STOCKFISH_PATH falls back to auto-resolution on current platform
+    monkeypatch.setenv("STOCKFISH_PATH", "")
+    resolved = cfg.resolve_stockfish_path()
+    assert resolved.is_file()
+
+    # 3. Simulated POSIX PATH lookup
+    monkeypatch.delenv("STOCKFISH_PATH", raising=False)
+    monkeypatch.setattr(cfg.sys, "platform", "linux")
+    monkeypatch.setattr(cfg.shutil, "which", lambda name: "/usr/games/stockfish" if name == "stockfish" else None)
+    monkeypatch.setattr(cfg, "_is_executable_file", lambda p: str(p).replace("\\", "/") == "/usr/games/stockfish")
+    assert str(cfg.resolve_stockfish_path()).replace("\\", "/") == "/usr/games/stockfish"
+
+    # 4. Simulated POSIX fallback when not on PATH -> /usr/games/stockfish
+    monkeypatch.setattr(cfg.shutil, "which", lambda _name: None)
+    assert str(cfg.resolve_stockfish_path()).replace("\\", "/") == "/usr/games/stockfish"
+
+    # 5. Simulated Windows bin/stockfish.exe resolution
+    monkeypatch.setattr(cfg.sys, "platform", "win32")
+    expected_win = cfg.BIN_DIR / "stockfish.exe"
+    monkeypatch.setattr(cfg, "_is_executable_file", lambda p: Path(p) == expected_win)
+    assert cfg.resolve_stockfish_path() == expected_win

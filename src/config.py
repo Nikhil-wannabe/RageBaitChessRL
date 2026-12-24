@@ -6,15 +6,97 @@ Directly encodes ``research/RL_PSYCH_MATH.md`` v2.0 (all P0-1..P0-7 and P1-1..P1
 from __future__ import annotations
 
 import math
+import os
+import shutil
+import sys
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Optional
 
 # ---------------------------------------------------------------------------
-# Filesystem Paths
+# Filesystem Paths & Cross-Platform Stockfish Resolution (T-095)
 # ---------------------------------------------------------------------------
 PROJECT_ROOT: Path = Path(__file__).resolve().parent.parent
 BIN_DIR: Path = PROJECT_ROOT / "bin"
-STOCKFISH_PATH: Path = BIN_DIR / "stockfish.exe"
+
+
+def _is_executable_file(path: Path) -> bool:
+    if not path.is_file():
+        return False
+    if not sys.platform.startswith("win"):
+        return os.access(str(path), os.X_OK)
+    return True
+
+
+def resolve_stockfish_path(
+    env_path: Optional[str] = None,
+    *,
+    strict: bool = True,
+) -> Path:
+    """Resolve Stockfish binary path across Windows and POSIX/Docker environments.
+
+    Fail-fast when ``STOCKFISH_PATH`` is explicitly set to a missing or non-executable path.
+    """
+    raw_env = os.environ.get("STOCKFISH_PATH") if env_path is None else env_path
+    if raw_env is not None and raw_env.strip() != "":
+        explicit = Path(raw_env.strip())
+        if not explicit.is_file():
+            if strict:
+                raise FileNotFoundError(
+                    f"Explicit STOCKFISH_PATH does not exist or is not a file: {explicit}"
+                )
+            return explicit
+        if not sys.platform.startswith("win") and not os.access(str(explicit), os.X_OK):
+            if strict:
+                raise PermissionError(
+                    f"Explicit STOCKFISH_PATH is not executable: {explicit}"
+                )
+            return explicit
+        return explicit
+
+    candidates: list[Path] = []
+    if sys.platform.startswith("win"):
+        candidates.append(BIN_DIR / "stockfish.exe")
+        which_win = shutil.which("stockfish")
+        if which_win:
+            candidates.append(Path(which_win))
+    else:
+        which_posix = shutil.which("stockfish")
+        if which_posix:
+            candidates.append(Path(which_posix))
+        candidates.extend(
+            [
+                Path("/usr/games/stockfish"),
+                Path("/usr/bin/stockfish"),
+                Path("/usr/local/bin/stockfish"),
+                BIN_DIR / "stockfish",
+            ]
+        )
+
+    for candidate in candidates:
+        if _is_executable_file(candidate):
+            return candidate
+
+    for fallback in (BIN_DIR / "stockfish", BIN_DIR / "stockfish.exe"):
+        if _is_executable_file(fallback):
+            return fallback
+
+    if strict:
+        raise FileNotFoundError(
+            "Stockfish binary not found. Set STOCKFISH_PATH, install stockfish on PATH "
+            "(/usr/games/stockfish), or place binary in bin/."
+        )
+    return BIN_DIR / ("stockfish.exe" if sys.platform.startswith("win") else "stockfish")
+
+
+def _default_stockfish_path() -> Path:
+    try:
+        return resolve_stockfish_path(strict=False)
+    except Exception:
+        return BIN_DIR / ("stockfish.exe" if sys.platform.startswith("win") else "stockfish")
+
+
+STOCKFISH_PATH: Path = _default_stockfish_path()
 DATA_DIR: Path = PROJECT_ROOT / "data"
 MODELS_DIR: Path = PROJECT_ROOT / "models"
 ARTIFACTS_DIR: Path = PROJECT_ROOT / "artifacts"
@@ -168,15 +250,15 @@ CP_MIX_BETA: tuple[tuple[float, float, float], ...] = (
     (2.0, 39.0, 145.0),  # E[Delta_eff] = 111.2 cp
     (2.5, 53.0, 185.0),  # E[Delta_eff] =  60.7 cp
     (1.0, 22.0, 130.0),  # E[Delta_eff] =  20.7 cp
-    (1.5, 8.0, 65.0),    # E[Delta_eff] =   2.7 cp
+    (2.2, 10.5, 75.0),   # Widened Shark tail (T-020) reducing Club FP
 )
 CP_MIX_KAPPA: tuple[float, ...] = (0.55, 0.35, 0.15, 0.03)
 GAMMA_MIN: float = 0.5
 GAMMA_MAX: float = 2.5
 GAMMA_BASE: float = 0.8
 
-# Tail-safe, clock-gated telemetry likelihood (Section 1.2C, P0-3)
-CLOCK_WEIGHT_HUMAN: float = 0.35
+# Tail-safe, clock-gated telemetry likelihood (Section 1.2C, P0-3, T-024)
+CLOCK_WEIGHT_HUMAN: float = 0.12
 CLOCK_MIN_MEDIAN_S: float = 0.25
 CLOCK_MIN_STD_S: float = 0.15
 CLOCK_STD_MIN_MOVES: int = 3
@@ -184,14 +266,14 @@ CLOCK_WIN_MIN: float = -6.8
 CLOCK_WIN_MAX: float = -2.5
 CLOCK_SIGMA_POOLED: float = 1.35
 CLOCK_MU_OPEN: tuple[float, ...] = (-5.09, -5.07, -5.01, -5.73)
-CLOCK_MU_MID: tuple[float, ...] = (-4.86, -4.71, -5.27, -4.75)
+CLOCK_MU_MID: tuple[float, ...] = (-4.86, -4.78, -4.82, -4.75)
 CLOCK_MU_CAD: tuple[float, ...] = (-0.17, -0.51, 0.04, -0.94)
 CLOCK_SIGMA_CAD: float = 0.45
 CLOCK_CAD_CLIP: tuple[float, float] = (-2.0, 1.0)
-CLOCK_CADENCE_MOVE: int = 9
+CLOCK_CADENCE_MOVE: int = 13
 CLOCK_OPENING_MAX_MOVE: int = 8
 
-# HMM drift, anti-lockout floor, and Dual-Trigger Shark CUSUM (Section 1.3, P1-3)
+# HMM drift, anti-lockout floor, and Dual-Trigger Shark CUSUM (Section 1.3, P1-3, T-020)
 HMM_DRIFT_ETA: float = 0.035
 HMM_DRIFT_PI: tuple[float, ...] = (0.20, 0.25, 0.25, 0.30)
 BELIEF_FLOOR_EPS: tuple[float, ...] = (0.01, 0.01, 0.01, 0.02)
@@ -200,9 +282,9 @@ NONTRIVIAL_RECAPTURE_WEIGHT: float = 0.20
 CUSUM_NONTRIVIAL_WEIGHT_MIN: float = 0.50
 CUSUM_TAC_WINDOW: int = 5
 CUSUM_TAC_MEAN_CP: float = 5.5
-CUSUM_TAC_GAMMA_MIN: float = 0.85
+CUSUM_TAC_GAMMA_MIN: float = 1.10
 CUSUM_TAC_MOVE_CP: float = 5.5
-CUSUM_TAC_COUNT_MIN: int = 3
+CUSUM_TAC_COUNT_MIN: int = 4
 CUSUM_POS_WINDOW: int = 7
 CUSUM_POS_MEAN_CP: float = 4.0
 CUSUM_POS_MAX_CP: float = 12.0
@@ -221,9 +303,12 @@ PC_TRAIN_BAIT_NODES: int = 3000
 PC_TRAIN_OPP_MULTIPV: int = 4
 PC_TRAIN_OPP_NODES: int = 12000
 
-PC_LIVE_CHILD_NODES: int = 8000
-PC_LIVE_BAIT_NODES: int = 5000
+PC_LIVE_MAX_CANDIDATES: int = 3
+PC_LIVE_CHILD_NODES: int = 4000
+PC_LIVE_BAIT_NODES: int = 2500
 PC_LIVE_OPP_NODES: int = 15000
+PC_LIVE_DEADLINE_MS: float = 400.0
+PC_LIVE_MIN_CLOCK_SEC: float = 30.0
 
 PC_LAMBDA_BY_TIER: tuple[float, ...] = (0.004, 0.010, 0.022, 0.055)
 PC_BETA_TEMPT_BY_TIER: tuple[float, ...] = (1.40, 1.05, 0.65, 0.20)
@@ -307,7 +392,7 @@ BM_MIN_EVAL_CP: float = 700.0
 BM_MIN_Q_CP: float = 650.0
 BM_MAX_MATE_MOVES: int = 5
 BM_MAX_PLIES_SINCE_700: int = 16
-BM_MAX_HALFMOVE: int = 50
+BM_MAX_HALFMOVE: int = 35
 BM_MAX_SHARK_PROB: float = 0.35
 BM_REWARD_CHECKMATE_MOTIF: float = 8.0
 BM_REWARD_EP_OR_UNDERPROMO: float = 5.0
@@ -323,6 +408,8 @@ CONVERSION_TAX_CRUSHING_GRACE_PLIES: int = 8
 # ---------------------------------------------------------------------------
 SERIOUS_DISADVANTAGE_CP: float = -50.0
 SHARK_LOCK_ENTER: float = 0.55
+SHARK_LOCK_ENTER_IMMEDIATE: float = 0.72
+SHARK_LOCK_ENTER_STREAK: int = 2
 SHARK_LOCK_EXIT: float = 0.35
 SHARK_LOCK_EXIT_STREAK: int = 2
 RATCHET_PEAK_CP: float = 300.0
@@ -420,7 +507,7 @@ class StockfishConfig:
     default_multipv: int = K_MULTIPV
     default_nodes: int = PC_TRAIN_ROOT_NODES
     startup_timeout_s: float = 10.0
-    command_timeout_s: float = 30.0
+    command_timeout_s: float = 15.0
     skill_min: int = 0
     skill_max: int = 20
 
@@ -436,7 +523,12 @@ DEFAULT_STOCKFISH_CONFIG = StockfishConfig()
 # ---------------------------------------------------------------------------
 def win_prob(score_cp: float) -> float:
     """Lichess win-probability sigmoid W(v) in (0, 1)."""
-    z = WIN_PROB_K * float(score_cp)
+    val = float(score_cp)
+    if not math.isfinite(val):
+        if math.isnan(val):
+            return 0.5
+        return 1.0 if val > 0.0 else 0.0
+    z = WIN_PROB_K * val
     if z >= 35.0:
         return 1.0
     if z <= -35.0:
@@ -477,10 +569,15 @@ def is_mate_cp(score_cp: float) -> bool:
 
 def compute_delta_max(belief_probs: tuple[float, ...] | list[float], best_eval_cp: float) -> float:
     """Monotone tier-adaptive eval safety margin delta_max(b_t, V_1) (Section 5.3)."""
+    if (not math.isfinite(best_eval_cp)) or len(belief_probs) != NUM_TIERS:
+        return 0.0
+    b_vals = [float(b) for b in belief_probs]
+    if any(not math.isfinite(b) for b in b_vals):
+        return 0.0
     if best_eval_cp < SERIOUS_DISADVANTAGE_CP:
         return 0.0
-    delta_raw = sum(float(b) * d for b, d in zip(belief_probs, DELTA_TIER_CP))
-    shark_p = float(belief_probs[3])
+    delta_raw = sum(b * d for b, d in zip(b_vals, DELTA_TIER_CP))
+    shark_p = b_vals[3]
     if best_eval_cp < 200.0:
         return max(0.0, min(delta_raw, best_eval_cp + 50.0))
     if best_eval_cp < 350.0:
@@ -522,6 +619,7 @@ BOT_MOODS: tuple[str, ...] = (
 
 HUMILIATION_TRIGGERS: tuple[str, ...] = (
     "opening_shame",
+    "opening_blunder",
     "inaccuracy_20cp",
     "mistake_80cp",
     "blunder_200cp",
@@ -530,11 +628,16 @@ HUMILIATION_TRIGGERS: tuple[str, ...] = (
     "passive_retreat",
     "long_tank",
     "rage_premove",
+    "clock_panic",
     "poisoned_candy_accepted",
     "check_delivered",
     "bm_promotion_farm",
+    "underpromotion_bm",
+    "multi_queen_bm",
+    "quiet_move_taunt",
     "serious_mode_activated",
     "checkmate_execution",
+    "resignation",
 )
 
 BM_FARM_MIN_EVAL_CP: float = 900.0

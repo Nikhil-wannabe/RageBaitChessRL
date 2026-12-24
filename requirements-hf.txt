@@ -1,0 +1,7 @@
+# Minimal CPU runtime dependencies for Hugging Face Spaces (Docker SDK).
+# PyTorch CPU wheel is installed in Dockerfile via https://download.pytorch.org/whl/cpu.
+chess==1.11.2
+numpy==2.5.4
+fastapi==0.168.1
+uvicorn==0.57.0
+pydantic==2.14.4

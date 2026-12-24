@@ -32,6 +32,8 @@ Repo: `c:\Users\nkris\Downloads\RageBaitChessRL` | Shell: Windows PowerShell 5.1
 - `gate-2-brain` — Hybrid policy/value brain, 6GB VRAM & legality verification
 - `gate-3-rl-cycle-N` — Audited RL training cycles (`N` = 1..4 max) + Gaokao KPIs
 - `gate-4-release` — Final verification, web/demo packaging, `RELEASE_COMPLETE`
+- `gate-5-v11-brutal-host` — Public hosting, humiliation corpus, BM farming & Villain Theater UI
+- `gate-6-hf-ready` — 10-Team Critic Audit, Triage Council, 78 P0/P1 fixes & HF Spaces Docker SDK packaging (`RELEASE_COMPLETE`)
 
 ## Process Retros
 
@@ -83,4 +85,11 @@ Repo: `c:\Users\nkris\Downloads\RageBaitChessRL` | Shell: Windows PowerShell 5.1
 3. **Final Cost & Governance Scorecard**: 18 total workers spawned (`7` Strong, `11` Fast), `0` strikes, Early Exit at RL Cycle `3/4`, and `RELEASE_COMPLETE` persisted in `SWARM_CHECKPOINT.md` so `scripts/nudge-swarm.ps1` halts cleanly.
 4. **Future RL+GUI Swarm Lesson 1 (Contract Schemas First)**: Lock typed cross-module dict/dataclass contracts and explicit box-sizing (`520x520` fixed board containers) before parallel implementation to prevent silent telemetry drops and flex-layout regressions.
 5. **Future RL+GUI Swarm Lesson 2 (Independent Forensic Gates)**: Separating builders from read-only forensic auditors (`auditor-data`, `auditor-rl`, `auditor-gaokao`, `tester-e2e`) paired with mandatory merge-preserve/zero-zombie checks guarantees production-grade RL + GUI delivery without reward hacking or fabricated results.
+
+### Process Retro #8 (Gate 6 — 10-Team Critic Audit, Triage Council & HF Spaces Docker SDK)
+1. **Audit Funnel & Multi-Wave Scale**: 10 specialized critic teams (`20` read-only agents across Waves 1A–1C) surfaced `145` raw findings, deduplicated by the 4-agent Triage Council into `99` unique tickets (`27` Binding P0, `51` Binding P1, `20` P2 deferred, `1` rejected) and partitioned into zero-overlap workpacks (`HF1-A/B/C`, `HF2-A/B`, `HF2-C` Ship-Gate QA) — `30` wave agents spawned & reaped with `0` strikes.
+2. **Quota Failover & Windows Thread-Local Traps**: Mid-wave Gemini quota exhaustion (`15%` remaining) was handled via live `swarm{action:"model"}` failover to Claude 5.5 (`claude-opus-5-5-high` / `claude-sonnet-5-5-low`) without losing worker context, then restored once Gemini reset. Integration QA caught Windows OpenMP thread-local `torch.set_num_threads()` drift inside `asyncio.to_thread` (`server.py`), fixed by pinning CPU threads on both the lifespan thread and `engine_executor` worker initializer.
+3. **End-to-End Ship-Gate Integrity Verified**: Zero mocks or fabricated receipts (`artifacts/hf_shipgate_report.json`): `72/72` pytest PASS (`0` failed/skipped), CPU-only HF simulation (`PORT=7860`, `CUDA_VISIBLE_DEVICES=""`, `2` threads) `1.743 ms` p50 forward latency, unchanged `models/ragebait_policy_cycle_3.pt` SHA-256 (`daa081fa...`), `6`-session concurrent load (`1431.41 ms` p95, `0` HTTP 5xx, `0` leaks), adversarial API fuzz (`400`/`403`/`404`/`413`/`422`/`429`, `0` HTTP 500s), Playwright desktop (`1280x800`, `100%` roast rate, live Fog-of-War + `Ctrl+Shift+D` Autopsy verified) and mobile (`390x844`, `0` overflow/touch-target/console errors), `scripts/prep_hf_deploy.ps1 -DryRun` exit `0` (`46` files, `2.446 MB`, max `1.491 MB` < 10 MB, `0` leaks), `docker_daemon: unavailable` honestly recorded, and `0` leftover `stockfish.exe`.
+4. **Operational Guardrail (Windows Subprocess Env & Concurrent Teardown)**: Never use PowerShell `$env:VAR=""` when empty-string env semantics are required (PowerShell deletes the var); pass `CUDA_VISIBLE_DEVICES=""` explicitly via Python `subprocess` env dicts, and forbid global `taskkill` of `stockfish.exe` while sibling waves run concurrently.
+5. **Operational Guardrail (Allowlist Pre-Flight & Non-Root Docker Parity)**: Gate every Hugging Face Spaces release through `scripts/prep_hf_deploy.ps1` enforcing allowlist-only staging, immutable model SHA-256, `< 10 MB` non-LFS file ceilings, zero local-path/token leaks, and UID 1000 `HOME=/tmp` read-only rootFS Docker parity.
 
